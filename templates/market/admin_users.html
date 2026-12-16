@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Accounts" %} · Pashudhan{% endblock %}
+{% block content %}<div class="wrap page"><div class="page-heading"><h1>{% trans "Accounts" %}</h1></div>
+<section class="panel"><form method="get" class="actions"><div><label for="user-q">{% trans "Name or email" %}</label><input id="user-q" name="q" type="search" value="{{ request.GET.q }}"></div>
+<div><label for="user-role">{% trans "Role" %}</label><select id="user-role" name="role"><option value="">{% trans "All roles" %}</option>{% for value,label in roles %}<option value="{{ value }}" {% if request.GET.role == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+<div><label for="user-state">{% trans "Status" %}</label><select id="user-state" name="active"><option value="">{% trans "All statuses" %}</option><option value="yes" {% if request.GET.active == 'yes' %}selected{% endif %}>{% trans "Active" %}</option><option value="no" {% if request.GET.active == 'no' %}selected{% endif %}>{% trans "Inactive" %}</option></select></div>
+<button class="button button-small">{% trans "Apply filters" %}</button></form>
+<div class="table-scroll section-spacing"><table class="table"><thead><tr><th>{% trans "Account" %}</th><th>{% trans "Role" %}</th><th>{% trans "Status" %}</th><th>{% trans "District" %}</th></tr></thead><tbody>
+{% for row in page %}<tr><td><a href="{% url 'admin_user' row.pk %}">{{ row.get_full_name|default:row.email }}</a><p class="muted">{{ row.email }}</p></td><td>{{ row.get_role_display }}</td><td><span class="status">{% if row.closed_at %}{% trans "Closed" %}{% elif row.is_active %}{% trans "Active" %}{% else %}{% trans "Suspended" %}{% endif %}</span></td><td>{{ row.profile.district }}</td></tr>{% empty %}<tr><td colspan="4">{% trans "No accounts match." %}</td></tr>{% endfor %}
+</tbody></table></div>{% include "market/pagination.html" %}</section></div>{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ title }} · Pashudhan{% endblock %}
+{% block content %}<div class="wrap page"><div class="medium"><div class="page-heading"><h1>{{ title }}</h1></div><div class="panel"><p>{{ content }}</p>
+{% if slug == 'help' or slug == 'contact' %}<div class="actions">
+{% if user.is_authenticated %}<a class="button" href="{% url 'support_new' %}">{% trans "Open a support request" %}</a><a class="button button-outline" href="{% url 'cases' %}">{% trans "My support cases" %}</a>
+{% else %}<a class="button" href="{% url 'login' %}">{% trans "Sign in" %}</a>{% endif %}
+</div>{% endif %}</div>
+{% if slug == 'help' %}<section class="panel help-faq"><h2>{% trans "Frequently asked questions" %}</h2>
+<details><summary>{% trans "Can I buy and sell with the same account?" %}</summary><p>{% trans "Yes. Use the Buyer mode and Seller mode buttons in your account navigation. Your account and history stay the same." %}</p></details>
+<details><summary>{% trans "How do I buy a cow?" %}</summary><p>{% trans "Send an inspection or purchase request. When an offer is accepted, the cow is reserved. Both parties confirm handover after the inspection." %}</p></details>
+<details><summary>{% trans "When do I pay?" %}</summary><p>{% trans "Pay the seller at pickup or on delivery. Cow buyers arrange direct payment with the seller at handover." %}</p></details>
+<details><summary>{% trans "Who reviews listings?" %}</summary><p>{% trans "Administrator-appointed reviewers check listings before publication. Reviewers cannot approve their own assisted drafts." %}</p></details></section>{% endif %}
+</div></div>{% endblock %}

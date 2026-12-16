@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ title }} · Pashudhan{% endblock %}
+{% block content %}<div class="wrap page"><div class="narrow panel"><h1>{{ title }}</h1><p>{{ content }}</p>
+{% if back %}<a class="button" href="{{ back }}">{% trans "Go back" %}</a>{% else %}<a class="button" href="{% url 'home' %}">{% trans "Back to home" %}</a>{% endif %}</div></div>{% endblock %}

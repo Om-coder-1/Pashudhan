@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ title }} · Pashudhan{% endblock %}
+{% block content %}<div class="wrap page"><div class="page-heading"><h1>{{ title }}</h1></div><section class="panel" data-live-panel="orders-and-requests">
+{% if cow_rows != None %}{% include "market/cow_list.html" %}{% include "market/pagination.html" with page=cow_rows %}{% else %}{% include "market/order_list.html" %}{% include "market/pagination.html" with page=orders %}{% endif %}
+</section></div>{% endblock %}

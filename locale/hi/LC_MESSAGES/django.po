@@ -1,0 +1,4056 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Pashudhan 1.1\n"
+"Language: hi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%(count)s listing"
+msgid_plural "%(count)s listings"
+msgstr[0] "%(count)s लिस्टिंग"
+msgstr[1] "%(count)s लिस्टिंग"
+
+msgid "%(title)s, photograph %(number)s"
+msgstr "%(title)s, फ़ोटो %(number)s"
+
+msgid "A cart item is no longer available."
+msgstr "कार्ट की एक वस्तु अब उपलब्ध नहीं है।"
+
+msgid "A cow listing needs 4 or 5 cow photos before review."
+msgstr "समीक्षा से पहले गाय की 4 या 5 तस्वीरें ज़रूरी हैं।"
+
+msgid "A delivery address is required."
+msgstr "डिलीवरी का पता आवश्यक है।"
+
+msgid ""
+"A listing changed. Refresh its quantity in the cart to confirm the current "
+"details."
+msgstr ""
+"लिस्टिंग बदल गई है। नए विवरण स्वीकार करने के लिए कार्ट में मात्रा फिर अपडेट "
+"करें।"
+
+msgid "A rating was already submitted for this transaction."
+msgstr "इस लेनदेन के लिए रेटिंग पहले ही दी गई है।"
+
+msgid "A reviewer invitation was created."
+msgstr "समीक्षक का आमंत्रण बनाया गया है।"
+
+msgid "A separate order is created for each seller."
+msgstr "हर विक्रेता के लिए अलग ऑर्डर बनता है।"
+
+msgid "A sold listing is part of transaction history."
+msgstr "बिकी हुई लिस्टिंग लेनदेन के इतिहास का हिस्सा है।"
+
+msgid "ACROSS INDIA"
+msgstr "पूरे भारत में"
+
+msgid "AGRICULTURAL MARKETPLACE"
+msgstr "कृषि बाज़ार"
+
+msgid "About Pashudhan"
+msgstr "पशुधन के बारे में"
+
+msgid "About us"
+msgstr "हमारे बारे में"
+
+msgid "Accept and reserve"
+msgstr "स्वीकारें और आरक्षित करें"
+
+msgid "Accept reviewer invitation"
+msgstr "समीक्षक का आमंत्रण स्वीकारें"
+
+msgid "Access restricted"
+msgstr "पहुँच प्रतिबंधित है"
+
+msgid "Account"
+msgstr "खाता"
+
+msgid "Account closed."
+msgstr "खाता बंद किया गया।"
+
+msgid ""
+"Account created. Open the verification link to activate buying and selling."
+msgstr "खाता बन गया। खरीद और बिक्री सक्रिय करने के लिए सत्यापन लिंक खोलें।"
+
+msgid "Account created. You can start buying or selling."
+msgstr "खाता बन गया। खरीदना या बेचना शुरू करें।"
+
+msgid ""
+"Account data is used for marketplace operations and safety. Supporting "
+"evidence is private and available only to authorized people. Account closure"
+" revokes access and retains transaction records for resolution and "
+"applicable retention duties."
+msgstr ""
+"खाते की जानकारी संचालन और सुरक्षा के लिए उपयोग होती है। दस्तावेज़ निजी हैं "
+"और केवल अधिकृत व्यक्तियों के लिए उपलब्ध हैं। खाता बंद होने पर पहुँच रद्द "
+"होती है और लेनदेन का रिकॉर्ड समाधान व आवश्यक अवधि के लिए रखा जाता है।"
+
+msgid "Account details"
+msgstr "खाते का विवरण"
+
+msgid "Account profile"
+msgstr "खाते की प्रोफ़ाइल"
+
+msgid "Account updated."
+msgstr "खाता अपडेट किया गया।"
+
+msgid "Accounts"
+msgstr "खाते"
+
+msgid "Acknowledge payment"
+msgstr "भुगतान की पुष्टि करें"
+
+msgid "Acknowledged by buyer"
+msgstr "खरीदार ने पुष्टि की"
+
+msgid "Action"
+msgstr "कार्रवाई"
+
+msgid "Action unavailable"
+msgstr "कार्रवाई उपलब्ध नहीं"
+
+msgid "Actions"
+msgstr "कार्रवाइयाँ"
+
+msgid "Activate account"
+msgstr "खाता सक्रिय करें"
+
+msgid "Activate reviewer account"
+msgstr "समीक्षक का खाता सक्रिय करें"
+
+msgid "Active"
+msgstr "सक्रिय"
+
+msgid "Actor"
+msgstr "कार्रवाई करने वाला"
+
+msgid "Add address"
+msgstr "पता जोड़ें"
+
+msgid "Add cows from their listing pages."
+msgstr "लिस्टिंग पेज से गायें जोड़ें।"
+
+msgid ""
+"Add current photos and accurate listing details. Reviewers check every "
+"listing before it appears publicly."
+msgstr ""
+"ताज़ा फ़ोटो और सही विवरण जोड़ें। हर लिस्टिंग प्रकाशित होने से पहले जाँची "
+"जाती है।"
+
+msgid "Add or remove comparison"
+msgstr "तुलना में जोड़ें या हटाएँ"
+
+msgid "Add or update a reference"
+msgstr "संदर्भ प्रविष्टि जोड़ें या बदलें"
+
+msgid ""
+"Add the listing details, photos, and pickup location. Reviewers check each "
+"listing before publication."
+msgstr ""
+"लिस्टिंग का विवरण, फ़ोटो और पिकअप स्थान जोड़ें। हर लिस्टिंग की प्रकाशन से "
+"पहले समीक्षा होती है।"
+
+msgid "Add to cart"
+msgstr "कार्ट में जोड़ें"
+
+msgid "Add your location now or update it after signing in."
+msgstr "अभी स्थान जोड़ें या साइन इन करने के बाद अपडेट करें।"
+
+msgid "Address label"
+msgstr "पते का नाम"
+
+msgid "Administration"
+msgstr "प्रशासन"
+
+msgid "Administrative response"
+msgstr "प्रशासन का उत्तर"
+
+msgid "Administrator"
+msgstr "प्रशासक"
+
+msgid "Administrator dashboard"
+msgstr "प्रशासक डैशबोर्ड"
+
+msgid "Administrator sign in"
+msgstr "प्रशासक साइन इन"
+
+msgid ""
+"Administrator-appointed reviewers check listings before publication. "
+"Reviewers cannot approve their own assisted drafts."
+msgstr ""
+"प्रशासक द्वारा नियुक्त समीक्षक प्रकाशन से पहले जाँच करते हैं। वे अपने बनाए "
+"मसौदे मंज़ूर नहीं कर सकते।"
+
+msgid "Adult cow"
+msgstr "वयस्क गाय"
+
+msgid "Age in months"
+msgstr "आयु (महीने)"
+
+msgid "Agricultural marketplace"
+msgstr "कृषि बाज़ार"
+
+msgid "All India"
+msgstr "पूरा भारत"
+
+msgid "All categories"
+msgstr "सभी श्रेणियाँ"
+
+msgid "All cow requests"
+msgstr "गायों के सभी अनुरोध"
+
+msgid "All districts"
+msgstr "सभी ज़िले"
+
+msgid "All listings"
+msgstr "सभी लिस्टिंग"
+
+msgid "All orders"
+msgstr "सभी ऑर्डर"
+
+msgid "All roles"
+msgstr "सभी भूमिकाएँ"
+
+msgid "All statuses"
+msgstr "सभी स्थितियाँ"
+
+msgid "Allow seller to resubmit"
+msgstr "विक्रेता को फिर भेजने दें"
+
+msgid "Already registered? Sign in"
+msgstr "पहले से पंजीकृत हैं? साइन इन करें"
+
+msgid "An expired product must be reviewed before sale."
+msgstr "समाप्त उत्पाद की बिक्री से पहले दोबारा समीक्षा आवश्यक है।"
+
+msgid "An independent marketplace for India’s farming and dairy community."
+msgstr "भारत के कृषि और डेयरी समुदाय के लिए स्वतंत्र बाज़ार।"
+
+msgid ""
+"An independent marketplace for Maharashtra’s farming and dairy community."
+msgstr "महाराष्ट्र के किसानों और डेयरी समुदाय के लिए स्वतंत्र बाज़ार।"
+
+msgid "An item in this order has expired."
+msgstr "इस ऑर्डर की एक वस्तु की अवधि समाप्त हो गई है।"
+
+msgid "Andaman and Nicobar Islands"
+msgstr "अंडमान और निकोबार द्वीपसमूह"
+
+msgid "Andhra Pradesh"
+msgstr "आंध्र प्रदेश"
+
+msgid ""
+"Animal details are seller-declared. Arrange an inspection and check relevant"
+" documents before handover."
+msgstr ""
+"पशु का विवरण विक्रेता ने दिया है। सुपुर्दगी से पहले निरीक्षण करें और संबंधित"
+" दस्तावेज़ जाँचें।"
+
+msgid "Another reviewer is assigned."
+msgstr "दूसरा समीक्षक नियुक्त है।"
+
+msgid "Another reviewer must review listings you prepared."
+msgstr "आपकी बनाई लिस्टिंग किसी अन्य समीक्षक को जाँचनी होगी।"
+
+msgid "Any"
+msgstr "कोई भी"
+
+msgid "Any breed"
+msgstr "कोई भी नस्ल"
+
+msgid "Appeal decision"
+msgstr "निर्णय पर अपील करें"
+
+msgid "Appeal review decision"
+msgstr "समीक्षा निर्णय पर अपील करें"
+
+msgid "Apply filters"
+msgstr "फ़िल्टर लगाएँ"
+
+msgid "Appoint Listing Reviewer"
+msgstr "लिस्टिंग समीक्षक नियुक्त करें"
+
+msgid "Appoint reviewer"
+msgstr "समीक्षक नियुक्त करें"
+
+msgid ""
+"Approval requires the completed checklist and an eligible verified seller."
+msgstr "मंज़ूरी के लिए पूरी जाँच-सूची और पात्र, सत्यापित विक्रेता आवश्यक है।"
+
+msgid "Approve"
+msgstr "मंज़ूर करें"
+
+msgid "Approved decisions"
+msgstr "मंज़ूरी के निर्णय"
+
+msgid "Approved listings from across the marketplace."
+msgstr "बाज़ार की मंज़ूर लिस्टिंग।"
+
+msgid "Approved listings will appear here as they become available."
+msgstr "मंज़ूरी मिलने पर लिस्टिंग यहाँ दिखाई देंगी।"
+
+msgid "Approximate weight in kg"
+msgstr "अनुमानित वज़न (किलो)"
+
+msgid "Archive listing"
+msgstr "लिस्टिंग संग्रहित करें"
+
+msgid "Archived"
+msgstr "संग्रहित"
+
+msgid "Arunachal Pradesh"
+msgstr "अरुणाचल प्रदेश"
+
+msgid "Assam"
+msgstr "असम"
+
+msgid "Assign reviewer"
+msgstr "समीक्षक तय करें"
+
+msgid "Assign the appeal to a different reviewer."
+msgstr "अपील किसी अन्य समीक्षक को दें।"
+
+msgid "Assigned"
+msgstr "सौंपा गया"
+
+msgid "Assigned to me"
+msgstr "मुझे सौंपा गया"
+
+msgid "Assisted listings"
+msgstr "समीक्षक की सहायता से बनी लिस्टिंग"
+
+msgid "Audit log"
+msgstr "ऑडिट लॉग"
+
+msgid "Availability and pickup details"
+msgstr "उपलब्धता और पिकअप का विवरण"
+
+msgid "Available in English, Marathi and Hindi"
+msgstr "अंग्रेज़ी, मराठी और हिंदी में उपलब्ध"
+
+msgid "Available stock"
+msgstr "उपलब्ध स्टॉक"
+
+msgid "Awaiting seller"
+msgstr "विक्रेता के उत्तर की प्रतीक्षा"
+
+msgid "Back to cart"
+msgstr "कार्ट पर वापस जाएँ"
+
+msgid "Back to home"
+msgstr "मुखपृष्ठ पर वापस जाएँ"
+
+msgid "Batch or lot number"
+msgstr "बैच या लॉट संख्या"
+
+msgid "Before you trade"
+msgstr "लेनदेन से पहले"
+
+msgid "Bihar"
+msgstr "बिहार"
+
+msgid "Brand"
+msgstr "ब्रांड"
+
+msgid "Brand or producer"
+msgstr "ब्रांड या उत्पादक"
+
+msgid "Breed"
+msgstr "नस्ल"
+
+msgid "Breeding"
+msgstr "प्रजनन"
+
+msgid "Breeding and calving history"
+msgstr "प्रजनन और ब्याने का इतिहास"
+
+msgid "Browse all listings"
+msgstr "सभी लिस्टिंग देखें"
+
+msgid "Browse by category to find what your farm or dairy needs."
+msgstr "अपने खेत या डेयरी की ज़रूरत का सामान श्रेणी के अनुसार ढूँढें।"
+
+msgid "Browse cows"
+msgstr "गायें देखें"
+
+msgid ""
+"Browse dairy and breeding cows, compare details and arrange an inspection."
+msgstr ""
+"दूध और प्रजनन के लिए गायें देखें, विवरण की तुलना करें और निरीक्षण तय करें।"
+
+msgid "Browse listings"
+msgstr "लिस्टिंग देखें"
+
+msgid "Browse marketplace"
+msgstr "बाज़ार देखें"
+
+msgid ""
+"Buy and sell cows, fresh dairy products and farm equipment. Every public "
+"listing is reviewed before it goes live."
+msgstr ""
+"गायें, ताज़े दुग्ध उत्पाद और कृषि उपकरण खरीदें और बेचें। हर लिस्टिंग "
+"प्रकाशित होने से पहले जाँची जाती है।"
+
+msgid "Buyer"
+msgstr "खरीदार"
+
+msgid "Buyer dashboard"
+msgstr "खरीदार डैशबोर्ड"
+
+msgid "Buyer handover confirmation"
+msgstr "खरीदार की सुपुर्दगी की पुष्टि"
+
+msgid "Buyer mode"
+msgstr "खरीदार मोड"
+
+msgid ""
+"Buyers see the general area. The exact pickup address is shared through the "
+"transaction."
+msgstr ""
+"खरीदारों को सामान्य क्षेत्र दिखता है। सटीक पिकअप पता लेनदेन के ज़रिए साझा "
+"होता है।"
+
+msgid ""
+"By saving, you confirm these details are accurate and that you have "
+"permission to use the photos."
+msgstr ""
+"सहेजकर आप पुष्टि करते हैं कि विवरण सही है और आपके पास तस्वीरों के उपयोग की "
+"अनुमति है।"
+
+msgid "CSV reports"
+msgstr "CSV रिपोर्ट"
+
+msgid "Calving details"
+msgstr "ब्याने का विवरण"
+
+msgid "Can I buy and sell with the same account?"
+msgstr "क्या मैं एक ही खाते से खरीद और बिक्री कर सकता हूँ?"
+
+msgid "Cancel or decline request"
+msgstr "अनुरोध रद्द करें या अस्वीकार करें"
+
+msgid "Cancel or reject order"
+msgstr "ऑर्डर रद्द करें या अस्वीकार करें"
+
+msgid "Cancel order"
+msgstr "ऑर्डर रद्द करें"
+
+msgid "Cancel request"
+msgstr "अनुरोध रद्द करें"
+
+msgid "Cancelled"
+msgstr "रद्द"
+
+msgid "Capacity"
+msgstr "क्षमता"
+
+msgid "Cart"
+msgstr "कार्ट"
+
+msgid "Case"
+msgstr "मामला"
+
+msgid "Case details"
+msgstr "मामले का विवरण"
+
+msgid "Case status updated"
+msgstr "मामले की स्थिति अपडेट हुई"
+
+msgid "Cash on delivery"
+msgstr "डिलीवरी पर नकद भुगतान"
+
+msgid "Category"
+msgstr "श्रेणी"
+
+msgid "Category details"
+msgstr "श्रेणी का विवरण"
+
+msgid "Chandigarh"
+msgstr "चंडीगढ़"
+
+msgid "Change email"
+msgstr "ईमेल बदलें"
+
+msgid "Change password"
+msgstr "पासवर्ड बदलें"
+
+msgid "Changes requested"
+msgstr "सुधार माँगा गया"
+
+msgid "Changes requested on listing"
+msgstr "लिस्टिंग में सुधार माँगा गया"
+
+msgid "Check the information and try again."
+msgstr "जानकारी जाँचें और फिर प्रयास करें।"
+
+msgid ""
+"Check the seller’s information, confirm local requirements and inspect "
+"animals before handover."
+msgstr ""
+"विक्रेता की जानकारी और स्थानीय शर्तें जाँचें। सुपुर्दगी से पहले पशु का "
+"निरीक्षण करें।"
+
+msgid "Check your reset instructions"
+msgstr "पासवर्ड बदलने के निर्देश देखें"
+
+msgid "Checkout"
+msgstr "चेकआउट"
+
+msgid "Chhattisgarh"
+msgstr "छत्तीसगढ़"
+
+msgid "Choose a future inspection time."
+msgstr "निरीक्षण के लिए भविष्य का समय चुनें।"
+
+msgid "Choose a location in India."
+msgstr "भारत में कोई स्थान चुनें।"
+
+msgid "Choose a location in the Maharashtra service region."
+msgstr "महाराष्ट्र सेवा क्षेत्र में कोई स्थान चुनें।"
+
+msgid "Choose a new email or an eligible marketplace account."
+msgstr "नया ईमेल या पात्र बाज़ार खाता चुनें।"
+
+msgid "Choose a new password"
+msgstr "नया पासवर्ड चुनें"
+
+msgid "Choose a saved address or enter a new one."
+msgstr "सहेजा हुआ पता चुनें या नया पता भरें।"
+
+msgid "Choose an active independent reviewer."
+msgstr "सक्रिय और स्वतंत्र समीक्षक चुनें।"
+
+msgid "Choose an active marketplace user eligible to sell."
+msgstr "बेचने के पात्र किसी सक्रिय बाज़ार उपयोगकर्ता को चुनें।"
+
+msgid "Choose an active, email-verified marketplace user."
+msgstr "सक्रिय और ईमेल से सत्यापित उपयोगकर्ता चुनें।"
+
+msgid "Choose location on map"
+msgstr "मानचित्र पर स्थान चुनें"
+
+msgid "Choose reviewer"
+msgstr "समीक्षक चुनें"
+
+msgid "Claim task"
+msgstr "कार्य ग्रहण करें"
+
+msgid "Claim the task to examine private evidence and record a decision."
+msgstr "निजी सबूत देखने और निर्णय दर्ज करने के लिए कार्य ग्रहण करें।"
+
+msgid "Clear pin"
+msgstr "पिन हटाएँ"
+
+msgid "Close account"
+msgstr "खाता बंद करें"
+
+msgid "Closed"
+msgstr "बंद"
+
+msgid ""
+"Closing your account revokes access and sends open transactions for "
+"administrative review."
+msgstr ""
+"खाता बंद करने पर पहुँच रद्द होती है और चालू लेनदेन प्रशासनिक समीक्षा में "
+"जाते हैं।"
+
+msgid "Cold chain or pickup conditions"
+msgstr "शीत शृंखला या पिकअप की शर्तें"
+
+msgid "Colour and identifying marks"
+msgstr "रंग और पहचान के निशान"
+
+msgid "Compare cows"
+msgstr "गायों की तुलना करें"
+
+msgid "Compare up to three cows side by side."
+msgstr "तीन गायों तक की साथ-साथ तुलना करें।"
+
+msgid "Compare up to three cows."
+msgstr "अधिकतम तीन गायों की तुलना करें।"
+
+msgid "Compatibility and accessories"
+msgstr "अनुकूलता और सहायक उपकरण"
+
+msgid "Complaints and disputes"
+msgstr "शिकायतें और विवाद"
+
+msgid "Completed"
+msgstr "पूर्ण"
+
+msgid "Completed product sales"
+msgstr "पूरी हुई उत्पाद बिक्री"
+
+msgid "Completed product sales (INR)"
+msgstr "पूरी हुई उत्पाद बिक्री (INR)"
+
+msgid "Condition"
+msgstr "अवस्था"
+
+msgid "Confirm and save"
+msgstr "पुष्टि करें और सहेजें"
+
+msgid "Confirm handover"
+msgstr "सुपुर्दगी की पुष्टि करें"
+
+msgid ""
+"Confirm inspection, payment arrangements and lawful pickup documentation."
+msgstr "निरीक्षण, भुगतान व्यवस्था और कानूनी पिकअप दस्तावेज़ों की पुष्टि करें।"
+
+msgid "Confirm order"
+msgstr "ऑर्डर की पुष्टि करें"
+
+msgid "Confirm password"
+msgstr "पासवर्ड की पुष्टि करें"
+
+msgid "Confirm receipt"
+msgstr "प्राप्ति की पुष्टि करें"
+
+msgid "Confirmed"
+msgstr "पुष्ट"
+
+msgid "Contact and support"
+msgstr "संपर्क और सहायता"
+
+msgid "Contact support about suspended seller verification."
+msgstr "विक्रेता सत्यापन निलंबित होने पर सहायता से संपर्क करें।"
+
+msgid "Continue"
+msgstr "आगे बढ़ें"
+
+msgid "Conversation"
+msgstr "बातचीत"
+
+msgid "Correct the request"
+msgstr "अनुरोध सुधारें"
+
+msgid "Counteroffer"
+msgstr "जवाबी प्रस्ताव"
+
+msgid "Cow Marketplace"
+msgstr "गायों का बाज़ार"
+
+msgid "Cow identity and milk production"
+msgstr "गाय की पहचान और दूध उत्पादन"
+
+msgid "Cow listings"
+msgstr "गायों की लिस्टिंग"
+
+msgid ""
+"Cow listings are limited to female cows and heifers. The marketplace "
+"prohibits slaughter-related sales and expired dairy products. Reviewer "
+"approval does not certify veterinary health, food safety or transport "
+"eligibility."
+msgstr ""
+"केवल गायों और बछियों की लिस्टिंग की जा सकती है। वध के लिए व्यापार और समाप्त "
+"दुग्ध उत्पाद प्रतिबंधित हैं। समीक्षक की मंज़ूरी पशु स्वास्थ्य, खाद्य सुरक्षा"
+" या परिवहन का प्रमाणन नहीं है।"
+
+msgid "Cow milk source"
+msgstr "गाय के दूध का स्रोत"
+
+msgid "Cow name or reference"
+msgstr "गाय का नाम या संदर्भ"
+
+msgid "Cow photos"
+msgstr "गाय की तस्वीरें"
+
+msgid "Cow purchase request"
+msgstr "गाय खरीदने का अनुरोध"
+
+msgid "Cow purchase request updated"
+msgstr "गाय खरीदने का अनुरोध अपडेट हुआ"
+
+msgid "Cow request window (hours)"
+msgstr "गाय खरीद अनुरोध की अवधि (घंटे)"
+
+msgid "Cow requests"
+msgstr "गायों के अनुरोध"
+
+msgid "Cow reservation window (hours)"
+msgstr "गाय आरक्षण की अवधि (घंटे)"
+
+msgid "Cows"
+msgstr "गायें"
+
+msgid "Create a listing"
+msgstr "लिस्टिंग बनाएँ"
+
+msgid "Create account"
+msgstr "खाता बनाएँ"
+
+msgid "Create invitation"
+msgstr "आमंत्रण बनाएँ"
+
+msgid "Create listing"
+msgstr "लिस्टिंग बनाएँ"
+
+msgid ""
+"Create one account to buy and sell. In Seller mode, add your listing and "
+"submit it to a Listing Reviewer. In Buyer mode, shop for products or arrange"
+" a cow inspection."
+msgstr ""
+"खरीद और बिक्री के लिए एक खाता बनाएँ। विक्रेता मोड में लिस्टिंग समीक्षक को "
+"भेजें। खरीदार मोड में उत्पाद खरीदें या गाय का निरीक्षण तय करें।"
+
+msgid "Crossbreed"
+msgstr "संकर"
+
+msgid "Dadra and Nagar Haveli and Daman and Diu"
+msgstr "दादरा और नगर हवेली और दमन और दीव"
+
+msgid "Daily milk yield (litres)"
+msgstr "दैनिक दूध उत्पादन (लीटर)"
+
+msgid "Dairy"
+msgstr "डेयरी"
+
+msgid "Dairy Products"
+msgstr "दुग्ध उत्पाद"
+
+msgid "Dairy listings"
+msgstr "दुग्ध उत्पादों की लिस्टिंग"
+
+msgid "Dairy product types"
+msgstr "दुग्ध उत्पादों के प्रकार"
+
+msgid "Dairy products"
+msgstr "दुग्ध उत्पाद"
+
+msgid "Dashboard"
+msgstr "डैशबोर्ड"
+
+msgid "Date and time"
+msgstr "दिनांक और समय"
+
+msgid "Decision"
+msgstr "निर्णय"
+
+msgid "Decision notes"
+msgstr "निर्णय की टिप्पणियाँ"
+
+msgid "Decline request"
+msgstr "अनुरोध अस्वीकार करें"
+
+msgid "Declined"
+msgstr "अस्वीकृत"
+
+msgid "Delhi"
+msgstr "दिल्ली"
+
+msgid "Delivery address"
+msgstr "डिलीवरी का पता"
+
+msgid "Delivery addresses"
+msgstr "डिलीवरी के पते"
+
+msgid "Delivery areas and lead time"
+msgstr "डिलीवरी क्षेत्र और समय"
+
+msgid "Delivery district for a one-time address"
+msgstr "एक बार उपयोग के पते का डिलीवरी ज़िला"
+
+msgid "Delivery districts separated by commas"
+msgstr "डिलीवरी ज़िले अल्पविराम से अलग करें"
+
+msgid "Delivery fee (INR)"
+msgstr "डिलीवरी शुल्क (INR)"
+
+msgid "Delivery fees"
+msgstr "डिलीवरी शुल्क"
+
+msgid "Delivery state or union territory"
+msgstr "डिलीवरी का राज्य या केंद्र शासित प्रदेश"
+
+msgid "Describe the service area and lead time."
+msgstr "डिलीवरी क्षेत्र और लगने वाला समय बताएँ।"
+
+msgid "Description"
+msgstr "विवरण"
+
+msgid "Description language"
+msgstr "विवरण की भाषा"
+
+msgid "Deworming status or date"
+msgstr "कृमिनाशन की स्थिति या तारीख"
+
+msgid "Dimensions and weight"
+msgstr "आयाम और वज़न"
+
+msgid "Direct payment at handover"
+msgstr "सुपुर्दगी पर सीधे भुगतान"
+
+msgid "Dismiss"
+msgstr "खारिज करें"
+
+msgid "Dismissed"
+msgstr "खारिज किया गया"
+
+msgid "Dispatched"
+msgstr "भेज दिया गया"
+
+msgid "Disputed"
+msgstr "विवादित"
+
+msgid "District"
+msgstr "ज़िला"
+
+msgid "District or locality"
+msgstr "ज़िला या इलाका"
+
+msgid "Districts"
+msgstr "ज़िले"
+
+msgid "Download private evidence"
+msgstr "निजी दस्तावेज़ डाउनलोड करें"
+
+msgid "Draft"
+msgstr "मसौदा"
+
+msgid "Dry"
+msgstr "सूखी गाय"
+
+msgid "Each image must be 8 MB or smaller."
+msgstr "हर छवि 8 एमबी या कम होनी चाहिए।"
+
+msgid "Edit address"
+msgstr "पता बदलें"
+
+msgid "Edit listing"
+msgstr "लिस्टिंग बदलें"
+
+msgid "Email address"
+msgstr "ईमेल पता"
+
+msgid "Email address updated. Sign in with your new email."
+msgstr "ईमेल पता बदल गया। नए ईमेल से साइन इन करें।"
+
+msgid "Email address verified."
+msgstr "ईमेल पता सत्यापित हुआ।"
+
+msgid "Email verified"
+msgstr "ईमेल सत्यापित"
+
+msgid "Enable JavaScript to use the map, or enter the address below."
+msgstr "मानचित्र के लिए JavaScript चालू करें या नीचे पता लिखें।"
+
+msgid "Ensure this value is greater than or equal to %(limit_value)s."
+msgstr "यह मान %(limit_value)s या अधिक होना चाहिए।"
+
+msgid "Ensure this value is less than or equal to %(limit_value)s."
+msgstr "यह मान %(limit_value)s या कम होना चाहिए।"
+
+msgid "Enter a delivery district or choose a saved address."
+msgstr "डिलीवरी ज़िला डालें या सहेजा हुआ पता चुनें।"
+
+msgid "Enter a number."
+msgstr "संख्या डालें।"
+
+msgid "Enter a positive quantity."
+msgstr "शून्य से अधिक मात्रा दें।"
+
+msgid "Enter a reason for cancellation or rejection."
+msgstr "रद्द या अस्वीकार करने का कारण दें।"
+
+msgid "Enter a six-digit PIN code."
+msgstr "छह अंकों का पिन कोड डालें।"
+
+msgid "Enter a valid Indian mobile number."
+msgstr "वैध भारतीय मोबाइल नंबर डालें।"
+
+msgid "Enter a valid date."
+msgstr "वैध तारीख डालें।"
+
+msgid "Enter a valid date/time."
+msgstr "वैध तारीख और समय डालें।"
+
+msgid "Enter a valid email address."
+msgstr "वैध ईमेल पता डालें।"
+
+msgid "Enter a valid manufacture year."
+msgstr "निर्माण का वैध वर्ष डालें।"
+
+msgid "Enter a valid value."
+msgstr "वैध मान डालें।"
+
+msgid "Enter a whole number."
+msgstr "पूर्णांक डालें।"
+
+msgid "Enter an age between 1 and 360 months."
+msgstr "आयु 1 से 360 महीने के बीच डालें।"
+
+msgid "Enter coordinates manually"
+msgstr "निर्देशांक स्वयं भरें"
+
+msgid "Enter the districts you deliver to."
+msgstr "जिन ज़िलों में डिलीवरी करते हैं, वे डालें।"
+
+msgid "Enter the invitation code or link from your administrator."
+msgstr "प्रशासक से मिला निमंत्रण कोड या लिंक दर्ज करें।"
+
+msgid ""
+"Enter the invitation from your administrator to create your reviewer "
+"account."
+msgstr "समीक्षक खाता बनाने के लिए प्रशासक से मिला निमंत्रण दर्ज करें।"
+
+msgid "Equipment"
+msgstr "उपकरण"
+
+msgid "Equipment listings"
+msgstr "उपकरणों की लिस्टिंग"
+
+msgid "Equipment type"
+msgstr "उपकरण का प्रकार"
+
+msgid "Equipment types"
+msgstr "उपकरणों के प्रकार"
+
+msgid "Escalate suspicious listing"
+msgstr "संदिग्ध लिस्टिंग प्रशासन को भेजें"
+
+msgid "Expected calving date"
+msgstr "ब्याने की अपेक्षित तारीख"
+
+msgid "Expired"
+msgstr "समाप्त"
+
+msgid "Expired food cannot be approved."
+msgstr "समाप्त खाद्य उत्पाद को मंज़ूरी नहीं दी जा सकती।"
+
+msgid "Expires"
+msgstr "समाप्ति समय"
+
+msgid "Explore livestock, dairy and farm equipment across India."
+msgstr "भारत भर के पशुधन, डेयरी और कृषि उपकरण देखें।"
+
+msgid "Explore the marketplace"
+msgstr "बाज़ार देखें"
+
+msgid "Export listings"
+msgstr "लिस्टिंग का निर्यात करें"
+
+msgid "Export orders"
+msgstr "ऑर्डर का निर्यात करें"
+
+msgid "FSSAI documentation applies"
+msgstr "FSSAI के दस्तावेज़ लागू हैं"
+
+msgid "Farm Equipment"
+msgstr "कृषि उपकरण"
+
+msgid "Farm equipment"
+msgstr "कृषि उपकरण"
+
+msgid "Farm or business name"
+msgstr "खेत या व्यवसाय का नाम"
+
+msgid "Favourites"
+msgstr "पसंदीदा लिस्टिंग"
+
+msgid "Featured listings"
+msgstr "चुनिंदा लिस्टिंग"
+
+msgid "Feeding, fodder and supplements"
+msgstr "आहार, चारा और पूरक"
+
+msgid "Female cow or heifer"
+msgstr "गाय या बछिया"
+
+msgid "Fill address from pin"
+msgstr "पिन से पता भरें"
+
+msgid "Filter listings"
+msgstr "लिस्टिंग फ़िल्टर करें"
+
+msgid "Filters"
+msgstr "फ़िल्टर"
+
+msgid ""
+"Find a town or PIN code, use your current location, or click the map. Drag "
+"the pin to adjust it."
+msgstr ""
+"शहर या पिन कोड खोजें, वर्तमान स्थान चुनें या मानचित्र पर क्लिक करें। स्थान "
+"बदलने के लिए पिन खींचें।"
+
+msgid "Find milking machines, farm tools and equipment for everyday work."
+msgstr "दूध निकालने की मशीनें, कृषि औज़ार और रोज़मर्रा के उपकरण ढूँढें।"
+
+msgid "Find place"
+msgstr "स्थान खोजें"
+
+msgid "Find what you need"
+msgstr "अपनी ज़रूरत का सामान खोजें"
+
+msgid "Food licence evidence"
+msgstr "खाद्य लाइसेंस का दस्तावेज़"
+
+msgid "Food licence evidence (private PDF)"
+msgstr "खाद्य लाइसेंस का दस्तावेज़ (निजी PDF)"
+
+msgid "Forgot password?"
+msgstr "पासवर्ड भूल गए?"
+
+msgid "Frequently asked questions"
+msgstr "अक्सर पूछे जाने वाले प्रश्न"
+
+msgid "Fulfilment"
+msgstr "माल प्राप्ति का तरीका"
+
+msgid "Fulfilment and payment"
+msgstr "माल प्राप्ति और भुगतान"
+
+msgid "Full name"
+msgstr "पूरा नाम"
+
+msgid "Gir"
+msgstr "गिर"
+
+msgid "Gir cow standing in a green pasture"
+msgstr "हरे चरागाह में खड़ी गिर गाय"
+
+msgid "Go back"
+msgstr "वापस जाएँ"
+
+msgid "Go to dashboard"
+msgstr "डैशबोर्ड पर जाएँ"
+
+msgid "Goa"
+msgstr "गोवा"
+
+msgid "Gujarat"
+msgstr "गुजरात"
+
+msgid "Haryana"
+msgstr "हरियाणा"
+
+msgid "Have something to sell?"
+msgstr "कुछ बेचना है?"
+
+msgid "Health, breeding and care"
+msgstr "स्वास्थ्य, प्रजनन और देखभाल"
+
+msgid "Health, recent illness and special care"
+msgstr "स्वास्थ्य, हाल की बीमारी और विशेष देखभाल"
+
+msgid "Heifer"
+msgstr "बछिया"
+
+msgid "Heifers cannot have recorded lactation, yield or calving."
+msgstr ""
+"बछिया के लिए दुग्धावस्था, दूध उत्पादन या ब्याने का रिकॉर्ड नहीं हो सकता।"
+
+msgid "Help"
+msgstr "सहायता"
+
+msgid "Help centre"
+msgstr "सहायता केंद्र"
+
+msgid "Hide rating"
+msgstr "रेटिंग छिपाएँ"
+
+msgid "Himachal Pradesh"
+msgstr "हिमाचल प्रदेश"
+
+msgid "Holstein Friesian"
+msgstr "होल्स्टीन फ्रीज़ियन"
+
+msgid "Home"
+msgstr "मुखपृष्ठ"
+
+msgid "Housing, maintenance and temperament"
+msgstr "आवास, देखभाल और स्वभाव"
+
+msgid "How Pashudhan works"
+msgstr "पशुधन कैसे काम करता है"
+
+msgid "How do I buy a cow?"
+msgstr "गाय कैसे खरीदूँ?"
+
+msgid "Husbandry"
+msgstr "पशुपालन"
+
+msgid "I accept the Terms and Privacy Policy"
+msgstr "मैं उपयोग की शर्तें और गोपनीयता नीति स्वीकार करता हूँ"
+
+msgid "I acknowledge lawful sale and animal welfare requirements"
+msgstr "मैं कानूनी बिक्री और पशु कल्याण की शर्तें स्वीकार करता हूँ"
+
+msgid "I authorize this reviewer appointment"
+msgstr "मैं इस समीक्षक की नियुक्ति अधिकृत करता हूँ"
+
+msgid ""
+"I checked photographs, ownership, category facts, evidence and policy "
+"compliance"
+msgstr ""
+"मैंने फ़ोटो, स्वामित्व, श्रेणी विवरण, दस्तावेज़ और नीति अनुपालन जाँचे हैं"
+
+msgid ""
+"I confirm inspection, payment arrangements, ownership documents and lawful "
+"pickup or transport."
+msgstr ""
+"मैं निरीक्षण, भुगतान व्यवस्था, स्वामित्व दस्तावेज़ और कानूनी पिकअप या परिवहन"
+" की पुष्टि करता हूँ।"
+
+msgid "I confirm ownership, accuracy and permission to publish the photos"
+msgstr ""
+"मैं स्वामित्व, विवरण की सटीकता और फ़ोटो प्रकाशित करने की अनुमति की पुष्टि "
+"करता हूँ"
+
+msgid "I will pay at pickup or on delivery"
+msgstr "मैं पिकअप या डिलीवरी पर भुगतान करूँगा"
+
+msgid "If the account needs verification, a new link has been prepared."
+msgstr "यदि खाते का सत्यापन आवश्यक है, तो नई लिंक तैयार की गई है।"
+
+msgid "If your account is eligible, a password reset link has been prepared."
+msgstr "यदि आपका खाता पात्र है, तो पासवर्ड रीसेट लिंक तैयार की गई है।"
+
+msgid "In review"
+msgstr "समीक्षाधीन"
+
+msgid "Inactive"
+msgstr "निष्क्रिय"
+
+msgid "Incoming cow requests"
+msgstr "प्राप्त गाय खरीद अनुरोध"
+
+msgid "Incorrect password."
+msgstr "गलत पासवर्ड।"
+
+msgid "India’s marketplace for"
+msgstr "भारत का बाज़ार"
+
+msgid "Indigenous"
+msgstr "देशी"
+
+msgid "Ingredients and allergens"
+msgstr "सामग्री और एलर्जी पैदा करने वाले तत्व"
+
+msgid "Inspect listing"
+msgstr "लिस्टिंग जाँचें"
+
+msgid "Inspection appointment"
+msgstr "निरीक्षण का समय"
+
+msgid "Inspection availability"
+msgstr "निरीक्षण की उपलब्धता"
+
+msgid "Inspection date and time"
+msgstr "निरीक्षण की तारीख और समय"
+
+msgid "Inspection location shared with the buyer"
+msgstr "खरीदार के साथ साझा निरीक्षण स्थल"
+
+msgid "Installation and service terms"
+msgstr "स्थापना और सेवा की शर्तें"
+
+msgid "Internal reviewer notes"
+msgstr "समीक्षक की आंतरिक टिप्पणियाँ"
+
+msgid "Invalid language."
+msgstr "अमान्य भाषा।"
+
+msgid "Invalid marketplace mode."
+msgstr "अमान्य बाज़ार मोड।"
+
+msgid "Invalid request"
+msgstr "अमान्य अनुरोध"
+
+msgid "Invitation code or link"
+msgstr "निमंत्रण कोड या लिंक"
+
+msgid "Jammu and Kashmir"
+msgstr "जम्मू और कश्मीर"
+
+msgid "Jersey"
+msgstr "जर्सी"
+
+msgid "Jharkhand"
+msgstr "झारखंड"
+
+msgid "Karnataka"
+msgstr "कर्नाटक"
+
+msgid "Kerala"
+msgstr "केरल"
+
+msgid "Known defects or none"
+msgstr "ज्ञात दोष या कोई नहीं"
+
+msgid "Lactating"
+msgstr "दूध देने वाली"
+
+msgid ""
+"Lactating cows require a positive yield, observation date and milking "
+"frequency."
+msgstr ""
+"दूध देने वाली गायों के लिए शून्य से अधिक उत्पादन, अवलोकन की तारीख और दुहने "
+"की आवृत्ति आवश्यक है।"
+
+msgid "Lactation number"
+msgstr "दुग्धावस्था संख्या"
+
+msgid "Lactation stage"
+msgstr "दुग्धावस्था का चरण"
+
+msgid "Lactation status"
+msgstr "दुग्धावस्था"
+
+msgid "Ladakh"
+msgstr "लद्दाख"
+
+msgid "Lakshadweep"
+msgstr "लक्षद्वीप"
+
+msgid "Language"
+msgstr "भाषा"
+
+msgid "Last calving date"
+msgstr "पिछली बार ब्याने की तारीख"
+
+msgid "Last veterinary examination"
+msgstr "पिछली पशु चिकित्सा जाँच"
+
+msgid "Latitude"
+msgstr "अक्षांश"
+
+msgid "Lawful purchase purpose"
+msgstr "खरीद का कानूनी उद्देश्य"
+
+msgid "Lawful sale purpose"
+msgstr "बिक्री का कानूनी उद्देश्य"
+
+msgid ""
+"Leave photo and evidence fields blank to keep the current files. A new "
+"revision requires review."
+msgstr ""
+"मौजूदा फ़ाइलें रखने के लिए फ़ोटो और दस्तावेज़ के फ़ील्ड खाली छोड़ें। नए "
+"संस्करण की समीक्षा आवश्यक है।"
+
+msgid "Line subtotal"
+msgstr "वस्तु का उप-योग"
+
+msgid "Listing"
+msgstr "लिस्टिंग"
+
+msgid "Listing Reviewer"
+msgstr "लिस्टिंग समीक्षक"
+
+msgid "Listing Reviewer registration"
+msgstr "लिस्टिंग समीक्षक पंजीकरण"
+
+msgid "Listing Reviewers"
+msgstr "लिस्टिंग समीक्षक"
+
+msgid "Listing approved"
+msgstr "लिस्टिंग मंज़ूर"
+
+msgid "Listing basics"
+msgstr "लिस्टिंग की मूल जानकारी"
+
+msgid "Listing changed. Update to accept the latest version."
+msgstr "लिस्टिंग बदल गई। नया संस्करण स्वीकार करने के लिए अपडेट करें।"
+
+msgid "Listing duration (days)"
+msgstr "लिस्टिंग की अवधि (दिन)"
+
+msgid "Listing expired"
+msgstr "लिस्टिंग की अवधि समाप्त"
+
+msgid "Listing form sections"
+msgstr "लिस्टिंग फ़ॉर्म के अनुभाग"
+
+msgid "Listing information"
+msgstr "लिस्टिंग की जानकारी"
+
+msgid "Listing moderation status updated"
+msgstr "लिस्टिंग मॉडरेशन की स्थिति अपडेट हुई"
+
+msgid "Listing photos"
+msgstr "लिस्टिंग के फ़ोटो"
+
+msgid "Listing rejected"
+msgstr "लिस्टिंग अस्वीकृत"
+
+msgid "Listing report"
+msgstr "लिस्टिंग की शिकायत"
+
+msgid "Listing review"
+msgstr "लिस्टिंग समीक्षा"
+
+msgid "Listing review appealed"
+msgstr "लिस्टिंग की समीक्षा पर अपील"
+
+msgid "Listing saved."
+msgstr "लिस्टिंग सहेजी गई।"
+
+msgid "Listing submitted for review"
+msgstr "लिस्टिंग समीक्षा के लिए भेजी गई"
+
+msgid "Listing submitted for review."
+msgstr "लिस्टिंग समीक्षा के लिए भेजी गई।"
+
+msgid "Listing title"
+msgstr "लिस्टिंग का शीर्षक"
+
+msgid "Listing withdrawn."
+msgstr "लिस्टिंग वापस ली गई।"
+
+msgid "Listings"
+msgstr "लिस्टिंग"
+
+msgid "Listings reviewed before publication"
+msgstr "प्रकाशन से पहले लिस्टिंग की जाँच"
+
+msgid "Local delivery"
+msgstr "स्थानीय डिलीवरी"
+
+msgid "Local delivery available"
+msgstr "स्थानीय डिलीवरी उपलब्ध"
+
+msgid "Local sellers across India"
+msgstr "भारत भर के स्थानीय विक्रेता"
+
+msgid "Local sellers across Maharashtra"
+msgstr "महाराष्ट्र भर के स्थानीय विक्रेता"
+
+msgid "Location and fulfilment"
+msgstr "स्थान और सामान सौंपने की व्यवस्था"
+
+msgid "Location map"
+msgstr "स्थान का मानचित्र"
+
+msgid "Longitude"
+msgstr "देशांतर"
+
+msgid "MAHARASHTRA, INDIA"
+msgstr "महाराष्ट्र, भारत"
+
+msgid "Madhya Pradesh"
+msgstr "मध्य प्रदेश"
+
+msgid "Maharashtra"
+msgstr "महाराष्ट्र"
+
+msgid "Maharashtra’s marketplace for"
+msgstr "महाराष्ट्र का बाज़ार"
+
+msgid "Main navigation"
+msgstr "मुख्य नेविगेशन"
+
+msgid "Manage inventory"
+msgstr "स्टॉक प्रबंधन"
+
+msgid "Manage request"
+msgstr "अनुरोध प्रबंधन"
+
+msgid "Manage staff invitations, seller documents and marketplace activity."
+msgstr ""
+"स्टाफ़ निमंत्रण, विक्रेता दस्तावेज़ और बाज़ार की गतिविधियाँ प्रबंधित करें।"
+
+msgid "Manipur"
+msgstr "मणिपुर"
+
+msgid "Manufacture year"
+msgstr "निर्माण वर्ष"
+
+msgid "Mark all read"
+msgstr "सभी को पढ़ा चिह्नित करें"
+
+msgid "Mark dispatched"
+msgstr "भेजा गया चिह्नित करें"
+
+msgid "Mark messages read"
+msgstr "संदेश पढ़े गए चिह्नित करें"
+
+msgid "Mark read"
+msgstr "पढ़ा गया चिह्नित करें"
+
+msgid "Mark ready for pickup"
+msgstr "पिकअप के लिए तैयार चिह्नित करें"
+
+msgid "Marketplace"
+msgstr "बाज़ार"
+
+msgid "Marketplace actions"
+msgstr "बाज़ार के विकल्प"
+
+msgid "Marketplace categories"
+msgstr "बाज़ार की श्रेणियाँ"
+
+msgid "Marketplace mode"
+msgstr "बाज़ार मोड"
+
+msgid "Marketplace operations and account oversight"
+msgstr "बाज़ार संचालन और खातों की निगरानी"
+
+msgid "Marketplace policies"
+msgstr "बाज़ार की नीतियाँ"
+
+msgid "Marketplace safeguards"
+msgstr "बाज़ार के सुरक्षा उपाय"
+
+msgid "Marketplace update"
+msgstr "बाज़ार अपडेट"
+
+msgid "Marketplace user"
+msgstr "बाज़ार उपयोगकर्ता"
+
+msgid "Marketplace users"
+msgstr "बाज़ार उपयोगकर्ता"
+
+msgid "Material"
+msgstr "सामग्री"
+
+msgid "Max age (months)"
+msgstr "अधिकतम आयु (महीने)"
+
+msgid "Max price"
+msgstr "अधिकतम कीमत"
+
+msgid "Maximum order units"
+msgstr "प्रति ऑर्डर अधिकतम इकाइयाँ"
+
+msgid "Medical or supporting record photo"
+msgstr "चिकित्सा या सहायक रिकॉर्ड की तस्वीर"
+
+msgid "Medical or supporting record photo (optional, private)"
+msgstr "चिकित्सा या सहायक रिकॉर्ड की तस्वीर (वैकल्पिक, निजी)"
+
+msgid "Meghalaya"
+msgstr "मेघालय"
+
+msgid "Message"
+msgstr "संदेश"
+
+msgid "Message seller"
+msgstr "विक्रेता को संदेश भेजें"
+
+msgid "Message to seller"
+msgstr "विक्रेता के लिए संदेश"
+
+msgid "Messages"
+msgstr "संदेश"
+
+msgid "Milk yield cannot be negative."
+msgstr "दूध उत्पादन नकारात्मक नहीं हो सकता।"
+
+msgid "Milkings per day"
+msgstr "प्रतिदिन दुहने की संख्या"
+
+msgid "Min age (months)"
+msgstr "न्यूनतम आयु (महीने)"
+
+msgid "Min milk yield (L)"
+msgstr "न्यूनतम दूध उत्पादन (लीटर)"
+
+msgid "Min price"
+msgstr "न्यूनतम कीमत"
+
+msgid "Minimum order units"
+msgstr "प्रति ऑर्डर न्यूनतम इकाइयाँ"
+
+msgid "Mizoram"
+msgstr "मिज़ोरम"
+
+msgid "Model"
+msgstr "मॉडल"
+
+msgid "Moderation reason"
+msgstr "मॉडरेशन का कारण"
+
+msgid "Months pregnant"
+msgstr "गर्भावस्था के महीने"
+
+msgid "Morning, evening and historical milk yields"
+msgstr "सुबह, शाम और पहले का दूध उत्पादन"
+
+msgid "Move to review"
+msgstr "समीक्षा में भेजें"
+
+msgid "My cow requests"
+msgstr "मेरे गाय खरीद अनुरोध"
+
+msgid "My listings"
+msgstr "मेरी लिस्टिंग"
+
+msgid "My review decisions"
+msgstr "मेरे समीक्षा निर्णय"
+
+msgid "My support cases"
+msgstr "मेरे सहायता मामले"
+
+msgid "Nagaland"
+msgstr "नागालैंड"
+
+msgid "Name or email"
+msgstr "नाम या ईमेल"
+
+msgid "Name, breed or town"
+msgstr "नाम, नस्ल या कस्बा"
+
+msgid "Net quantity"
+msgstr "शुद्ध मात्रा"
+
+msgid "New"
+msgstr "नया"
+
+msgid ""
+"New cow photos replace the previous set. Leave uploads blank to keep an "
+"existing set of 4 or 5 cow photos and its record."
+msgstr ""
+"नई तस्वीरें पिछले सेट की जगह लेंगी। 4 या 5 मौजूदा तस्वीरें और रिकॉर्ड रखने "
+"के लिए नया अपलोड खाली छोड़ दें।"
+
+msgid "New cow purchase request"
+msgstr "गाय खरीदने का नया अनुरोध"
+
+msgid "New message"
+msgstr "नया संदेश"
+
+msgid "New order"
+msgstr "नया ऑर्डर"
+
+msgid "New password"
+msgstr "नया पासवर्ड"
+
+msgid "New password confirmation"
+msgstr "नए पासवर्ड की पुष्टि"
+
+msgid "New review assignment"
+msgstr "नया समीक्षा कार्य"
+
+msgid "New support or dispute case"
+msgstr "नया सहायता या विवाद मामला"
+
+msgid "Newest first"
+msgstr "सबसे नया पहले"
+
+msgid "Next"
+msgstr "आगे"
+
+msgid "No"
+msgstr "नहीं"
+
+msgid "No accounts match."
+msgstr "कोई खाता मेल नहीं खाता।"
+
+msgid "No assisted listings yet."
+msgstr "सहायता से बनी कोई लिस्टिंग नहीं है।"
+
+msgid "No audit events yet."
+msgstr "अभी कोई ऑडिट प्रविष्टि नहीं है।"
+
+msgid "No cases to show."
+msgstr "दिखाने के लिए कोई मामला नहीं है।"
+
+msgid "No conversations yet."
+msgstr "अभी कोई बातचीत नहीं है।"
+
+msgid "No decisions on this revision."
+msgstr "इस संस्करण पर कोई निर्णय नहीं है।"
+
+msgid "No listings to show."
+msgstr "दिखाने के लिए कोई लिस्टिंग नहीं है।"
+
+msgid "No matching listings"
+msgstr "कोई लिस्टिंग मेल नहीं खाती"
+
+msgid "No messages in this conversation."
+msgstr "इस बातचीत में कोई संदेश नहीं है।"
+
+msgid "No notifications yet."
+msgstr "अभी कोई सूचना नहीं है।"
+
+msgid "No orders yet."
+msgstr "अभी कोई ऑर्डर नहीं है।"
+
+msgid "No photos yet."
+msgstr "अभी कोई फ़ोटो नहीं है।"
+
+msgid "No published reviews."
+msgstr "कोई प्रकाशित समीक्षा नहीं है।"
+
+msgid "No ratings yet."
+msgstr "अभी कोई रेटिंग नहीं है।"
+
+msgid "No reference entries."
+msgstr "कोई संदर्भ प्रविष्टि नहीं है।"
+
+msgid "No requests yet."
+msgstr "अभी कोई अनुरोध नहीं है।"
+
+msgid "No review decisions yet."
+msgstr "अभी कोई समीक्षा निर्णय नहीं है।"
+
+msgid "No review tasks match."
+msgstr "कोई समीक्षा कार्य मेल नहीं खाता।"
+
+msgid "No saved addresses."
+msgstr "कोई सहेजा हुआ पता नहीं है।"
+
+msgid "No supporting files."
+msgstr "कोई सहायक फ़ाइल नहीं है।"
+
+msgid "No tasks awaiting review."
+msgstr "कोई कार्य समीक्षा की प्रतीक्षा में नहीं है।"
+
+msgid "No verification requests yet."
+msgstr "अभी कोई सत्यापन अनुरोध नहीं है।"
+
+msgid "Note"
+msgstr "टिप्पणी"
+
+msgid "Notifications"
+msgstr "सूचनाएँ"
+
+msgid "Odisha"
+msgstr "ओडिशा"
+
+msgid "Offer (INR)"
+msgstr "मूल्य प्रस्ताव (INR)"
+
+msgid "Offer history"
+msgstr "प्रस्तावों का इतिहास"
+
+msgid "Offer pickup or delivery."
+msgstr "पिकअप या डिलीवरी उपलब्ध कराएँ।"
+
+msgid "Old password"
+msgstr "पुराना पासवर्ड"
+
+msgid "One account for buying and selling."
+msgstr "खरीद और बिक्री के लिए एक खाता।"
+
+msgid "One of the images could not be read."
+msgstr "एक छवि फ़ाइल पढ़ी नहीं जा सकी।"
+
+msgid "One or more products are pickup only."
+msgstr "कुछ उत्पाद केवल पिकअप के लिए हैं।"
+
+msgid "One or more products cannot be delivered to your district."
+msgstr "कुछ उत्पाद आपके ज़िले में नहीं भेजे जा सकते।"
+
+msgid "One or more products require delivery."
+msgstr "कुछ उत्पादों के लिए डिलीवरी आवश्यक है।"
+
+msgid "One-time delivery address"
+msgstr "एक बार उपयोग का डिलीवरी पता"
+
+msgid "Only an active transaction can be disputed."
+msgstr "केवल सक्रिय लेनदेन पर विवाद दर्ज कर सकते हैं।"
+
+msgid "Only the current draft can be submitted."
+msgstr "केवल मौजूदा मसौदा भेजा जा सकता है।"
+
+msgid "Open"
+msgstr "खुला"
+
+msgid "Open a support or dispute case"
+msgstr "सहायता या विवाद का मामला दर्ज करें"
+
+msgid "Open a support request"
+msgstr "सहायता अनुरोध दर्ज करें"
+
+msgid "Open cases"
+msgstr "खुले मामले"
+
+msgid "Open conversation"
+msgstr "बातचीत खोलें"
+
+msgid "Open queue tasks"
+msgstr "कतार में खुले कार्य"
+
+msgid "Open the verification link for your new email."
+msgstr "नए ईमेल के लिए सत्यापन लिंक खोलें।"
+
+msgid "Open this link to reset your Pashudhan password."
+msgstr "पशुधन पासवर्ड रीसेट करने के लिए यह लिंक खोलें।"
+
+msgid "Open this pin in OpenStreetMap"
+msgstr "यह पिन OpenStreetMap में खोलें"
+
+msgid "Opened by"
+msgstr "दर्ज करने वाला"
+
+msgid "Order"
+msgstr "ऑर्डर"
+
+msgid "Order acceptance window (hours)"
+msgstr "ऑर्डर स्वीकारने की अवधि (घंटे)"
+
+msgid "Order receipt"
+msgstr "ऑर्डर की रसीद"
+
+msgid "Order summary"
+msgstr "ऑर्डर का सारांश"
+
+msgid "Order updated"
+msgstr "ऑर्डर अपडेट हुआ"
+
+msgid "Orders"
+msgstr "ऑर्डर"
+
+msgid "Orders placed."
+msgstr "ऑर्डर दर्ज किए गए।"
+
+msgid "Origin"
+msgstr "मूल स्थान"
+
+msgid "Other"
+msgstr "अन्य"
+
+msgid "Out of stock"
+msgstr "स्टॉक समाप्त"
+
+msgid "Overview"
+msgstr "अवलोकन"
+
+msgid "Ownership evidence"
+msgstr "स्वामित्व का दस्तावेज़"
+
+msgid "Ownership evidence (private PDF)"
+msgstr "स्वामित्व का दस्तावेज़ (निजी PDF)"
+
+msgid "PIN code"
+msgstr "पिन कोड"
+
+msgid "Packaged product"
+msgstr "पैक किया हुआ उत्पाद"
+
+msgid "Packaging information"
+msgstr "पैकेजिंग की जानकारी"
+
+msgid "Packed or manufactured on"
+msgstr "पैकिंग या निर्माण की तारीख"
+
+msgid "Page %(number)s of %(total)s"
+msgstr "पृष्ठ %(number)s / %(total)s"
+
+msgid "Page not found"
+msgstr "पृष्ठ नहीं मिला"
+
+msgid "Pages"
+msgstr "पृष्ठ"
+
+msgid "Pashudhan"
+msgstr "पशुधन"
+
+msgid ""
+"Pashudhan connects buyers and sellers of cows, cow-milk products and farm "
+"equipment across India. Listing reviewers check submissions before "
+"publication."
+msgstr ""
+"पशुधन भारत भर में गायों, गाय के दूध से बने उत्पादों और कृषि उपकरणों के "
+"खरीदारों और विक्रेताओं को जोड़ता है। लिस्टिंग की प्रकाशन से पहले समीक्षा "
+"होती है।"
+
+msgid ""
+"Pashudhan connects buyers and sellers of cows, cow-milk products and farm "
+"equipment in Maharashtra. Listing reviewers check submissions before "
+"publication."
+msgstr ""
+"पशुधन महाराष्ट्र में गायों, गाय के दूध के उत्पादों और कृषि उपकरणों के "
+"खरीदारों और विक्रेताओं को जोड़ता है। समीक्षक प्रकाशन से पहले लिस्टिंग जाँचते"
+" हैं।"
+
+msgid "Pashudhan password reset"
+msgstr "पशुधन पासवर्ड रीसेट"
+
+msgid "Pashudhan reviewer invitation"
+msgstr "पशुधन समीक्षक आमंत्रण"
+
+msgid "Password"
+msgstr "पासवर्ड"
+
+msgid "Password changed"
+msgstr "पासवर्ड बदला गया"
+
+msgid "Passwords must match."
+msgstr "दोनों पासवर्ड एक जैसे होने चाहिए।"
+
+msgid "Pay at pickup"
+msgstr "पिकअप पर भुगतान"
+
+msgid "Pay at pickup or on delivery where available."
+msgstr "पिकअप या उपलब्ध होने पर डिलीवरी पर भुगतान करें।"
+
+msgid ""
+"Pay the seller at pickup or on delivery. Cow buyers arrange direct payment "
+"with the seller at handover."
+msgstr ""
+"विक्रेता को पिकअप या डिलीवरी पर भुगतान करें। गाय के खरीदार सुपुर्दगी पर सीधे"
+" भुगतान की व्यवस्था करते हैं।"
+
+msgid "Payment method"
+msgstr "भुगतान का तरीका"
+
+msgid "Payment status"
+msgstr "भुगतान की स्थिति"
+
+msgid "Payment status updated"
+msgstr "भुगतान की स्थिति अपडेट हुई"
+
+msgid "Pending"
+msgstr "लंबित"
+
+msgid "Pending acceptance"
+msgstr "स्वीकृति की प्रतीक्षा"
+
+msgid "Pending review"
+msgstr "समीक्षा लंबित"
+
+msgid "Phone number"
+msgstr "फ़ोन नंबर"
+
+msgid "Photos and documents"
+msgstr "फ़ोटो और दस्तावेज़"
+
+msgid "Pickup"
+msgstr "पिकअप"
+
+msgid "Pickup PIN code"
+msgstr "पिकअप का पिन कोड"
+
+msgid "Pickup available"
+msgstr "पिकअप उपलब्ध"
+
+msgid "Pickup landmark"
+msgstr "पिकअप के पास की पहचान"
+
+msgid "Pickup or transport arrangements"
+msgstr "पिकअप या परिवहन व्यवस्था"
+
+msgid "Pickup total"
+msgstr "पिकअप की कुल राशि"
+
+msgid "Pin map center"
+msgstr "मानचित्र के केंद्र पर पिन लगाएँ"
+
+msgid "Place orders"
+msgstr "ऑर्डर करें"
+
+msgid "Platform settings"
+msgstr "प्लेटफ़ॉर्म सेटिंग्स"
+
+msgid "Policies"
+msgstr "नीतियाँ"
+
+msgid "Power supply and voltage"
+msgstr "बिजली की आपूर्ति और वोल्टेज"
+
+msgid "Pregnancy status"
+msgstr "गर्भावस्था की स्थिति"
+
+msgid "Previous"
+msgstr "पिछला"
+
+msgid "Previous calves"
+msgstr "पहले के बछड़े"
+
+msgid "Previous revision"
+msgstr "पिछला संस्करण"
+
+msgid "Price"
+msgstr "कीमत"
+
+msgid "Price (INR)"
+msgstr "कीमत (INR)"
+
+msgid "Price is negotiable"
+msgstr "कीमत पर बातचीत संभव है"
+
+msgid "Price must be greater than zero."
+msgstr "कीमत शून्य से अधिक होनी चाहिए।"
+
+msgid "Price: high to low"
+msgstr "कीमत: अधिक से कम"
+
+msgid "Price: low to high"
+msgstr "कीमत: कम से अधिक"
+
+msgid "Print receipt"
+msgstr "रसीद छापें"
+
+msgid "Privacy policy"
+msgstr "गोपनीयता नीति"
+
+msgid "Private FSSAI number or applicability explanation"
+msgstr "निजी FSSAI नंबर या लागू नहीं होने की वजह"
+
+msgid "Private address"
+msgstr "निजी पता"
+
+msgid "Private ear tag or ID"
+msgstr "निजी कान का टैग या पहचान संख्या"
+
+msgid "Private evidence"
+msgstr "निजी दस्तावेज़"
+
+msgid "Private pickup address"
+msgstr "सामान लेने का निजी पता"
+
+msgid "Private serial number"
+msgstr "निजी सीरियल नंबर"
+
+msgid "Product"
+msgstr "उत्पाद"
+
+msgid "Product specifications"
+msgstr "उत्पाद का विवरण"
+
+msgid "Product type"
+msgstr "उत्पाद का प्रकार"
+
+msgid "Profile"
+msgstr "प्रोफ़ाइल"
+
+msgid "Profile updated."
+msgstr "प्रोफ़ाइल अपडेट की गई।"
+
+msgid "Public listing"
+msgstr "सार्वजनिक लिस्टिंग"
+
+msgid "Publish rating"
+msgstr "रेटिंग प्रकाशित करें"
+
+msgid "Published"
+msgstr "प्रकाशित"
+
+msgid "Published listings"
+msgstr "प्रकाशित लिस्टिंग"
+
+msgid "Puducherry"
+msgstr "पुदुचेरी"
+
+msgid "Punjab"
+msgstr "पंजाब"
+
+msgid "Purchase orders"
+msgstr "खरीद ऑर्डर"
+
+msgid "Purchase reviews"
+msgstr "खरीद की समीक्षाएँ"
+
+msgid "Quantity"
+msgstr "मात्रा"
+
+msgid "Raise a dispute"
+msgstr "विवाद दर्ज करें"
+
+msgid "Rajasthan"
+msgstr "राजस्थान"
+
+msgid "Rate purchase"
+msgstr "खरीद को रेटिंग दें"
+
+msgid "Rate your purchase"
+msgstr "अपनी खरीद को रेटिंग दें"
+
+msgid "Rating submitted for moderation."
+msgstr "रेटिंग समीक्षा के लिए भेजी गई।"
+
+msgid "Ratings"
+msgstr "रेटिंग"
+
+msgid "Read marketplace policies"
+msgstr "बाज़ार की नीतियाँ पढ़ें"
+
+msgid "Ready for pickup"
+msgstr "पिकअप के लिए तैयार"
+
+msgid "Reason"
+msgstr "कारण"
+
+msgid "Reason for sale"
+msgstr "बिक्री का कारण"
+
+msgid "Reason or details"
+msgstr "कारण या विवरण"
+
+msgid "Reasons and required corrections"
+msgstr "कारण और आवश्यक सुधार"
+
+msgid "Recent activity"
+msgstr "हाल की गतिविधि"
+
+msgid "Recent orders"
+msgstr "हाल के ऑर्डर"
+
+msgid "Recent sales orders"
+msgstr "हाल के बिक्री ऑर्डर"
+
+msgid "Recently added"
+msgstr "हाल में जोड़ी गई लिस्टिंग"
+
+msgid "Record"
+msgstr "रिकॉर्ड"
+
+msgid "Record of seller consent"
+msgstr "विक्रेता की सहमति का रिकॉर्ड"
+
+msgid "Reference data"
+msgstr "संदर्भ डेटा"
+
+msgid "Reference entries"
+msgstr "संदर्भ प्रविष्टियाँ"
+
+msgid "Reference group"
+msgstr "संदर्भ समूह"
+
+msgid "Reference label"
+msgstr "संदर्भ लेबल"
+
+msgid "Refurbished"
+msgstr "मरम्मत कर नवीनीकृत"
+
+msgid "Reject"
+msgstr "अस्वीकार करें"
+
+msgid "Reject order"
+msgstr "ऑर्डर अस्वीकार करें"
+
+msgid "Rejected"
+msgstr "अस्वीकृत"
+
+msgid "Rejected decisions"
+msgstr "अस्वीकृति के निर्णय"
+
+msgid "Relevance"
+msgstr "प्रासंगिकता"
+
+msgid "Remember me on this device"
+msgstr "इस डिवाइस पर मुझे याद रखें"
+
+msgid "Remove"
+msgstr "हटाएँ"
+
+msgid "Remove favourite"
+msgstr "पसंदीदा से हटाएँ"
+
+msgid "Replace stock using the quantity above after approval"
+msgstr "मंज़ूरी के बाद ऊपर दी गई मात्रा से स्टॉक बदलें"
+
+msgid "Replace the previous set with 4 or 5 cow photos."
+msgstr "पिछले सेट की जगह गाय की 4 या 5 तस्वीरें अपलोड करें।"
+
+msgid "Report listing"
+msgstr "लिस्टिंग की शिकायत करें"
+
+msgid "Report payment received"
+msgstr "भुगतान प्राप्त होने की सूचना दें"
+
+msgid "Report this user"
+msgstr "इस उपयोगकर्ता की शिकायत करें"
+
+msgid "Reported by seller"
+msgstr "विक्रेता ने दर्ज किया"
+
+msgid "Reported user"
+msgstr "रिपोर्ट किया गया उपयोगकर्ता"
+
+msgid "Request a cow inspection or purchase"
+msgstr "गाय के निरीक्षण या खरीद का अनुरोध करें"
+
+msgid "Request a new link"
+msgstr "नई लिंक माँगें"
+
+msgid "Request changes"
+msgstr "बदलाव का अनुरोध करें"
+
+msgid "Request details"
+msgstr "अनुरोध का विवरण"
+
+msgid "Request inspection"
+msgstr "निरीक्षण का अनुरोध करें"
+
+msgid "Resend verification"
+msgstr "सत्यापन लिंक फिर भेजें"
+
+msgid "Reserved"
+msgstr "आरक्षित"
+
+msgid "Reset your password"
+msgstr "पासवर्ड रीसेट करें"
+
+msgid "Resolve by cancelling transaction"
+msgstr "लेनदेन रद्द करके समाधान करें"
+
+msgid "Resolve case"
+msgstr "मामले का समाधान करें"
+
+msgid "Resolve existing reservations before replacing the batch or stock."
+msgstr "बैच या स्टॉक बदलने से पहले मौजूदा आरक्षणों का समाधान करें।"
+
+msgid "Resolved"
+msgstr "सुलझाया गया"
+
+msgid "Response to reviewer feedback"
+msgstr "समीक्षक की प्रतिक्रिया का उत्तर"
+
+msgid "Return or refund terms"
+msgstr "वापसी या धनवापसी की शर्तें"
+
+msgid "Review assignments"
+msgstr "समीक्षा का आवंटन"
+
+msgid "Review decision"
+msgstr "समीक्षा निर्णय"
+
+msgid "Review decision saved."
+msgstr "समीक्षा निर्णय सहेजा गया।"
+
+msgid "Review history"
+msgstr "समीक्षा इतिहास"
+
+msgid "Review listings and request corrections before publication."
+msgstr "लिस्टिंग प्रकाशित करने से पहले उसकी समीक्षा करें और सुधार माँगें।"
+
+msgid "Review queue"
+msgstr "समीक्षा कतार"
+
+msgid "Reviewer account activated."
+msgstr "समीक्षक का खाता सक्रिय किया गया।"
+
+msgid "Reviewer dashboard"
+msgstr "समीक्षक डैशबोर्ड"
+
+msgid "Reviewer email"
+msgstr "समीक्षक का ईमेल"
+
+msgid "Reviewer invitation"
+msgstr "समीक्षक का आमंत्रण"
+
+msgid "Reviewer sign in"
+msgstr "समीक्षक साइन इन"
+
+msgid "Revision"
+msgstr "संस्करण"
+
+msgid "Revoke reviewer access"
+msgstr "समीक्षक की पहुँच रद्द करें"
+
+msgid "Role"
+msgstr "भूमिका"
+
+msgid "Sahiwal"
+msgstr "साहीवाल"
+
+msgid "Sales orders"
+msgstr "बिक्री ऑर्डर"
+
+msgid "Save address"
+msgstr "पता सहेजें"
+
+msgid "Save and submit for independent review"
+msgstr "सहेजें और स्वतंत्र समीक्षा के लिए भेजें"
+
+msgid "Save decision"
+msgstr "निर्णय सहेजें"
+
+msgid "Save draft"
+msgstr "मसौदा सहेजें"
+
+msgid ""
+"Save drafts now. Seller verification is required before you submit listings "
+"for review."
+msgstr ""
+"अभी मसौदे सहेजें। समीक्षा के लिए लिस्टिंग भेजने से पहले विक्रेता सत्यापन "
+"आवश्यक है।"
+
+msgid "Save favourite"
+msgstr "पसंदीदा में सहेजें"
+
+msgid "Save password"
+msgstr "पासवर्ड सहेजें"
+
+msgid "Save profile"
+msgstr "प्रोफ़ाइल सहेजें"
+
+msgid "Save reference"
+msgstr "संदर्भ सहेजें"
+
+msgid "Save review decision"
+msgstr "समीक्षा निर्णय सहेजें"
+
+msgid "Save settings"
+msgstr "सेटिंग्स सहेजें"
+
+msgid "Save stock"
+msgstr "स्टॉक सहेजें"
+
+msgid "Saved delivery address"
+msgstr "सहेजा गया डिलीवरी पता"
+
+msgid "Schedule and complete an inspection before handover."
+msgstr "सुपुर्दगी से पहले निरीक्षण तय करें और पूरा करें।"
+
+msgid "Schedule inspection"
+msgstr "निरीक्षण तय करें"
+
+msgid "Search"
+msgstr "खोजें"
+
+msgid "Search cows, dairy or equipment…"
+msgstr "गायें, दुग्ध उत्पाद या उपकरण खोजें…"
+
+msgid "Search the marketplace"
+msgstr "बाज़ार में खोजें"
+
+msgid "Select a state or union territory"
+msgstr "राज्य या केंद्र शासित प्रदेश चुनें"
+
+msgid "Select a valid choice. %(value)s is not one of the available choices."
+msgstr "वैध विकल्प चुनें। %(value)s उपलब्ध नहीं है।"
+
+msgid ""
+"Select a valid choice. That choice is not one of the available choices."
+msgstr "उपलब्ध विकल्पों में से एक चुनें।"
+
+msgid "Select a valid location on the map."
+msgstr "मानचित्र पर सही स्थान चुनें।"
+
+msgid "Select lactating or dry for an adult cow."
+msgstr "वयस्क गाय के लिए दूध देने वाली या सूखी चुनें।"
+
+msgid "Select pregnancy and enter a current or future date."
+msgstr "गर्भवती विकल्प चुनें और आज की या भविष्य की तारीख डालें।"
+
+msgid "Select pregnancy and enter a duration from one to ten months."
+msgstr "गर्भवती विकल्प चुनें और एक से दस महीने की अवधि डालें।"
+
+msgid "Select the state or union territory for this address."
+msgstr "इस पते का राज्य या केंद्र शासित प्रदेश चुनें।"
+
+msgid "Seller"
+msgstr "विक्रेता"
+
+msgid "Seller and evidence"
+msgstr "विक्रेता और दस्तावेज़"
+
+msgid "Seller can arrange transport"
+msgstr "विक्रेता परिवहन की व्यवस्था कर सकता है"
+
+msgid "Seller consent"
+msgstr "विक्रेता की सहमति"
+
+msgid "Seller dashboard"
+msgstr "विक्रेता डैशबोर्ड"
+
+msgid "Seller description language"
+msgstr "विक्रेता के विवरण की भाषा"
+
+msgid "Seller email"
+msgstr "विक्रेता का ईमेल"
+
+msgid "Seller handover confirmation"
+msgstr "विक्रेता की सुपुर्दगी की पुष्टि"
+
+msgid "Seller mode"
+msgstr "विक्रेता मोड"
+
+msgid "Seller profile"
+msgstr "विक्रेता प्रोफ़ाइल"
+
+msgid "Seller verification"
+msgstr "विक्रेता सत्यापन"
+
+msgid "Seller verification decision"
+msgstr "विक्रेता सत्यापन का निर्णय"
+
+msgid "Seller verification evidence (private PDF)"
+msgstr "विक्रेता सत्यापन दस्तावेज़ (निजी PDF)"
+
+msgid "Seller verification is required before appeal."
+msgstr "अपील से पहले विक्रेता सत्यापन आवश्यक है।"
+
+msgid "Seller verification is required before submission."
+msgstr "भेजने से पहले विक्रेता सत्यापन आवश्यक है।"
+
+msgid "Seller verification requested"
+msgstr "विक्रेता सत्यापन का अनुरोध आया"
+
+msgid "Seller verification updated"
+msgstr "विक्रेता सत्यापन अपडेट हुआ"
+
+msgid ""
+"Sellers are responsible for truthful listings and lawful trade. Buyers and "
+"sellers must independently confirm eligibility, required documents and "
+"lawful fulfilment before completing transactions."
+msgstr ""
+"सही लिस्टिंग और कानूनी व्यापार की ज़िम्मेदारी विक्रेता की है। लेनदेन पूरा "
+"करने से पहले दोनों पक्ष पात्रता, आवश्यक दस्तावेज़ और कानूनी सुपुर्दगी की "
+"स्वतंत्र पुष्टि करें।"
+
+msgid ""
+"Send an inspection or purchase request. When an offer is accepted, the cow "
+"is reserved. Both parties confirm handover after the inspection."
+msgstr ""
+"निरीक्षण या खरीद का अनुरोध भेजें। प्रस्ताव स्वीकार होते ही गाय आरक्षित होती "
+"है। निरीक्षण के बाद दोनों पक्ष सुपुर्दगी की पुष्टि करते हैं।"
+
+msgid "Send counteroffer"
+msgstr "जवाबी प्रस्ताव भेजें"
+
+msgid "Send link"
+msgstr "लिंक भेजें"
+
+msgid "Send message"
+msgstr "संदेश भेजें"
+
+msgid "Send request"
+msgstr "अनुरोध भेजें"
+
+msgid "Send reset link"
+msgstr "रीसेट लिंक भेजें"
+
+msgid "Set replacement stock for the new dairy batch."
+msgstr "दुग्ध उत्पाद के नए बैच के लिए बदला हुआ स्टॉक दर्ज करें।"
+
+msgid "Settings"
+msgstr "सेटिंग्स"
+
+msgid "Settings saved."
+msgstr "सेटिंग्स सहेजी गईं।"
+
+msgid "Shop cow milk, ghee, paneer and more from local producers."
+msgstr "स्थानीय उत्पादकों से गाय का दूध, घी, पनीर और अन्य उत्पाद खरीदें।"
+
+msgid "Shopping cart"
+msgstr "खरीदारी कार्ट"
+
+msgid "Show listings on map"
+msgstr "लिस्टिंग मानचित्र पर देखें"
+
+msgid "Showing approximate areas for pinned listings on this page."
+msgstr "इस पृष्ठ की पिन की गई लिस्टिंग के अनुमानित क्षेत्र दिखाए गए हैं।"
+
+msgid "Sign in"
+msgstr "साइन इन करें"
+
+msgid "Sign in to buy"
+msgstr "खरीदने के लिए साइन इन करें"
+
+msgid ""
+"Sign in to send a support request. You can also check the status of your "
+"existing requests from your account."
+msgstr ""
+"सहायता अनुरोध भेजने के लिए साइन इन करें। खाते से पुराने अनुरोधों की स्थिति "
+"भी देख सकते हैं।"
+
+msgid "Sign in with your new password."
+msgstr "नए पासवर्ड से साइन इन करें।"
+
+msgid "Sign out"
+msgstr "साइन आउट करें"
+
+msgid "Sign out before accepting a reviewer invitation."
+msgstr "समीक्षक का आमंत्रण स्वीकारने से पहले साइन आउट करें।"
+
+msgid "Sign out to switch accounts"
+msgstr "खाता बदलने के लिए साइन आउट करें"
+
+msgid "Sikkim"
+msgstr "सिक्किम"
+
+msgid "Skip to content"
+msgstr "सीधे मुख्य सामग्री पर जाएँ"
+
+msgid "Sold"
+msgstr "बिकी"
+
+msgid "Something went wrong"
+msgstr "कुछ गड़बड़ हुई"
+
+msgid "Sort by"
+msgstr "क्रम चुनें"
+
+msgid "Specification"
+msgstr "विनिर्देश"
+
+msgid "Specifications"
+msgstr "विनिर्देश"
+
+msgid "Staff access"
+msgstr "स्टाफ़ प्रवेश"
+
+msgid "Stars"
+msgstr "सितारे"
+
+msgid "Start selling"
+msgstr "बेचना शुरू करें"
+
+msgid "State"
+msgstr "राज्य"
+
+msgid "State or union territory"
+msgstr "राज्य या केंद्र शासित प्रदेश"
+
+msgid "Status"
+msgstr "स्थिति"
+
+msgid "Stock"
+msgstr "स्टॉक"
+
+msgid "Stock changed. Refresh the page and try again."
+msgstr "स्टॉक बदल गया। पेज रीफ़्रेश करें और फिर प्रयास करें।"
+
+msgid "Stock updated."
+msgstr "स्टॉक अपडेट हुआ।"
+
+msgid "Stock updates require a verified seller and an approved product."
+msgstr "स्टॉक बदलने के लिए सत्यापित विक्रेता और मंज़ूर उत्पाद चाहिए।"
+
+msgid "Storage and temperature"
+msgstr "भंडारण और तापमान"
+
+msgid "Street and house number"
+msgstr "सड़क और मकान नंबर"
+
+msgid "Submit"
+msgstr "भेजें"
+
+msgid "Submit evidence"
+msgstr "दस्तावेज़ भेजें"
+
+msgid "Submit for review"
+msgstr "समीक्षा के लिए भेजें"
+
+msgid "Submit rating"
+msgstr "रेटिंग भेजें"
+
+msgid "Submitted"
+msgstr "भेजा गया"
+
+msgid "Subtotal"
+msgstr "उप-योग"
+
+msgid "Supplementary evidence"
+msgstr "अतिरिक्त दस्तावेज़"
+
+msgid "Supplementary evidence (private PDF)"
+msgstr "अतिरिक्त दस्तावेज़ (निजी PDF)"
+
+msgid "Support cases"
+msgstr "सहायता मामले"
+
+msgid "Support request"
+msgstr "सहायता अनुरोध"
+
+msgid "Suspend account"
+msgstr "खाता निलंबित करें"
+
+msgid "Suspend listing"
+msgstr "लिस्टिंग निलंबित करें"
+
+msgid "Suspended"
+msgstr "निलंबित"
+
+msgid "Switch to Buyer mode"
+msgstr "खरीदार मोड में जाएँ"
+
+msgid "Switch to the matching marketplace mode and verify your email."
+msgstr "संबंधित मोड में जाएँ और अपना ईमेल सत्यापित करें।"
+
+msgid "Taluka"
+msgstr "तालुका"
+
+msgid "Tamil Nadu"
+msgstr "तमिलनाडु"
+
+msgid "Telangana"
+msgstr "तेलंगाना"
+
+msgid "Terms of use"
+msgstr "उपयोग की शर्तें"
+
+msgid "The email or password is incorrect for this sign-in."
+msgstr "इस साइन इन के लिए ईमेल या पासवर्ड गलत है।"
+
+msgid "The expiry must be current and on or after the packing date."
+msgstr ""
+"समाप्ति की तारीख बीती हुई न हो और पैकिंग की तारीख के बराबर या उसके बाद हो।"
+
+msgid "The inspection must be within the reservation window."
+msgstr "निरीक्षण आरक्षण अवधि के अंदर होना चाहिए।"
+
+msgid "The marketplace is busy. Try again shortly."
+msgstr "बाज़ार अभी व्यस्त है। थोड़ी देर में फिर प्रयास करें।"
+
+msgid "The maximum cannot be below the minimum."
+msgstr "अधिकतम मात्रा न्यूनतम मात्रा से कम नहीं हो सकती।"
+
+msgid "The public map shows the general area. The exact pin stays private."
+msgstr ""
+"सार्वजनिक मानचित्र पर सामान्य क्षेत्र दिखता है। सटीक पिन निजी रहता है।"
+
+msgid "The quantity is outside this product's order limits."
+msgstr "मात्रा इस उत्पाद की ऑर्डर सीमा से बाहर है।"
+
+msgid "The requested quantity is unavailable."
+msgstr "माँगी गई मात्रा उपलब्ध नहीं है।"
+
+msgid "The two password fields didn’t match."
+msgstr "दोनों पासवर्ड मेल नहीं खाते।"
+
+msgid "The yield observation precedes the last calving."
+msgstr "दूध उत्पादन दर्ज करने की तारीख पिछले ब्याने से पहले की है।"
+
+msgid "This account is currently ineligible for reviewer appointment."
+msgstr "यह खाता अभी समीक्षक नियुक्ति के लिए पात्र नहीं है।"
+
+msgid "This action is unavailable for the current order state."
+msgstr "ऑर्डर की मौजूदा स्थिति में यह कार्रवाई उपलब्ध नहीं है।"
+
+msgid "This action is unavailable for the current request state."
+msgstr "अनुरोध की मौजूदा स्थिति में यह कार्रवाई उपलब्ध नहीं है।"
+
+msgid "This case is already closed."
+msgstr "यह मामला पहले ही बंद हो चुका है।"
+
+msgid "This cow is already reserved."
+msgstr "यह गाय पहले से आरक्षित है।"
+
+msgid "This cow is reserved, changed, or no longer published."
+msgstr "यह गाय आरक्षित है, विवरण बदल गया है या लिस्टिंग अब प्रकाशित नहीं है।"
+
+msgid "This cow is unavailable or belongs to your account."
+msgstr "यह गाय उपलब्ध नहीं है या आपके खाते की है।"
+
+msgid "This date cannot be in the future."
+msgstr "यह तारीख भविष्य की नहीं हो सकती।"
+
+msgid "This decision cannot be appealed."
+msgstr "इस निर्णय पर अपील नहीं की जा सकती।"
+
+msgid "This email cannot be used."
+msgstr "यह ईमेल उपयोग नहीं किया जा सकता।"
+
+msgid ""
+"This email cannot be used. If you already have an account, sign in or reset "
+"your password."
+msgstr ""
+"यह ईमेल उपयोग नहीं किया जा सकता। खाता होने पर साइन इन करें या पासवर्ड रीसेट "
+"करें।"
+
+msgid "This field is required."
+msgstr "यह जानकारी ज़रूरी है।"
+
+msgid "This invitation is invalid or has expired."
+msgstr "यह निमंत्रण अमान्य है या इसकी अवधि समाप्त हो गई है।"
+
+msgid ""
+"This is a read-only view. Marketplace participants use the matching mode to "
+"take action."
+msgstr ""
+"यह दृश्य केवल पढ़ने के लिए है। कार्रवाई के लिए लेनदेन से मेल खाने वाला मोड "
+"उपयोग करें।"
+
+msgid "This listing cannot be added to your cart."
+msgstr "यह लिस्टिंग कार्ट में नहीं जोड़ी जा सकती।"
+
+msgid "This listing cannot be edited in its current state."
+msgstr "मौजूदा स्थिति में यह लिस्टिंग नहीं बदली जा सकती।"
+
+msgid "This listing cannot be withdrawn."
+msgstr "यह लिस्टिंग वापस नहीं ली जा सकती।"
+
+msgid "This listing is no longer available."
+msgstr "यह लिस्टिंग अब उपलब्ध नहीं है।"
+
+msgid "This page may be private, expired or moved."
+msgstr ""
+"यह पेज निजी हो सकता है, उसकी अवधि समाप्त हो सकती है या उसे स्थानांतरित किया "
+"गया हो सकता है।"
+
+msgid "This payment acknowledgement is unavailable."
+msgstr "इस भुगतान की पुष्टि उपलब्ध नहीं है।"
+
+msgid "This reset link is invalid or has expired."
+msgstr "यह रीसेट लिंक अमान्य है या इसकी अवधि समाप्त हो गई है।"
+
+msgid "This review task is closed."
+msgstr "यह समीक्षा कार्य बंद हो चुका है।"
+
+msgid "This revision has already been appealed."
+msgstr "इस संस्करण पर पहले ही अपील की जा चुकी है।"
+
+msgid "This seller already has a listing for that cow ID."
+msgstr "इस विक्रेता के पास उस गाय की पहचान संख्या वाली लिस्टिंग पहले से है।"
+
+msgid "Toggle navigation"
+msgstr "नेविगेशन दिखाएँ या छिपाएँ"
+
+msgid "Too many attempts. Try again shortly."
+msgstr "बहुत अधिक प्रयास हुए। थोड़ी देर में फिर प्रयास करें।"
+
+msgid "Total"
+msgstr "कुल"
+
+msgid "Total stock including reserved units"
+msgstr "आरक्षित इकाइयों सहित कुल स्टॉक"
+
+msgid "Town or locality"
+msgstr "कस्बा या इलाका"
+
+msgid "Town, district, or PIN code"
+msgstr "शहर, ज़िला या पिन कोड"
+
+msgid "Transaction dispute"
+msgstr "लेनदेन का विवाद"
+
+msgid "Transactions"
+msgstr "लेनदेन"
+
+msgid "Tripura"
+msgstr "त्रिपुरा"
+
+msgid "Try adjusting your search or filters."
+msgstr "खोज या फ़िल्टर बदलकर देखें।"
+
+msgid "Try again shortly."
+msgstr "थोड़ी देर में फिर प्रयास करें।"
+
+msgid "Unassigned"
+msgstr "सौंपा नहीं गया"
+
+msgid "Under review"
+msgstr "जाँच जारी"
+
+msgid "Unit"
+msgstr "माप की इकाई"
+
+msgid "Unit price"
+msgstr "प्रति इकाई कीमत"
+
+msgid "Unknown"
+msgstr "अज्ञात"
+
+msgid "Unpaid"
+msgstr "भुगतान बाकी"
+
+msgid "Unread"
+msgstr "अपठित"
+
+msgid "Update"
+msgstr "अपडेट करें"
+
+msgid "Update cart"
+msgstr "कार्ट अपडेट करें"
+
+msgid "Update case"
+msgstr "मामला अपडेट करें"
+
+msgid "Upload 4 distinct cow photos. You may add a fifth."
+msgstr "गाय की 4 अलग-अलग तस्वीरें अपलोड करें। पाँचवीं तस्वीर वैकल्पिक है।"
+
+msgid "Upload a valid PDF up to 5 MB."
+msgstr "5 एमबी तक की वैध PDF अपलोड करें।"
+
+msgid "Upload an unlocked PDF with one to 100 readable pages."
+msgstr "एक से 100 पढ़ने योग्य पृष्ठों वाली अनलॉक PDF अपलोड करें।"
+
+msgid "Upload at least %(count)s distinct photos."
+msgstr "कम से कम %(count)s अलग-अलग फ़ोटो अपलोड करें।"
+
+msgid "Upload at most %(count)s images."
+msgstr "अधिकतम %(count)s तस्वीरें अपलोड करें।"
+
+msgid "Upload at most eight images."
+msgstr "अधिकतम आठ फ़ोटो अपलोड करें।"
+
+msgid "Upload at most one record photo."
+msgstr "रिकॉर्ड की अधिकतम एक तस्वीर अपलोड करें।"
+
+msgid "Upload distinct photographs."
+msgstr "अलग-अलग फ़ोटो अपलोड करें।"
+
+msgid "Upload proof of ownership or authority to sell."
+msgstr "स्वामित्व या बेचने के अधिकार का दस्तावेज़ अपलोड करें।"
+
+msgid "Upload the applicable food licence evidence."
+msgstr "लागू खाद्य लाइसेंस का दस्तावेज़ अपलोड करें।"
+
+msgid "Usage and maintenance history"
+msgstr "उपयोग और रखरखाव का इतिहास"
+
+msgid ""
+"Use Buyer mode to shop and Seller mode to manage listings. A single account "
+"holds your orders, sales and messages."
+msgstr ""
+"खरीदारी के लिए खरीदार मोड और लिस्टिंग सँभालने के लिए विक्रेता मोड उपयोग "
+"करें। ऑर्डर, बिक्री और संदेश एक ही खाते में रहते हैं।"
+
+msgid "Use JPEG, PNG or WebP images up to 24 megapixels."
+msgstr "24 मेगापिक्सेल तक की JPEG, PNG या WebP छवियाँ उपयोग करें।"
+
+msgid "Use a non-negative fee only when delivery is available."
+msgstr "डिलीवरी उपलब्ध होने पर ही शून्य या अधिक शुल्क दर्ज करें।"
+
+msgid "Use my location"
+msgstr "मेरा स्थान इस्तेमाल करें"
+
+msgid "Use the same account to buy and sell."
+msgstr "खरीद और बिक्री के लिए एक ही खाता उपयोग करें।"
+
+msgid "Use these coordinates"
+msgstr "इन निर्देशांकों का इस्तेमाल करें"
+
+msgid "Use-by or best-before date"
+msgstr "उपयोग की अंतिम या सर्वोत्तम तारीख"
+
+msgid "Used"
+msgstr "इस्तेमाल किया हुआ"
+
+msgid "Uttar Pradesh"
+msgstr "उत्तर प्रदेश"
+
+msgid "Uttarakhand"
+msgstr "उत्तराखंड"
+
+msgid "Vaccination status or date"
+msgstr "टीकाकरण की स्थिति या तारीख"
+
+msgid "Verification decision"
+msgstr "सत्यापन निर्णय"
+
+msgid "Verification submitted for review."
+msgstr "सत्यापन के लिए दस्तावेज़ भेजे गए।"
+
+msgid "Verified"
+msgstr "सत्यापित"
+
+msgid "Verified sellers"
+msgstr "सत्यापित विक्रेता"
+
+msgid "Verify email"
+msgstr "ईमेल सत्यापित करें"
+
+msgid "Verify this local account"
+msgstr "इस स्थानीय खाते को सत्यापित करें"
+
+msgid "Verify your Pashudhan email"
+msgstr "अपना पशुधन ईमेल सत्यापित करें"
+
+msgid "Verify your email"
+msgstr "अपना ईमेल सत्यापित करें"
+
+msgid "Verify your email to continue."
+msgstr "आगे बढ़ने के लिए अपना ईमेल सत्यापित करें।"
+
+msgid "Veterinary evidence"
+msgstr "पशु चिकित्सा दस्तावेज़"
+
+msgid "Veterinary evidence (private PDF)"
+msgstr "पशु चिकित्सा दस्तावेज़ (निजी PDF)"
+
+msgid "View all"
+msgstr "सभी देखें"
+
+msgid "View all listings"
+msgstr "सभी लिस्टिंग देखें"
+
+msgid "View approximate area on map"
+msgstr "मानचित्र पर अनुमानित क्षेत्र देखें"
+
+msgid "View listing"
+msgstr "लिस्टिंग देखें"
+
+msgid "View saved pin on map"
+msgstr "मानचित्र पर सहेजा गया पिन देखें"
+
+msgid "View seller profile"
+msgstr "विक्रेता की प्रोफ़ाइल देखें"
+
+msgid "Village or town"
+msgstr "गाँव या शहर"
+
+msgid "Waiting three days or more"
+msgstr "तीन दिन या अधिक से प्रतीक्षा में"
+
+msgid "Warranty and invoice availability"
+msgstr "वारंटी और बिल की उपलब्धता"
+
+msgid "West Bengal"
+msgstr "पश्चिम बंगाल"
+
+msgid "When do I pay?"
+msgstr "भुगतान कब करना है?"
+
+msgid "Who reviews listings?"
+msgstr "लिस्टिंग की जाँच कौन करता है?"
+
+msgid "With local delivery"
+msgstr "स्थानीय डिलीवरी सहित"
+
+msgid "Withdraw"
+msgstr "वापस लें"
+
+msgid "Withdrawn"
+msgstr "वापस लिया गया"
+
+msgid "Yes"
+msgstr "हाँ"
+
+msgid "Yes,No"
+msgstr "हाँ,नहीं"
+
+msgid ""
+"Yes. Use the Buyer mode and Seller mode buttons in your account navigation. "
+"Your account and history stay the same."
+msgstr ""
+"हाँ। खाते के नेविगेशन में खरीदार मोड और विक्रेता मोड के बटन उपयोग करें। आपका"
+" खाता और इतिहास वही रहते हैं।"
+
+msgid "Yield observation date"
+msgstr "दूध उत्पादन दर्ज करने की तारीख"
+
+msgid "You already have an open request for this cow."
+msgstr "इस गाय के लिए आपका अनुरोध पहले से खुला है।"
+
+msgid "You are already signed in. Sign out to open the staff page."
+msgstr "आप पहले से साइन इन हैं। स्टाफ़ पेज खोलने के लिए साइन आउट करें।"
+
+msgid "You can save up to ten delivery addresses."
+msgstr "आप दस डिलीवरी पते तक सहेज सकते हैं।"
+
+msgid "You do not have access to this action."
+msgstr "आपके पास यह कार्रवाई करने की अनुमति नहीं है।"
+
+msgid "You have no listings yet."
+msgstr "अभी आपकी कोई लिस्टिंग नहीं है।"
+
+msgid "You must log in to access this page."
+msgstr "यह पृष्ठ देखने के लिए साइन इन करें।"
+
+msgid "Your account"
+msgstr "आपका खाता"
+
+msgid "Your cart is empty."
+msgstr "आपका कार्ट खाली है।"
+
+msgid "Your district or locality"
+msgstr "आपका ज़िला या इलाका"
+
+msgid "Your location"
+msgstr "आपका स्थान"
+
+msgid "Your password has been updated."
+msgstr "आपका पासवर्ड अपडेट हो गया है।"
+
+msgid "Your request was recorded."
+msgstr "आपका अनुरोध दर्ज किया गया है।"
+
+msgid "Your review"
+msgstr "आपकी समीक्षा"
+
+msgid ""
+"Zoom in and click to mark the spot. Confirm the address fields below, "
+"including the house or farm name if needed."
+msgstr ""
+"मानचित्र ज़ूम करें और स्थान पर क्लिक करें। नीचे पता जाँचें और ज़रूरत होने पर"
+" घर या खेत का नाम भरें।"
+
+msgid "farms and dairies"
+msgstr "खेती और डेयरी के लिए"
+
+msgid "reserved"
+msgstr "आरक्षित"
+
+msgid "Map lookup address (private)"
+msgstr "नक्शे से मिला पता (निजी)"
+
+msgid "GPS accuracy (metres)"
+msgstr "GPS सटीकता (मीटर)"
+
+msgid "GPS accuracy"
+msgstr "GPS सटीकता"
+
+msgid "Date of birth"
+msgstr "जन्म तिथि"
+
+msgid "Vaccinated (seller declaration)"
+msgstr "टीकाकरण हुआ है (विक्रेता की घोषणा)"
+
+msgid "Sale unit"
+msgstr "बिक्री की इकाई"
+
+msgid "Piece"
+msgstr "पीस"
+
+msgid "Set"
+msgstr "सेट"
+
+msgid "Kit"
+msgstr "किट"
+
+msgid "Red Sindhi"
+msgstr "लाल सिंधी"
+
+msgid "Tharparkar"
+msgstr "थारपारकर"
+
+msgid "Rathi"
+msgstr "राठी"
+
+msgid "Kankrej"
+msgstr "कांकरेज"
+
+msgid "Hariana"
+msgstr "हरियाणा"
+
+msgid "Ongole"
+msgstr "ओंगोल"
+
+msgid "Deoni"
+msgstr "देवनी"
+
+msgid "Khillari"
+msgstr "खिल्लारी"
+
+msgid "Jersey Cross"
+msgstr "जर्सी संकर"
+
+msgid "HF Cross"
+msgstr "एचएफ संकर"
+
+msgid "Remove existing photos"
+msgstr "मौजूदा फ़ोटो हटाएँ"
+
+msgid "Farm, building or street address"
+msgstr "खेत, इमारत या सड़क का पता"
+
+msgid ""
+"Upload 3–8 distinct cow photos, including front, side and rear or full body."
+msgstr ""
+"गाय की ३ से ८ अलग-अलग फ़ोटो अपलोड करें। सामने, बगल और पीछे या पूरे शरीर की "
+"फ़ोटो दें।"
+
+msgid ""
+"Upload 2–8 distinct photos. Include the front and label details for packaged"
+" products."
+msgstr ""
+"२ से ८ अलग-अलग फ़ोटो अपलोड करें। पैक किए गए उत्पाद का अगला हिस्सा और लेबल "
+"दिखाएँ।"
+
+msgid ""
+"Upload 2–8 distinct photos. Show the condition and any defects on used "
+"equipment."
+msgstr ""
+"२ से ८ अलग-अलग फ़ोटो अपलोड करें। इस्तेमाल हुए उपकरण की हालत और दोष दिखाएँ।"
+
+msgid "Keep at most eight photos, including existing photos."
+msgstr "मौजूदा फ़ोटो समेत अधिकतम आठ फ़ोटो रखें।"
+
+msgid "A new photo duplicates a photo you selected to keep."
+msgstr "नई फ़ोटो उस फ़ोटो जैसी ही है जिसे आपने रखने के लिए चुना है।"
+
+msgid "Remove the missing photo and upload a replacement."
+msgstr "गायब फ़ोटो हटाकर उसकी जगह दूसरी फ़ोटो अपलोड करें।"
+
+msgid "Dairy product details"
+msgstr "डेयरी उत्पाद का विवरण"
+
+msgid "Batch and storage"
+msgstr "बैच और भंडारण"
+
+msgid "Equipment and condition"
+msgstr "उपकरण और उसकी हालत"
+
+msgid "Technical specifications and service"
+msgstr "तकनीकी विवरण और सेवा"
+
+msgid "Private cow tag or registration ID"
+msgstr "गाय के कान का निजी टैग या पंजीकरण नंबर"
+
+msgid "Enter age in months or a date of birth."
+msgstr "उम्र महीनों में या जन्म तिथि दर्ज करें।"
+
+msgid "Enter an age in months or a date of birth."
+msgstr "उम्र महीनों में या जन्म तिथि दर्ज करें।"
+
+msgid "Age must be between 3 and 300 months."
+msgstr "उम्र ३ से ३०० महीने के बीच होनी चाहिए।"
+
+msgid "Age does not match the date of birth."
+msgstr "उम्र जन्म तिथि से मेल नहीं खाती।"
+
+msgid "Enter 0 for a dry cow. Leave blank for a heifer."
+msgstr "दूध न देने वाली गाय के लिए ० दर्ज करें। बछिया के लिए खाली छोड़ें।"
+
+msgid "Enter a date, current status or Unknown."
+msgstr "तारीख, मौजूदा स्थिति या अज्ञात लिखें।"
+
+msgid "Describe when buyers can inspect the cow."
+msgstr "लिखें कि खरीदार गाय को कब देख सकते हैं।"
+
+msgid "Enter a positive daily yield for a lactating cow."
+msgstr "दूध देने वाली गाय की रोज़ाना उपज शून्य से अधिक दर्ज करें।"
+
+msgid "Enter the date the current yield was observed."
+msgstr "दूध की उपज मापने की तारीख दर्ज करें।"
+
+msgid "Enter the number of milkings per day."
+msgstr "दिन में कितनी बार दूध निकालते हैं, दर्ज करें।"
+
+msgid "Leave milk yield blank for a heifer."
+msgstr "बछिया के लिए दूध की उपज खाली छोड़ें।"
+
+msgid "Describe the packaging and label."
+msgstr "पैकेजिंग और लेबल का विवरण दें।"
+
+msgid "Enter a response to the reviewer’s feedback."
+msgstr "समीक्षक की प्रतिक्रिया का जवाब दें।"
+
+msgid "Confirm ownership, accuracy and photo permission to submit."
+msgstr ""
+"जमा करने के लिए स्वामित्व, जानकारी की सटीकता और फ़ोटो की अनुमति की पुष्टि "
+"करें।"
+
+msgid "Confirm lawful sale and welfare requirements to submit."
+msgstr "जमा करने के लिए वैध बिक्री और पशु कल्याण की शर्तें स्वीकार करें।"
+
+msgid ""
+"Draft saved. Complete seller verification before submitting for review."
+msgstr ""
+"मसौदा सहेजा गया। समीक्षा के लिए जमा करने से पहले विक्रेता सत्यापन पूरा करें।"
+
+msgid "Draft saved."
+msgstr "मसौदा सहेजा गया।"
+
+msgid "Save and submit for review"
+msgstr "सहेजें और समीक्षा के लिए जमा करें"
+
+msgid "Complete seller verification"
+msgstr "विक्रेता सत्यापन पूरा करें"
+
+msgid ""
+"Existing photos stay with this listing unless you mark them for removal. New"
+" photos are added after the ones you keep."
+msgstr ""
+"हटाने के लिए चुनी गई फ़ोटो के अलावा मौजूदा फ़ोटो रहेंगी। नई फ़ोटो उनके बाद "
+"जुड़ेंगी।"
+
+msgid "Existing listing photo %(number)s"
+msgstr "विज्ञापन की मौजूदा फ़ोटो %(number)s"
+
+msgid "Remove photo %(number)s"
+msgstr "फ़ोटो %(number)s हटाएँ"
+
+msgid "Assign the corrected listing to a different reviewer."
+msgstr "सुधारे गए विज्ञापन की समीक्षा किसी दूसरे समीक्षक को दें।"
+
+msgid "Cow identity"
+msgstr "गाय की पहचान"
+
+msgid "Health records"
+msgstr "स्वास्थ्य रिकॉर्ड"
+
+msgid "Location and address"
+msgstr "स्थान और पता"
+
+msgid "Product details"
+msgstr "उत्पाद विवरण"
+
+msgid "Colour"
+msgstr "रंग"
+
+msgid "Select breed"
+msgstr "नस्ल चुनें"
+
+msgid "Health condition"
+msgstr "स्वास्थ्य की स्थिति"
+
+msgid "Feeding information"
+msgstr "आहार की जानकारी"
+
+msgid "Workspace menu"
+msgstr "कार्यस्थान मेनू"
+
+msgid "Workspace navigation"
+msgstr "कार्यस्थान नेविगेशन"
+
+msgid "Accounts and staff"
+msgstr "खाते और कर्मचारी"
+
+msgid "All accounts"
+msgstr "सभी खाते"
+
+msgid "Staff and accounts"
+msgstr "कर्मचारी और खाते"
+
+msgid "Listing management"
+msgstr "विज्ञापन प्रबंधन"
+
+msgid "Listing moderation"
+msgstr "विज्ञापन मॉडरेशन"
+
+msgid "Manage account"
+msgstr "खाता प्रबंधित करें"
+
+msgid "Pending seller verification"
+msgstr "लंबित विक्रेता सत्यापन"
+
+msgid "Live listings"
+msgstr "सार्वजनिक विज्ञापन"
+
+msgid "Awaiting review"
+msgstr "समीक्षा की प्रतीक्षा"
+
+msgid "All pending listings"
+msgstr "सभी लंबित विज्ञापन"
+
+msgid "No listings awaiting review."
+msgstr "समीक्षा के लिए कोई विज्ञापन नहीं है।"
+
+msgid "Previous reviews"
+msgstr "पिछली समीक्षाएँ"
+
+msgid "Inquiries"
+msgstr "पूछताछ"
+
+msgid "Inquiries and messages"
+msgstr "पूछताछ और संदेश"
+
+msgid "My profile"
+msgstr "मेरी प्रोफ़ाइल"
+
+msgid "All my listings"
+msgstr "मेरे सभी विज्ञापन"
+
+msgid "Manage listings"
+msgstr "विज्ञापन प्रबंधित करें"
+
+msgid "Reviewer remarks"
+msgstr "समीक्षक की टिप्पणियाँ"
+
+msgid "Approve listing"
+msgstr "विज्ञापन मंज़ूर करें"
+
+msgid "Reject listing"
+msgstr "विज्ञापन अस्वीकार करें"
+
+msgid "A reason is required when rejecting a listing."
+msgstr "विज्ञापन अस्वीकार करते समय कारण देना ज़रूरी है।"
+
+msgid "Explain the rejection in at least 6 characters."
+msgstr "अस्वीकार करने का कारण कम से कम ६ अक्षरों में लिखें।"
+
+msgid "Add 1–12 JPG, PNG or WebP photos. Each photo can be up to 4 MB."
+msgstr "१ से १२ JPG, PNG या WebP फ़ोटो जोड़ें। हर फ़ोटो ४ MB तक हो सकती है।"
+
+msgid "Keep between 1 and 12 photos, including existing photos."
+msgstr "मौजूदा फ़ोटो समेत १ से १२ फ़ोटो रखें।"
+
+msgid "Enter a use-by date of today or later."
+msgstr "आज की या उसके बाद की उपयोग-अंतिम तिथि दर्ज करें।"
+
+msgid "Front View"
+msgstr "सामने का दृश्य"
+
+msgid "Left Side View"
+msgstr "बाईं ओर का दृश्य"
+
+msgid "Right Side View"
+msgstr "दाईं ओर का दृश्य"
+
+msgid "Rear View"
+msgstr "पीछे का दृश्य"
+
+msgid "Take Photo"
+msgstr "फोटो लें"
+
+msgid "Choose from Gallery"
+msgstr "गैलरी से चुनें"
+
+msgid "Replace photograph"
+msgstr "फोटो बदलें"
+
+msgid "Remove photograph"
+msgstr "फोटो हटाएं"
+
+msgid "Photo added"
+msgstr "फोटो जोड़ा गया"
+
+msgid "Cover photograph"
+msgstr "मुख्य फोटो"
+
+msgid "Default side view"
+msgstr "डिफ़ॉल्ट पार्श्व दृश्य"
+
+msgid "Optional additional photographs"
+msgstr "वैकल्पिक अतिरिक्त फोटो"
+
+msgid "Additional photograph 1"
+msgstr "अतिरिक्त फोटो 1"
+
+msgid "Additional photograph 2"
+msgstr "अतिरिक्त फोटो 2"
+
+msgid "All 4 required photos added"
+msgstr "सभी 4 आवश्यक फोटो जोड़े गए"
+
+msgid "%s of 4 required photos added"
+msgstr "4 आवश्यक फोटो में से %s जोड़े गए"
+
+msgid "Add all four required photographs."
+msgstr "सभी चार आवश्यक फोटो जोड़ें।"
+
+msgid "Front view is clear."
+msgstr "सामने का दृश्य स्पष्ट है।"
+
+msgid "Left side view is clear."
+msgstr "बाईं ओर का दृश्य स्पष्ट है।"
+
+msgid "Right side view is clear."
+msgstr "दाईं ओर का दृश्य स्पष्ट है।"
+
+msgid "Rear view is clear."
+msgstr "पीछे का दृश्य स्पष्ट है।"
+
+msgid "Photographs appear to show the same animal."
+msgstr "फोटो में एक ही पशु दिखाई देता है।"
+
+msgid "Photographs are sufficiently clear for visual assessment."
+msgstr "दृश्य आकलन के लिए फोटो पर्याप्त स्पष्ट हैं।"
+
+msgid "Photographs requiring replacement"
+msgstr "बदलने के लिए आवश्यक फोटो"
+
+msgid "Unverified angle"
+msgstr "असत्यापित कोण"
+
+msgid "What are you selling?"
+msgstr "आप क्या बेच रहे हैं?"
+
+msgid "What dairy product are you selling?"
+msgstr "आप कौन सा दुग्ध उत्पाद बेच रहे हैं?"
+
+msgid "What equipment are you selling?"
+msgstr "आप कौन सा उपकरण बेच रहे हैं?"
+
+msgid "Which breed is your cow?"
+msgstr "आपकी गाय की नस्ल कौन सी है?"
+
+msgid "Approximately how old is your cow?"
+msgstr "आपकी गाय की उम्र लगभग कितनी है?"
+
+msgid "Is the cow currently giving milk?"
+msgstr "क्या गाय अभी दूध दे रही है?"
+
+msgid "How much milk does your cow give every day?"
+msgstr "आपकी गाय रोज कितना दूध देती है?"
+
+msgid "Does the cow have any known health problem?"
+msgstr "क्या गाय को कोई ज्ञात स्वास्थ्य समस्या है?"
+
+msgid "Don't know"
+msgstr "पता नहीं"
+
+msgid "Below 1 year"
+msgstr "1 वर्ष से कम"
+
+msgid "1 to below 2 years"
+msgstr "1 से 2 वर्ष से कम"
+
+msgid "2 to below 4 years"
+msgstr "2 से 4 वर्ष से कम"
+
+msgid "4 to below 6 years"
+msgstr "4 से 6 वर्ष से कम"
+
+msgid "6 to below 8 years"
+msgstr "6 से 8 वर्ष से कम"
+
+msgid "8 years or above"
+msgstr "8 वर्ष या अधिक"
+
+msgid "Approximate age"
+msgstr "लगभग उम्र"
+
+msgid "Exact age in months (optional)"
+msgstr "महीनों में सही उम्र (वैकल्पिक)"
+
+msgid "Yes, giving milk"
+msgstr "हाँ, दूध दे रही है"
+
+msgid "Currently dry"
+msgstr "अभी दूध नहीं दे रही"
+
+msgid "Has not calved yet"
+msgstr "अभी तक बछड़ा नहीं हुआ"
+
+msgid "No known health problem"
+msgstr "कोई ज्ञात स्वास्थ्य समस्या नहीं"
+
+msgid "Currently under treatment"
+msgstr "अभी इलाज चल रहा है"
+
+msgid "Has a known health problem"
+msgstr "ज्ञात स्वास्थ्य समस्या है"
+
+msgid "What problem does the seller know about?"
+msgstr "विक्रेता को कौन सी समस्या पता है?"
+
+msgid "Difficulty walking"
+msgstr "चलने में परेशानी"
+
+msgid "Feeding difficulty"
+msgstr "खाने में परेशानी"
+
+msgid "Udder or milk concern"
+msgstr "थन या दूध संबंधी समस्या"
+
+msgid "Injury"
+msgstr "चोट"
+
+msgid "Feeding type"
+msgstr "चारे का प्रकार"
+
+msgid "Reducing herd size"
+msgstr "पशुओं की संख्या घटाना"
+
+msgid "Financial requirement"
+msgstr "पैसों की जरूरत"
+
+msgid "Changing farming activity"
+msgstr "खेती का काम बदलना"
+
+msgid "Moving to another location"
+msgstr "दूसरी जगह जाना"
+
+msgid "Prefer not to say"
+msgstr "बताना नहीं चाहते"
+
+msgid "Fresh cow milk"
+msgstr "ताजा गाय का दूध"
+
+msgid "Curd"
+msgstr "दही"
+
+msgid "Paneer"
+msgstr "पनीर"
+
+msgid "Ghee"
+msgstr "घी"
+
+msgid "Butter"
+msgstr "मक्खन"
+
+msgid "Buttermilk"
+msgstr "छाछ"
+
+msgid "Cheese"
+msgstr "चीज़"
+
+msgid "Other dairy product"
+msgstr "अन्य दुग्ध उत्पाद"
+
+msgid "Loose or packaged?"
+msgstr "खुला या पैक किया हुआ?"
+
+msgid "Loose"
+msgstr "खुला"
+
+msgid "Packaged"
+msgstr "पैक किया हुआ"
+
+msgid "Other product name"
+msgstr "अन्य उत्पाद का नाम"
+
+msgid "Measurement unit"
+msgstr "माप की इकाई"
+
+msgid "Amount in one selling unit"
+msgstr "एक बिक्री इकाई में मात्रा"
+
+msgid "One selling unit"
+msgstr "एक बिक्री इकाई"
+
+msgid "Available selling units"
+msgstr "उपलब्ध बिक्री इकाइयाँ"
+
+msgid "litre"
+msgstr "लीटर"
+
+msgid "ml"
+msgstr "मिलीलीटर"
+
+msgid "g"
+msgstr "ग्राम"
+
+msgid "kg"
+msgstr "किलोग्राम"
+
+msgid "custom pack"
+msgstr "अपनी पैक इकाई"
+
+msgid "When is the milk available?"
+msgstr "दूध कब उपलब्ध है?"
+
+msgid "Morning"
+msgstr "सुबह"
+
+msgid "Evening"
+msgstr "शाम"
+
+msgid "Morning and evening"
+msgstr "सुबह और शाम"
+
+msgid "Collection or milking date"
+msgstr "दूध निकालने या संग्रह की तारीख"
+
+msgid "Milk treatment"
+msgstr "दूध पर की गई प्रक्रिया"
+
+msgid "Raw"
+msgstr "कच्चा"
+
+msgid "Pasteurised"
+msgstr "पाश्चुरीकृत"
+
+msgid "Preparation or packing date"
+msgstr "बनाने या पैक करने की तारीख"
+
+msgid "Seller-declared use-by or best-before date"
+msgstr "विक्रेता द्वारा बताई उपयोग की अंतिम तारीख"
+
+msgid "Storage"
+msgstr "भंडारण"
+
+msgid "Keep refrigerated"
+msgstr "फ्रिज में रखें"
+
+msgid "Keep frozen"
+msgstr "जमाकर रखें"
+
+msgid "Cool dry place"
+msgstr "ठंडी सूखी जगह"
+
+msgid "Tractor"
+msgstr "ट्रैक्टर"
+
+msgid "Rotavator"
+msgstr "रोटावेटर"
+
+msgid "Cultivator"
+msgstr "कल्टीवेटर"
+
+msgid "Plough"
+msgstr "हल"
+
+msgid "Sprayer"
+msgstr "छिड़काव यंत्र"
+
+msgid "Water pump"
+msgstr "पानी का पंप"
+
+msgid "Milking machine"
+msgstr "दूध निकालने की मशीन"
+
+msgid "Chaff cutter"
+msgstr "चारा काटने की मशीन"
+
+msgid "Harvester"
+msgstr "कटाई मशीन"
+
+msgid "Seed drill"
+msgstr "बीज बोने की मशीन"
+
+msgid "Irrigation equipment"
+msgstr "सिंचाई उपकरण"
+
+msgid "Hand tools"
+msgstr "हाथ के औजार"
+
+msgid "Other equipment"
+msgstr "अन्य उपकरण"
+
+msgid "Other equipment name"
+msgstr "अन्य उपकरण का नाम"
+
+msgid "What is its condition?"
+msgstr "इसकी हालत कैसी है?"
+
+msgid "Is it working?"
+msgstr "क्या यह काम करता है?"
+
+msgid "Working properly"
+msgstr "ठीक से काम करता है"
+
+msgid "Needs repair"
+msgstr "मरम्मत चाहिए"
+
+msgid "Not working"
+msgstr "काम नहीं करता"
+
+msgid "Does it have known damage?"
+msgstr "क्या इसमें कोई ज्ञात नुकसान है?"
+
+msgid "No known damage"
+msgstr "कोई ज्ञात नुकसान नहीं"
+
+msgid "Has damage"
+msgstr "नुकसान है"
+
+msgid "What needs attention?"
+msgstr "किस चीज की मरम्मत चाहिए?"
+
+msgid "Damaged part"
+msgstr "खराब हिस्सा"
+
+msgid "Missing part"
+msgstr "गायब हिस्सा"
+
+msgid "Mechanical problem"
+msgstr "यांत्रिक समस्या"
+
+msgid "Electrical problem"
+msgstr "बिजली की समस्या"
+
+msgid "Body damage"
+msgstr "बाहरी ढांचे का नुकसान"
+
+msgid "Other problem"
+msgstr "अन्य समस्या"
+
+msgid "Choose an answer"
+msgstr "उत्तर चुनें"
+
+msgid "Choose simple answers. We will write your listing for you."
+msgstr "सरल उत्तर चुनें। हम आपका विज्ञापन लिख देंगे।"
+
+msgid "Tell us about it"
+msgstr "इसके बारे में बताएं"
+
+msgid "Price and location"
+msgstr "कीमत और स्थान"
+
+msgid "Check your listing"
+msgstr "अपना विज्ञापन जांचें"
+
+msgid "Add more details (Optional)"
+msgstr "अधिक जानकारी जोड़ें (वैकल्पिक)"
+
+msgid "Additional note (optional, 150 characters)"
+msgstr "अतिरिक्त टिप्पणी (वैकल्पिक, 150 अक्षर)"
+
+msgid "Selling price (INR)"
+msgstr "बिक्री मूल्य (रुपये)"
+
+msgid "Pickup or delivery?"
+msgstr "आकर लेना या पहुंचाना?"
+
+msgid "Pickup and delivery"
+msgstr "आकर लेना और पहुंचाना"
+
+msgid "Delivery"
+msgstr "पहुंचाना"
+
+msgid "PIN code (optional)"
+msgstr "पिन कोड (वैकल्पिक)"
+
+msgid "Use current location or select on map (optional)"
+msgstr "वर्तमान स्थान लें या नक्शे पर चुनें (वैकल्पिक)"
+
+msgid ""
+"Only your general location is public. Exact pickup details can be arranged "
+"privately before handover."
+msgstr ""
+"केवल सामान्य स्थान सार्वजनिक है। लेने की सही जानकारी निजी रूप से तय करें।"
+
+msgid "I confirm ownership and that these details and photos are accurate."
+msgstr "मैं स्वामित्व और जानकारी व फोटो सही होने की पुष्टि करता हूँ।"
+
+msgid "Generate my listing preview"
+msgstr "मेरे विज्ञापन का पूर्वावलोकन बनाएं"
+
+msgid "Automatically generated from your answers"
+msgstr "आपके उत्तरों से अपने आप बनाया गया"
+
+msgid "Back"
+msgstr "पीछे"
+
+msgid "Save Draft"
+msgstr "मसौदा सहेजें"
+
+msgid "Continue Later"
+msgstr "बाद में जारी रखें"
+
+msgid "Delete Draft"
+msgstr "मसौदा हटाएं"
+
+msgid "Confirm delete draft"
+msgstr "मसौदा हटाने की पुष्टि करें"
+
+msgid "Last saved"
+msgstr "पिछली बार सहेजा"
+
+msgid "Listing progress"
+msgstr "विज्ञापन की प्रगति"
+
+msgid "Find a breed"
+msgstr "नस्ल खोजें"
+
+msgid "Not specified"
+msgstr "नहीं बताया"
+
+msgid "Leave blank if you don't know."
+msgstr "पता नहीं हो तो खाली छोड़ें।"
+
+msgid "Product photos"
+msgstr "उत्पाद के फोटो"
+
+msgid "Photographs"
+msgstr "फोटो"
+
+msgid "Photograph"
+msgstr "फोटो"
+
+msgid "Photograph %(number)s"
+msgstr "फोटो %(number)s"
+
+msgid "First photograph"
+msgstr "पहला फोटो"
+
+msgid "Keep current photograph"
+msgstr "मौजूदा फोटो रखें"
+
+msgid "Use an existing photograph"
+msgstr "मौजूदा फोटो चुनें"
+
+msgid "Saved photograph"
+msgstr "सहेजा गया फोटो"
+
+msgid "Saved photographs and legacy assignments"
+msgstr "सहेजे गए फोटो और पुराने फोटो के कोण"
+
+msgid "Clearly show the face and front body."
+msgstr "चेहरा और सामने का शरीर साफ दिखाएं।"
+
+msgid "Show the entire side of the cow, including legs."
+msgstr "पैरों समेत गाय की पूरी बाजू दिखाएं।"
+
+msgid "Take a clear photograph of the indicated view."
+msgstr "बताए गए कोण से साफ फोटो लें।"
+
+msgid ""
+"Angle labels are seller declarations. A reviewer must visually verify all "
+"views."
+msgstr "कोण विक्रेता ने बताए हैं। समीक्षक सभी दृश्य जांचेगा।"
+
+msgid "Please correct these details"
+msgstr "यह जानकारी सुधारें"
+
+msgid "Incorrect product category"
+msgstr "उत्पाद की श्रेणी गलत है"
+
+msgid "Photograph needs correction"
+msgstr "फोटो सुधारना जरूरी है"
+
+msgid "Price needs correction"
+msgstr "कीमत सुधारना जरूरी है"
+
+msgid "Product information is inconsistent"
+msgstr "उत्पाद की जानकारी मेल नहीं खाती"
+
+msgid "Location needs correction"
+msgstr "स्थान सुधारना जरूरी है"
+
+msgid "Known condition needs clarification"
+msgstr "बताई गई हालत स्पष्ट करें"
+
+msgid "Product availability needs correction"
+msgstr "उत्पाद की उपलब्धता सुधारें"
+
+msgid "Other reason"
+msgstr "अन्य कारण"
+
+msgid "Please select an answer. Choose Don't know if you are unsure."
+msgstr "उत्तर चुनें। निश्चित नहीं हो तो पता नहीं चुनें।"
+
+msgid "Please enter a positive selling price."
+msgstr "शून्य से अधिक बिक्री मूल्य डालें।"
+
+msgid "Please add a product photograph."
+msgstr "उत्पाद का फोटो जोड़ें।"
+
+msgid "Please add the %(angle)s view."
+msgstr "%(angle)s दृश्य का फोटो जोड़ें।"
+
+msgid ""
+"This photo is already used. Choose a different photograph for each view."
+msgstr "यह फोटो पहले से इस्तेमाल हुआ है। हर दृश्य के लिए अलग फोटो चुनें।"
+
+msgid "Keep at most %(count)s photographs."
+msgstr "अधिकतम %(count)s फोटो रखें।"
+
+msgid "Remove a photograph before adding another."
+msgstr "नया फोटो जोड़ने से पहले एक फोटो हटाएं।"
+
+msgid "Assign each required angle only once."
+msgstr "प्रत्येक जरूरी कोण केवल एक बार चुनें।"
+
+msgid "Do not assign the same photograph to multiple slots."
+msgstr "एक फोटो कई जगह न लगाएं।"
+
+msgid "Assign or remove unlabelled photographs before submitting."
+msgstr "भेजने से पहले बिना कोण वाले फोटो का कोण चुनें या हटाएं।"
+
+msgid "Choose a photograph from this draft."
+msgstr "इस मसौदे का फोटो चुनें।"
+
+msgid ""
+"A heifer has not calved yet. Please correct the animal type or milk status."
+msgstr "बछिया का अभी बछड़ा नहीं हुआ। पशु का प्रकार या दूध की स्थिति सुधारें।"
+
+msgid "Exact age must match the selected age range."
+msgstr "सही उम्र चुनी हुई उम्र सीमा से मेल खानी चाहिए।"
+
+msgid "The examination date cannot be in the future."
+msgstr "जांच की तारीख भविष्य की नहीं हो सकती।"
+
+msgid "Check the preparation or packing date."
+msgstr "बनाने या पैक करने की तारीख जांचें।"
+
+msgid "Enter a positive amount in one selling unit."
+msgstr "एक बिक्री इकाई में शून्य से अधिक मात्रा डालें।"
+
+msgid "Fresh milk is sold per litre. Enter the number of litres available."
+msgstr "ताजा दूध प्रति लीटर बिकता है। उपलब्ध लीटर डालें।"
+
+msgid ""
+"Confirm today's collection date. Refresh availability when the next milk is "
+"available."
+msgstr "आज के संग्रह की पुष्टि करें। अगला दूध आने पर उपलब्धता बदलें।"
+
+msgid "Confirm today's milk availability."
+msgstr "आज दूध उपलब्ध होने की पुष्टि करें।"
+
+msgid ""
+"Delete this private draft? Published listings and historical photographs "
+"will not be deleted."
+msgstr "यह निजी मसौदा हटाएं? प्रकाशित विज्ञापन और पुराने फोटो नहीं हटेंगे।"
+
+msgid ""
+"Replace my previous custom title and description with an automatic "
+"description"
+msgstr "मेरा पुराना शीर्षक और विवरण अपने आप बने विवरण से बदलें"
+
+msgid ""
+"Your previous custom title and description are retained unless you choose to"
+" replace them."
+msgstr "जब तक आप बदलना नहीं चुनते, पुराना शीर्षक और विवरण सुरक्षित रहेगा।"
+
+msgid "%(product)s available in %(location)s."
+msgstr "%(location)s में %(product)s उपलब्ध है।"
+
+msgid "Approximate age: %(age)s."
+msgstr "लगभग उम्र: %(age)s।"
+
+msgid "Milk status: %(status)s."
+msgstr "दूध की स्थिति: %(status)s।"
+
+msgid "Around %(yield)s litres of milk per day."
+msgstr "रोज लगभग %(yield)s लीटर दूध।"
+
+msgid "Seller-declared health: %(health)s."
+msgstr "विक्रेता द्वारा बताया स्वास्थ्य: %(health)s।"
+
+msgid "Seller-declared milk treatment: %(treatment)s."
+msgstr "विक्रेता द्वारा बताई दूध की प्रक्रिया: %(treatment)s।"
+
+msgid "Availability: %(availability)s."
+msgstr "उपलब्धता: %(availability)s।"
+
+msgid "Storage: %(storage)s."
+msgstr "भंडारण: %(storage)s।"
+
+msgid "Working status: %(status)s."
+msgstr "काम करने की स्थिति: %(status)s।"
+
+msgid "Seller-declared damage: %(damage)s."
+msgstr "विक्रेता द्वारा बताया नुकसान: %(damage)s।"
+
+msgid "Price is negotiable."
+msgstr "कीमत पर बातचीत हो सकती है।"
+
+msgid "A saved photograph could not be read. Please replace it."
+msgstr "सहेजा गया फोटो नहीं खुला। कृपया बदलें।"
+
+msgid ""
+"Add all four required cow views and at most two additional photographs."
+msgstr "गाय के चार जरूरी दृश्य और अधिकतम दो अतिरिक्त फोटो जोड़ें।"
+
+msgid "Add between 1 and 12 photos before submitting."
+msgstr "भेजने से पहले 1 से 12 फोटो जोड़ें।"
+
+msgid "Approval requires an eligible seller."
+msgstr "स्वीकृति के लिए पात्र विक्रेता जरूरी है।"
+
+msgid "Available until"
+msgstr "इस समय तक उपलब्ध"
+
+msgid "Briefly explain the known problem in at least three characters."
+msgstr "ज्ञात समस्या कम से कम तीन अक्षरों में बताएं।"
+
+msgid "Changes from previous revision"
+msgstr "पिछले संस्करण से बदलाव"
+
+msgid "Choose a suitable measurement unit for this product."
+msgstr "इस उत्पाद की सही माप इकाई चुनें।"
+
+msgid "Choose an eligible seller account."
+msgstr "पात्र विक्रेता खाता चुनें।"
+
+msgid ""
+"Claim a listing, check its submitted details and photos, then approve it or "
+"send the seller a rejection reason."
+msgstr ""
+"विज्ञापन लें, जानकारी और फोटो जांचें, फिर स्वीकार करें या अस्वीकृति का कारण "
+"भेजें।"
+
+msgid "Collection date"
+msgstr "संग्रह की तारीख"
+
+msgid ""
+"Confirm actual availability today. Marketplace availability ends within "
+"%(hours)s hours or at midnight, whichever is earlier. This is not a food-"
+"safety shelf life."
+msgstr ""
+"आज की वास्तविक उपलब्धता की पुष्टि करें। उपलब्धता %(hours)s घंटे या आधी रात, "
+"जो पहले हो, तक है। यह खाद्य सुरक्षा की समय सीमा नहीं है।"
+
+msgid "Confirm ownership, price and general location before submitting."
+msgstr "भेजने से पहले स्वामित्व, कीमत और सामान्य स्थान की पुष्टि करें।"
+
+msgid "Confirm that this quantity of milk is available today."
+msgstr "पुष्टि करें कि इतना दूध आज उपलब्ध है।"
+
+msgid "Confirmed marketplace availability ends"
+msgstr "पुष्टि की गई उपलब्धता समाप्त होगी"
+
+msgid "Contact support"
+msgstr "सहायता से संपर्क करें"
+
+msgid ""
+"Contact support about the seller account restriction before submitting."
+msgstr "भेजने से पहले विक्रेता खाते के प्रतिबंध के बारे में सहायता लें।"
+
+msgid "Date"
+msgstr "तारीख"
+
+msgid "Details"
+msgstr "जानकारी"
+
+msgid "Draft saved. You can continue later."
+msgstr "मसौदा सहेजा गया। बाद में जारी रख सकते हैं।"
+
+msgid "Enter private pickup instructions before confirming this order."
+msgstr "ऑर्डर की पुष्टि से पहले निजी संग्रह निर्देश डालें।"
+
+msgid "Expired food cannot be published."
+msgstr "अवधि समाप्त खाद्य प्रकाशित नहीं हो सकता।"
+
+msgid ""
+"I confirm this milk is available today. Availability ends within the "
+"configured marketplace window, no later than midnight. This is not a food-"
+"safety expiry."
+msgstr ""
+"मैं पुष्टि करता हूँ कि दूध आज उपलब्ध है। उपलब्धता तय समय सीमा में, अधिकतम "
+"आधी रात तक समाप्त होगी। यह खाद्य सुरक्षा की समाप्ति तारीख नहीं है।"
+
+msgid "L per day"
+msgstr "लीटर प्रतिदिन"
+
+msgid "Last activity"
+msgstr "पिछली गतिविधि"
+
+msgid "Manufacturing year"
+msgstr "निर्माण वर्ष"
+
+msgid "Milk status"
+msgstr "दूध की स्थिति"
+
+msgid "No inquiries yet."
+msgstr "अभी कोई पूछताछ नहीं।"
+
+msgid "No unfinished drafts."
+msgstr "कोई अधूरा मसौदा नहीं।"
+
+msgid "Number of calvings"
+msgstr "बछड़े होने की संख्या"
+
+msgid "Private drafts"
+msgstr "निजी मसौदे"
+
+msgid "Private pickup instructions (if not already supplied)"
+msgstr "निजी संग्रह निर्देश (यदि पहले नहीं दिए)"
+
+msgid "Remove extra photographs before adding new ones."
+msgstr "नए फोटो जोड़ने से पहले अतिरिक्त फोटो हटाएं।"
+
+msgid "Request changes for photographs requiring replacement."
+msgstr "बदलने योग्य फोटो के लिए सुधार मांगें।"
+
+msgid "Resolve existing milk reservations before refreshing availability."
+msgstr "उपलब्धता बदलने से पहले मौजूदा दूध आरक्षण निपटाएं।"
+
+msgid ""
+"Resolve existing reservations before changing the reviewed milk listing."
+msgstr "दूध के स्वीकृत विज्ञापन को बदलने से पहले आरक्षण निपटाएं।"
+
+msgid "Resume Draft"
+msgstr "मसौदा जारी रखें"
+
+msgid "Resume assisted draft"
+msgstr "सहायता वाला मसौदा जारी रखें"
+
+msgid "Review submissions for the three marketplaces."
+msgstr "तीनों श्रेणियों के विज्ञापन जांचें।"
+
+msgid "Select a valid review decision."
+msgstr "सही समीक्षा निर्णय चुनें।"
+
+msgid "Seller note"
+msgstr "विक्रेता की टिप्पणी"
+
+msgid "Short health note"
+msgstr "स्वास्थ्य की छोटी टिप्पणी"
+
+msgid "Short problem description"
+msgstr "समस्या का छोटा विवरण"
+
+msgid "Show the animal's own side, including legs."
+msgstr "पैरों समेत पशु की अपनी बाजू दिखाएं।"
+
+msgid "Stock updates require an eligible seller and an approved product."
+msgstr "स्टॉक बदलने के लिए पात्र विक्रेता और स्वीकृत उत्पाद जरूरी है।"
+
+msgid "Switch to the matching marketplace mode to continue."
+msgstr "जारी रखने के लिए सही बाजार मोड चुनें।"
+
+msgid "This listing changed. Open a fresh working copy before submitting."
+msgstr "यह विज्ञापन बदल गया है। भेजने से पहले नई कार्य प्रति खोलें।"
+
+msgid "This seller account is restricted. Contact support before appealing."
+msgstr "विक्रेता खाता प्रतिबंधित है। अपील से पहले सहायता लें।"
+
+msgid "This seller account is restricted. Contact support before submitting."
+msgstr "विक्रेता खाता प्रतिबंधित है। भेजने से पहले सहायता लें।"
+
+msgid "Unknown milk yield"
+msgstr "दूध की मात्रा पता नहीं"
+
+msgid "Use a different photograph for each view."
+msgstr "हर दृश्य का अलग फोटो चुनें।"
+
+msgid "Use distinct photographs, with at most six cow photos."
+msgstr "अलग फोटो चुनें, गाय के अधिकतम छह फोटो रखें।"
+
+msgid "View details"
+msgstr "जानकारी देखें"
+
+msgid "Visually confirm all six photograph checks before approving."
+msgstr "स्वीकार करने से पहले फोटो की सभी छह जांच देखें।"
+
+msgid "Working status"
+msgstr "काम करने की स्थिति"
+
+msgid "Your listing has been sent for review."
+msgstr "आपका विज्ञापन समीक्षा के लिए भेज दिया गया है।"
+
+msgid "selling units"
+msgstr "बिक्री इकाइयाँ"
+
+msgid "Choose a JPG, PNG or WebP photograph up to 4 MB."
+msgstr "4 MB तक JPG, PNG या WebP फोटो चुनें।"
+
+msgid "Today"
+msgstr "आज"
+
+msgid "Seller-declared health"
+msgstr "विक्रेता द्वारा बताया स्वास्थ्य"
+
+msgid "Known health problem"
+msgstr "ज्ञात स्वास्थ्य समस्या"
+
+msgid "Storage instructions"
+msgstr "भंडारण निर्देश"
+
+msgid "Known damage"
+msgstr "ज्ञात नुकसान"
+
+msgid "Known problem"
+msgstr "ज्ञात समस्या"
+
+msgid "Horsepower (HP)"
+msgstr "हॉर्सपावर (HP)"
+
+msgid "Usage hours"
+msgstr "उपयोग के घंटे"
+
+msgid "Invoice available"
+msgstr "बिल उपलब्ध है"
+
+msgid "Warranty available"
+msgstr "वारंटी उपलब्ध है"
+
+msgid "Use saved location"
+msgstr "सहेजा गया स्थान इस्तेमाल करें"
+
+msgid "Change location"
+msgstr "स्थान बदलें"
+
+msgid "Could not save your draft. Please try again before changing language."
+msgstr "मसौदा सहेजा नहीं गया। भाषा बदलने से पहले फिर कोशिश करें।"
+
+msgid "Grass"
+msgstr "घास"
+
+msgid "Fodder"
+msgstr "चारा"
+
+msgid "Concentrate"
+msgstr "पशु आहार"
+
+msgid "Grazing"
+msgstr "चराई"
+
+msgid "White"
+msgstr "सफेद"
+
+msgid "Black"
+msgstr "काला"
+
+msgid "Brown"
+msgstr "भूरा"
+
+msgid "Red"
+msgstr "लाल"
+
+msgid "Grey"
+msgstr "धूसर"
+
+msgid "Mixed"
+msgstr "मिश्रित"
+
+msgid "%(months)s months"
+msgstr "%(months)s महीने"
+
+msgid "Front"
+msgstr "सामने"
+
+msgid "Left"
+msgstr "बाईं ओर"
+
+msgid "Right"
+msgstr "दाईं ओर"
+
+msgid "Rear"
+msgstr "पीछे"
+
+msgid "Show the rear clearly from a safe distance."
+msgstr "सुरक्षित दूरी से पीछे का हिस्सा साफ दिखाएं।"

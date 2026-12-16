@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Seller dashboard" %} · Pashudhan{% endblock %}
+{% block content %}<div class="wrap page">
+<div class="page-heading"><p class="kicker">{% trans "Seller mode" %}</p><h1>{% trans "Seller dashboard" %}</h1><p>{{ user.get_full_name|default:user.email }}</p></div>
+
+{% include "market/verification_callout.html" %}
+<div data-live-panel="seller-metrics"><div class="metrics"><div class="metric"><strong>{{ total }}</strong><span>{% trans "My listings" %}</span></div><div class="metric"><strong>{{ published }}</strong><span>{% trans "Published listings" %}</span></div><div class="metric"><strong>₹{{ revenue|floatformat:2 }}</strong><span>{% trans "Completed product sales" %}</span></div><div class="metric"><strong>{% if seller %}{{ seller.get_state_display }}{% else %}—{% endif %}</strong><span>{% trans "Seller verification" %}</span></div></div>
+{% if seller.state == 'REJECTED' or seller.state == 'SUSPENDED' %}<p class="muted">{% trans "Contact support about the seller account restriction before submitting." %}</p>{% endif %}</div>
+<section class="panel"><h2>{% trans "Create a listing" %}</h2><div class="seller-choices">{% for row in categories %}
+<a href="{% url 'listing_new' row.code|lower %}"><svg class="icon"><use href="#i-{{ row.icon }}"/></svg><span>{{ row.title }}</span><svg class="icon"><use href="#i-arrow"/></svg></a>{% endfor %}</div>
+<h2>{% trans "Private drafts" %}</h2>{% for draft in drafts %}<p><a href="{% if draft.listing_id %}{% url 'listing_edit' draft.listing_id %}{% else %}{% url 'listing_new' draft.category|lower %}{% endif %}?draft={{ draft.pk }}">{% trans "Resume Draft" %} - {{ draft.get_category_display }} - {{ draft.updated_at }}</a></p>{% empty %}<p>{% trans "No unfinished drafts." %}</p>{% endfor %}<h2 id="my-listings" class="section-spacing">{% trans "My listings" %}</h2>
+<div data-live-panel="seller-listings"><div class="table-scroll section-spacing"><table class="table"><thead><tr><th>{% trans "Listing" %}</th><th>{% trans "Category" %}</th><th>{% trans "Status" %}</th><th>{% trans "Stock" %}</th></tr></thead><tbody>
+{% for row in listings %}<tr><td><a href="{% url 'listing_preview' row.pk %}">{{ row.current.title }}</a></td><td>{{ row.get_category_display }}</td><td><span class="status" data-state="{{ row.state }}">{{ row.get_state_display }}</span></td><td>{{ row.inventory.on_hand }} · {{ row.inventory.reserved }} {% trans "reserved" %}</td></tr>{% empty %}<tr><td colspan="4">{% trans "You have no listings yet." %}</td></tr>{% endfor %}</tbody></table></div>{% include "market/pagination.html" with page=listings %}</div></section>
+<div class="dash-columns section-spacing" data-live-panel="seller-activity"><section class="panel"><h2>{% trans "Recent sales orders" %}</h2>{% include "market/order_list.html" %}</section><section class="panel"><h2>{% trans "Incoming cow requests" %}</h2>{% include "market/cow_list.html" with cow_rows=requests %}</section></div>
+</div>{% endblock %}

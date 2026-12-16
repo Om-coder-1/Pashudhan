@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Cow purchase request" %} #{{ row.pk }} · Pashudhan{% endblock %}
+{% block content %}<div class="wrap page" data-live-panel="cow_request"><div class="page-heading"><p class="kicker">{% trans "Cow purchase request" %} #{{ row.pk }}</p><h1>{{ row.revision.title }}</h1><p><span class="status">{{ row.get_state_display }}</span> · ₹{{ row.amount }}</p></div>
+<div class="dash-columns"><section class="panel"><h2>{% trans "Request details" %}</h2><dl class="details-list">
+<dt>{% trans "Buyer" %}</dt><dd>{{ row.buyer.get_full_name }}</dd><dt>{% trans "Seller" %}</dt><dd>{{ row.seller.get_full_name }}</dd><dt>{% trans "Lawful purchase purpose" %}</dt><dd>{{ row.get_purpose_display }}</dd>
+<dt>{% trans "District or locality" %}</dt><dd>{{ row.location }}</dd><dt>{% trans "Message" %}</dt><dd>{{ row.message|linebreaksbr }}</dd>
+{% if row.expires_at %}<dt>{% trans "Expires" %}</dt><dd>{{ row.expires_at|date:"d M Y, H:i" }}</dd>{% endif %}
+{% if row.inspection_at %}<dt>{% trans "Inspection appointment" %}</dt><dd>{{ row.inspection_at|date:"d M Y, H:i" }} · {{ row.inspection_place }}{% include "market/map_view.html" with point=row.inspection_map_point %}</dd>{% endif %}
+<dt>{% trans "Payment method" %}</dt><dd>{% trans "Direct payment at handover" %}</dd>
+<dt>{% trans "Buyer handover confirmation" %}</dt><dd>{{ row.buyer_confirmed|yesno:_("Yes,No") }}</dd><dt>{% trans "Seller handover confirmation" %}</dt><dd>{{ row.seller_confirmed|yesno:_("Yes,No") }}</dd>
+{% if row.reason %}<dt>{% trans "Reason" %}</dt><dd>{{ row.reason }}</dd>{% endif %}</dl>
+<h3 class="section-spacing">{% trans "Offer history" %}</h3><ul class="data-list">{% for offer in row.offers.all %}<li>₹{{ offer.amount }} · {{ offer.author.get_full_name }} · {{ offer.created_at|date:"d M Y, H:i" }}</li>{% endfor %}</ul>
+</section><section class="panel"><h2>{% trans "Manage request" %}</h2>
+{% if active_side %}
+<div class="actions">
+{% if not buyer_side and row.state == 'OPEN' or buyer_side and row.state == 'COUNTERED' %}<form method="post" action="{% url 'cow_transition' row.pk 'accept' %}">{% csrf_token %}<button class="button">{% trans "Accept and reserve" %}</button></form>{% endif %}
+{% if not buyer_side and row.state == 'OPEN' %}<a class="button button-outline" href="{% url 'cow_transition' row.pk 'decline' %}">{% trans "Decline request" %}</a>{% endif %}
+{% if row.state == 'OPEN' or row.state == 'COUNTERED' or row.state == 'RESERVED' %}<a class="button button-outline" href="{% url 'cow_transition' row.pk 'cancel' %}">{% trans "Cancel request" %}</a><a class="underlined" href="{% url 'report' 'cow' row.pk %}">{% trans "Raise a dispute" %}</a>{% endif %}
+<form method="post" action="{% url 'transaction_conversation' 'cow' row.pk %}">{% csrf_token %}<button class="button button-outline">{% trans "Open conversation" %}</button></form>
+{% if buyer_side and row.state == 'COMPLETED' %}<a class="button button-outline" href="{% url 'rating_new' 'cow' row.pk %}">{% trans "Rate purchase" %}</a>{% endif %}
+</div>
+{% if not buyer_side and row.state == 'OPEN' %}<form class="section-spacing" method="post" action="{% url 'cow_transition' row.pk 'counter' %}">{% csrf_token %}{% include "market/fields.html" with form=offer_form %}<button class="button">{% trans "Send counteroffer" %}</button></form>{% endif %}
+{% if row.state == 'RESERVED' %}
+{% if not buyer_side %}<form class="section-spacing" method="post" action="{% url 'cow_transition' row.pk 'inspect' %}">{% csrf_token %}{% include "market/fields.html" with form=inspection_form %}<button class="button">{% trans "Schedule inspection" %}</button></form>{% endif %}
+{% if row.inspection_at %}<form class="section-spacing" method="post" action="{% url 'cow_transition' row.pk 'handover' %}">{% csrf_token %}
+<label class="check-line"><input type="checkbox" name="acknowledge" value="yes" required>{% trans "I confirm inspection, payment arrangements, ownership documents and lawful pickup or transport." %}</label>
+<button class="button">{% trans "Confirm handover" %}</button></form>{% endif %}
+{% endif %}
+{% else %}<p class="muted">{% trans "This is a read-only view. Marketplace participants use the matching mode to take action." %}</p>{% endif %}
+</section></div></div>{% endblock %}

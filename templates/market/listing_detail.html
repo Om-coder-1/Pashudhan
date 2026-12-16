@@ -1,0 +1,68 @@
+{% extends "base.html" %}{% load i18n humanize %}
+{% block title %}{{ revision.title }} · Pashudhan{% endblock %}
+{% block content %}
+<div class="wrap page">
+<nav class="breadcrumbs"><a href="{% url 'home' %}">{% trans "Home" %}</a><span>/</span><a href="{% url 'catalog' %}">{% trans "Marketplace" %}</a><span>/</span>{{ listing.get_category_display }}</nav>
+<div class="detail-grid">
+<div>{% include "market/gallery.html" %}</div>
+<div class="panel"><p class="kicker">{{ listing.get_category_display }}</p><h1>{{ revision.title }}</h1>
+{% if private %}<p class="status" data-live-panel="listing-state">{{ listing.get_state_display }} · {% trans "Revision" %} {{ revision.version }}</p>{% endif %}
+<p class="place"><svg class="icon"><use href="#i-pin"/></svg>{{ revision.locality }}, {{ revision.district }} · {{ revision.get_state_display }}</p>
+{% if listing.category != "COW" %}<p>{{ listing.inventory.available_units }} {% trans "selling units" %}{% if listing.total_available %} ({{ listing.total_available }}){% endif %}</p>{% endif %}<p class="value">₹{{ revision.price|floatformat:"-2"|intcomma }}{% if revision.selling_unit %} / {{ revision.selling_unit }}{% endif %}</p>
+{% if revision.content_language != request.LANGUAGE_CODE %}<p class="muted">{% trans "Seller description language" %} · {{ revision.get_content_language_display }}</p>{% endif %}
+{% if revision.seller_note %}<p><strong>{% trans "Seller note" %}</strong>: {{ revision.seller_note }}</p>{% endif %}{% if listing.inventory.available_until %}<p>{% trans "Confirmed marketplace availability ends" %}: {{ listing.inventory.available_until }}</p>{% endif %}<p lang="{{ revision.content_language }}">{{ revision.description|linebreaksbr }}</p><p>{{ revision.availability }}</p>
+{% if listing.category != 'COW' %}<p>{% if revision.pickup_available %}{% trans "Pickup available" %}{% endif %}{% if revision.delivery %} · {% trans "Local delivery available" %}{% if revision.service_area %} · {{ revision.service_area }}{% endif %}{% endif %}</p>{% endif %}
+{% if not private %}
+  <p><a class="underlined" href="{% url 'seller_store' listing.seller_id %}">{% trans "View seller profile" %}</a></p>
+  {% include "market/map_view.html" with point=revision.approximate_point approximate=True %}
+  {% if listing.category == 'COW' %}{% if revision.delivery %}<p>{% trans "Seller can arrange transport" %}</p>{% endif %}<p class="muted">{% trans "Animal details are seller-declared. Arrange an inspection and check relevant documents before handover." %}</p>
+  {% else %}<p class="muted">{% trans "Pay at pickup or on delivery where available." %}</p>{% endif %}
+  <div class="actions">
+  {% if market_user and active_mode == 'BUYER' %}
+  {% if not owner %}{% if listing.category == 'COW' %}<a class="button" href="{% url 'cow_new' listing.pk %}">{% trans "Request inspection" %}</a>
+  <form method="post" action="{% url 'compare_change' listing.pk %}">{% csrf_token %}<button class="button button-outline">{% trans "Add or remove comparison" %}</button></form>
+  {% else %}<form class="line-form" method="post" action="{% url 'cart_change' listing.pk %}">{% csrf_token %}<label for="listing-qty">{% trans "Quantity" %}</label><input id="listing-qty" name="quantity" type="number" min="1" value="{% if listing.category == 'DAIRY' %}{{ revision.dairy.min_order }}{% else %}1{% endif %}" required><button class="button">{% trans "Add to cart" %}</button></form>{% endif %}
+  <form method="post" action="{% url 'start_conversation' listing.pk %}">{% csrf_token %}<button class="button button-outline">{% trans "Message seller" %}</button></form>{% endif %}
+  <form method="post" action="{% url 'favorite_toggle' listing.pk %}">{% csrf_token %}<button class="button button-outline">{% if favorite %}{% trans "Remove favourite" %}{% else %}{% trans "Save favourite" %}{% endif %}</button></form>
+  {% elif not user.is_authenticated %}<a class="button" href="{% url 'login' %}?next={{ request.path|urlencode }}">{% trans "Sign in to buy" %}</a>
+  {% elif market_user and not owner %}<form method="post" action="{% url 'switch_mode' %}">{% csrf_token %}<button class="button" name="mode" value="BUYER">{% trans "Switch to Buyer mode" %}</button></form>{% endif %}
+  {% if market_user and not owner %}<a class="underlined" href="{% url 'report' 'listing' listing.pk %}">{% trans "Report listing" %}</a>{% endif %}
+  </div>
+{% else %}
+{% if revision.pickup_address %}<p>{{ revision.pickup_address }}</p>{% endif %}{% if revision.pickup_landmark %}<p>{{ revision.pickup_landmark }}</p>{% endif %}
+{% if revision.geocoded_address %}<p>{{ revision.geocoded_address }}</p>{% endif %}
+{% if revision.map_pin %}<p>{% trans "PIN code" %} {{ revision.map_pin }}</p>{% endif %}
+{% if revision.gps_accuracy != None %}<p>{% trans "GPS accuracy" %} {{ revision.gps_accuracy }} m</p>{% endif %}
+{% include "market/map_view.html" with point=revision.map_point %}
+<div class="actions">
+{% if owner and active_mode == 'SELLER' and current_preview %}
+{% if listing.state == 'DRAFT' %}
+  {% if can_submit %}<form method="post" action="{% url 'listing_submit' listing.pk %}">{% csrf_token %}<button class="button">{% trans "Submit for review" %}</button></form>
+  {% else %}<a class="button" href="{% url 'support_new' %}">{% trans "Contact support" %}</a>{% endif %}
+{% endif %}
+{% if listing.state != 'RESERVED' and listing.state != 'SOLD' and listing.state != 'SUSPENDED' and listing.state != 'ARCHIVED' %}<a class="button button-outline" href="{% url 'listing_edit' listing.pk %}">{% trans "Edit listing" %}</a>{% endif %}
+{% if listing.state == 'REJECTED' or listing.state == 'CHANGES' %}<a class="button button-outline" href="{% url 'listing_appeal' listing.pk %}">{% trans "Appeal decision" %}</a>{% endif %}
+{% if listing.category != 'COW' %}{% if listing.state == 'PUBLISHED' or listing.state == 'OUT_OF_STOCK' %}<a class="button button-outline" href="{% url 'stock' listing.pk %}">{% trans "Manage inventory" %}</a>{% endif %}{% endif %}
+{% if listing.state != 'SUSPENDED' and listing.state != 'RESERVED' and listing.state != 'SOLD' and listing.state != 'WITHDRAWN' and listing.state != 'ARCHIVED' %}<form method="post" action="{% url 'listing_withdraw' listing.pk %}">{% csrf_token %}<button class="button button-outline">{% trans "Withdraw" %}</button></form>{% endif %}
+{% endif %}
+{% if listing.state == 'PUBLISHED' %}<a class="button button-outline" href="{% url 'listing_detail' listing.pk %}">{% trans "Public listing" %}</a>{% endif %}
+{% if user.role == 'ADMIN' and listing.state != 'SOLD' and listing.state != 'ARCHIVED' %}
+    {% if listing.state == 'SUSPENDED' %}<a class="button button-outline" href="{% url 'admin_listing_action' listing.pk 'restore' %}">{% trans "Allow seller to resubmit" %}</a>
+    {% else %}<a class="button button-danger" href="{% url 'admin_listing_action' listing.pk 'suspend' %}">{% trans "Suspend listing" %}</a>{% endif %}
+    <a class="button button-outline" href="{% url 'admin_listing_action' listing.pk 'archive' %}">{% trans "Archive listing" %}</a>{% endif %}
+</div>
+{% endif %}
+</div></div>
+<div class="dash-columns section-spacing">
+<section class="panel"><h2>{% trans "Specifications" %}</h2><dl class="details-list">{% for label,value in fields %}<dt>{{ label|capfirst }}</dt><dd>{{ value }}</dd>{% endfor %}</dl></section>
+{% if private %}
+<div>
+{% if listing.moderation_reason %}<section class="panel"><h2>{% trans "Moderation reason" %}</h2><p>{{ listing.moderation_reason|linebreaksbr }}</p></section>{% endif %}<section class="panel"><h2>{% trans "Private evidence" %}</h2><ul class="data-list">{% for proof in revision.documents.all %}<li><a href="{% url 'private_file' 'listing' proof.pk %}">{{ proof.get_kind_display }}</a></li>{% empty %}<li class="muted">{% trans "No supporting files." %}</li>{% endfor %}</ul></section>
+<section class="panel"><h2>{% trans "Review history" %}</h2><ul class="data-list">{% for decision in decisions %}<li><strong>{{ decision.get_decision_display }}</strong> · {{ decision.decided_at|date:"d M Y" }}<p>{{ decision.notes }}</p>{% if decision.seller_response %}<p>{{ decision.seller_response }}</p>{% endif %}</li>{% empty %}<li class="muted">{% trans "No decisions on this revision." %}</li>{% endfor %}</ul>
+{% for old in revisions %}<a class="underlined" href="{% url 'listing_preview' listing.pk %}?revision={{ old.version }}">{% trans "Revision" %} {{ old.version }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}</section></div>
+{% else %}
+<section class="panel"><h2>{% trans "Purchase reviews" %}</h2>{% if rating_avg %}<p>{{ rating_avg|floatformat:1 }} / 5</p>{% endif %}
+<ul class="data-list">{% for rating in ratings %}<li><strong>{{ rating.stars }} / 5</strong> · {{ rating.created_at|date:"d M Y" }}<p>{{ rating.body|linebreaksbr }}</p></li>{% empty %}<li class="muted">{% trans "No published reviews." %}</li>{% endfor %}</ul>{% include "market/pagination.html" with page=ratings %}</section>
+{% endif %}
+</div></div>
+{% endblock %}

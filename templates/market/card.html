@@ -1,0 +1,13 @@
+{% load static i18n humanize %}
+<article class="listing-card">
+  <a class="listing-card-photo" href="{% url 'listing_detail' item.pk %}" tabindex="-1" aria-hidden="true">
+    {% with photo=item.approved.images.all.0 %}{% if photo %}<img src="{% url 'listing_image' photo.pk %}" alt="" loading="lazy" width="440" height="275">{% else %}<svg class="icon"><use href="#i-leaf"/></svg>{% endif %}{% endwith %}
+
+  </a>
+  <div class="listing-card-body"><div class="card-category">{{ item.get_category_display }}</div>
+    <h3><a href="{% url 'listing_detail' item.pk %}">{{ item.approved.title }}</a></h3>
+    <p class="place"><svg class="icon"><use href="#i-pin"/></svg>{{ item.approved.district }} · {{ item.approved.get_state_display }}</p>
+    {% if item.category == 'COW' %}<p>{{ item.approved.cow.age_label }} ? {{ item.approved.cow.get_lactation_display }}{% if item.approved.cow.milk_yield != None %} ? {{ item.approved.cow.milk_yield }} {% trans "L per day" %}{% endif %}</p>{% elif item.category == 'EQUIPMENT' %}<p>{{ item.approved.equipment.get_condition_display }} ? {{ item.approved.equipment.get_working_status_display }}</p>{% else %}<p>{{ item.inventory.available_units }} {% trans "selling units" %}{% if item.total_available %} ({{ item.total_available }}){% endif %}{% if item.inventory.available_until %} ? {% trans "Available until" %} {{ item.inventory.available_until }}{% endif %}</p>{% endif %}<div class="card-bottom"><strong>₹{{ item.approved.price|floatformat:"-2"|intcomma }}{% if item.approved.selling_unit %} / {{ item.approved.selling_unit }}{% endif %}</strong>
+    <a class="icon-button" href="{% url 'listing_detail' item.pk %}" aria-label="{% trans 'View listing' %}"><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</article>

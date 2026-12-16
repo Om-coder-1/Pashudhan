@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Ratings" %} · Pashudhan{% endblock %}
+{% block content %}<div class="wrap page"><div class="page-heading"><h1>{% trans "Ratings" %}</h1></div>
+<section class="panel"><ul class="data-list">{% for row in page %}<li><a href="{% url 'listing_preview' row.listing_id %}">{{ row.listing.current.title }}</a> · {{ row.author }} · {{ row.stars }}/5
+<p>{{ row.body|linebreaksbr }}</p><form method="post" action="{% url 'admin_rating_action' row.pk %}">{% csrf_token %}{% if row.published %}<button class="button button-outline button-small" name="action" value="hide">{% trans "Hide rating" %}</button>{% else %}<button class="button button-small" name="action" value="publish">{% trans "Publish rating" %}</button>{% endif %}</form></li>{% empty %}<li>{% trans "No ratings yet." %}</li>{% endfor %}</ul>{% include "market/pagination.html" %}</section></div>{% endblock %}

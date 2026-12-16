@@ -1,0 +1,44 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Administrator dashboard" %} · Pashudhan{% endblock %}
+{% block content %}<div class="wrap page">
+<header class="dash-hero"><div><h1>{% trans "Administrator dashboard" %}</h1><p>{{ user.get_full_name|default:user.email }} · {% trans "Marketplace operations and account oversight" %}</p></div><span class="dash-emblem"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span></header>
+<div class="metrics reference-metrics" data-live-panel="admin-metrics">
+  {% for label,value,icon in stats %}<div class="metric"><svg class="icon" aria-hidden="true"><use href="#i-{{ icon }}"/></svg><strong>{{ value }}</strong><span>{{ label }}</span></div>{% endfor %}
+</div>
+<section class="panel workspace-panel" data-live-panel="admin-queue">
+  <div class="summary-line"><h2>{% trans "Review queue" %}</h2><a class="button button-outline button-small" href="{% url 'admin_reviews' %}">{% trans "Review assignments" %}</a></div>
+  <div class="pending-grid">{% for listing in pending %}
+    <a class="pending-tile" href="{% url 'listing_preview' listing.pk %}"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+      <div><strong>{{ listing.current.title }}</strong><small>{{ listing.seller }} · {{ listing.get_category_display }}</small></div>
+      <span class="status" data-state="{{ listing.state }}">{{ listing.get_state_display }}</span>
+    </a>
+  {% empty %}<p class="empty">{% trans "No listings awaiting review." %}</p>{% endfor %}</div>
+</section>
+<section class="panel workspace-panel" data-live-panel="admin-accounts">
+  <div class="summary-line"><h2>{% trans "Staff and accounts" %}</h2><a class="button button-outline button-small" href="{% url 'admin_users' %}">{% trans "All accounts" %}</a></div>
+  <div class="table-scroll"><table class="table"><thead><tr><th>{% trans "Account" %}</th><th>{% trans "Email address" %}</th><th>{% trans "Role" %}</th><th>{% trans "Status" %}</th><th>{% trans "Actions" %}</th></tr></thead><tbody>
+  {% for account in accounts %}<tr><td>{{ account.get_full_name|default:account.email }}</td><td>{{ account.email }}</td><td>{{ account.get_role_display }}</td>
+    <td><span class="status">{% if account.closed_at %}{% trans "Closed" %}{% elif account.is_active %}{% trans "Active" %}{% else %}{% trans "Suspended" %}{% endif %}</span></td>
+    <td><a class="underlined" href="{% url 'admin_user' account.pk %}">{% trans "Manage account" %}</a></td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+<section class="panel workspace-panel" data-live-panel="admin-listings">
+  <div class="summary-line"><h2>{% trans "Listing moderation" %}</h2><a class="button button-outline button-small" href="{% url 'admin_listings' %}">{% trans "All listings" %}</a></div>
+  <div class="table-scroll"><table class="table"><thead><tr><th>{% trans "Listing" %}</th><th>{% trans "Seller" %}</th><th>{% trans "Price" %}</th><th>{% trans "Status" %}</th><th>{% trans "Actions" %}</th></tr></thead><tbody>
+  {% for listing in listings %}<tr><td>{{ listing.current.title }}<br><small>{{ listing.get_category_display }}</small></td><td>{{ listing.seller }}</td><td>₹{{ listing.current.price }}</td><td><span class="status" data-state="{{ listing.state }}">{{ listing.get_state_display }}</span></td>
+    <td><a class="underlined" href="{% url 'listing_preview' listing.pk %}">{% trans "View details" %}</a></td></tr>
+  {% empty %}<tr><td colspan="5">{% trans "No listings to show." %}</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+<section class="panel workspace-panel" data-live-panel="admin-audit">
+  <div class="summary-line"><h2>{% trans "Audit log" %}</h2><a class="button button-outline button-small" href="{% url 'admin_audit' %}">{% trans "View all" %}</a></div>
+  <div class="table-scroll"><table class="table"><thead><tr><th>{% trans "Date" %}</th><th>{% trans "Account" %}</th><th>{% trans "Action" %}</th><th>{% trans "Record" %}</th><th>{% trans "Details" %}</th></tr></thead><tbody>
+  {% for row in events %}<tr><td>{{ row.created_at|date:"d M Y, H:i" }}</td><td>{{ row.actor|default:"—" }}</td><td>{{ row.action }}</td><td>{{ row.entity }} #{{ row.entity_id }}</td><td>{{ row.note }}</td></tr>
+  {% empty %}<tr><td colspan="5">{% trans "No audit events yet." %}</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+<section class="panel workspace-panel"><h2>{% trans "CSV reports" %}</h2><div class="actions">
+<form method="post" action="{% url 'admin_export' 'orders' %}">{% csrf_token %}<button class="button button-outline">{% trans "Export orders" %}</button></form>
+<form method="post" action="{% url 'admin_export' 'listings' %}">{% csrf_token %}<button class="button button-outline">{% trans "Export listings" %}</button></form>
+</div></section>
+</div>{% endblock %}

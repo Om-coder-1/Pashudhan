@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Order" %} #{{ order.pk }} · Pashudhan{% endblock %}
+{% block content %}<div class="wrap page" data-live-panel="order"><div class="page-heading"><h1>{% trans "Order" %} #{{ order.pk }}</h1><p><span class="status">{{ order.get_state_display }}</span> · {{ order.created_at|date:"d M Y, H:i" }}</p></div>
+<div class="dash-columns"><section class="panel"><h2>{% trans "Order receipt" %}</h2>
+<div class="table-scroll"><table class="table"><thead><tr><th>{% trans "Product" %}</th><th>{% trans "Quantity" %}</th><th>{% trans "Unit price" %}</th><th>{% trans "Line subtotal" %}</th></tr></thead><tbody>
+{% for row in order.lines.all %}<tr><td>{{ row.title }}{% if order.fulfilment == 'PICKUP' and pickup_visible %}{% if row.pickup_address %}<p>{{ row.pickup_address }}</p>{% endif %}{% include "market/map_view.html" with point=row.map_point %}{% endif %} {% if buyer_side and active_side and order.state == "COMPLETED" %}<br><a href="{% url 'rating_new' 'product' row.pk %}">{% trans "Rate purchase" %}</a>{% endif %}</td><td>{{ row.quantity }}</td><td>₹{{ row.unit_price }} / {{ row.selling_unit|default:row.revision.dairy.selling_unit }}</td><td>₹{{ row.line_total }}</td></tr>{% endfor %}</tbody></table></div>
+<div class="section-spacing"><p class="summary-line"><span>{% trans "Subtotal" %}</span><span>₹{{ order.subtotal }}</span></p><p class="summary-line"><span>{% trans "Delivery fees" %}</span><span>₹{{ order.fee }}</span></p>
+<p class="summary-line"><strong>{% trans "Total" %}</strong><strong>₹{{ order.total }}</strong></p></div>
+<button type="button" class="button button-outline print-hide" data-print hidden>{% trans "Print receipt" %}</button>
+</section>
+<section class="panel"><h2>{% trans "Fulfilment and payment" %}</h2><dl class="details-list">
+<dt>{% trans "Buyer" %}</dt><dd>{{ order.buyer.get_full_name }}</dd><dt>{% trans "Seller" %}</dt><dd>{{ order.seller.get_full_name }}</dd><dt>{% trans "Fulfilment" %}</dt><dd>{{ order.get_fulfilment_display }}</dd>
+{% if order.address %}<dt>{% trans "Delivery address" %}</dt><dd>{{ order.address }}{% if order.delivery_district %}<p>{{ order.delivery_district }}{% if order.delivery_state %}, {{ order.get_delivery_state_display }}{% endif %}</p>{% endif %}{% include "market/map_view.html" with point=order.map_point %}</dd>{% endif %}
+<dt>{% trans "Payment method" %}</dt><dd>{% if order.fulfilment == 'DELIVERY' %}{% trans "Cash on delivery" %}{% else %}{% trans "Pay at pickup" %}{% endif %}</dd>
+<dt>{% trans "Payment status" %}</dt><dd>{{ order.payment.get_state_display }}</dd>
+{% if order.reason %}<dt>{% trans "Reason" %}</dt><dd>{{ order.reason }}</dd>{% endif %}</dl>
+{% if active_side %}<div class="actions section-spacing print-hide">
+{% if not buyer_side and order.state == 'PENDING' %}
+<form method="post" action="{% url 'order_transition' order.pk 'confirm' %}">{% csrf_token %}{% if order.fulfilment == "PICKUP" %}<label>{% trans "Private pickup instructions (if not already supplied)" %}<input name="pickup_instructions" maxlength="350"></label>{% endif %}<button class="button">{% trans "Confirm order" %}</button></form>
+<a class="button button-outline" href="{% url 'order_transition' order.pk 'reject' %}">{% trans "Reject order" %}</a>{% endif %}
+{% if not buyer_side and order.state == 'CONFIRMED' %}<form method="post" action="{% url 'order_transition' order.pk 'fulfil' %}">{% csrf_token %}<button class="button">{% if order.fulfilment == 'DELIVERY' %}{% trans "Mark dispatched" %}{% else %}{% trans "Mark ready for pickup" %}{% endif %}</button></form>{% endif %}
+{% if buyer_side %}{% if order.state == 'READY' or order.state == 'DISPATCHED' %}<form method="post" action="{% url 'order_transition' order.pk 'complete' %}">{% csrf_token %}<button class="button">{% trans "Confirm receipt" %}</button></form>{% endif %}{% endif %}
+{% if order.state == 'PENDING' or order.state == 'CONFIRMED' or order.state == 'READY' %}<a class="button button-outline" href="{% url 'order_transition' order.pk 'cancel' %}">{% trans "Cancel order" %}</a>{% endif %}
+{% if order.state == 'READY' or order.state == 'DISPATCHED' or order.state == 'COMPLETED' %}
+{% if not buyer_side and order.payment.state == 'UNPAID' %}<form method="post" action="{% url 'order_transition' order.pk 'payment_report' %}">{% csrf_token %}<button class="button button-outline">{% trans "Report payment received" %}</button></form>{% endif %}
+{% if buyer_side and order.payment.state == 'REPORTED' %}<form method="post" action="{% url 'order_transition' order.pk 'payment_confirm' %}">{% csrf_token %}<button class="button button-outline">{% trans "Acknowledge payment" %}</button></form>{% endif %}
+{% endif %}
+<form method="post" action="{% url 'transaction_conversation' 'order' order.pk %}">{% csrf_token %}<button class="button button-outline">{% trans "Open conversation" %}</button></form>
+{% if order.state != 'COMPLETED' and order.state != 'CANCELLED' and order.state != 'REJECTED' and order.state != 'EXPIRED' and order.state != 'DISPUTED' %}<a class="underlined" href="{% url 'report' 'order' order.pk %}">{% trans "Raise a dispute" %}</a>{% endif %}
+</div>{% endif %}
+</section></div></div>{% endblock %}

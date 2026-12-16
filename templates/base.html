@@ -1,0 +1,65 @@
+{% load static i18n %}
+<!doctype html>
+<html lang="{{ request.LANGUAGE_CODE|default:'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d2d">
+  <title>{% block title %}Pashudhan{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/mark.svg' %}">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <script defer src="{% url 'javascript_catalog' %}"></script>
+  <script defer src="{% static 'js/site.js' %}"></script>
+  <script defer src="{% static 'js/live.js' %}"></script>
+  <link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">
+  <script defer src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
+  <script defer src="{% static 'js/location-map.js' %}"></script>
+</head>
+<body data-live-user="{{ user.pk|default:0 }}" data-live-mode="{{ active_mode }}">
+{% include "icons.html" %}
+<a class="skip" href="#content">{% trans "Skip to content" %}</a>
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="brand" href="{% url 'home' %}"><span class="brand-mark"><svg class="icon"><use href="#i-leaf"/></svg></span><span>Pashudhan<span class="brand-sub">{% trans "AGRICULTURAL MARKETPLACE" %}</span></span></a>
+    <button class="menu-button icon-button" type="button" data-menu aria-expanded="false" aria-controls="primary-navigation" aria-label="{% trans 'Toggle navigation' %}"><svg class="icon"><use href="#i-menu"/></svg></button>
+    <nav id="primary-navigation" class="nav-main" aria-label="{% trans 'Main navigation' %}">
+      <a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>{% trans "Home" %}</a>
+      <a href="{% url 'category' 'cows' %}" {% if slug == 'cows' %}aria-current="page"{% endif %}>{% trans "Cows" %}</a>
+      <a href="{% url 'category' 'dairy' %}" {% if slug == 'dairy' %}aria-current="page"{% endif %}>{% trans "Dairy" %}</a>
+      <a href="{% url 'category' 'equipment' %}" {% if slug == 'equipment' %}aria-current="page"{% endif %}>{% trans "Equipment" %}</a>
+      <a href="{% url 'info' 'help' %}">{% trans "Help" %}</a>
+      <a href="{% url 'staff_access' %}">{% trans "Staff access" %}</a>
+    </nav>
+    <div class="nav-actions">
+      {% get_current_language as current_language %}{% get_available_languages as languages %}
+      <details class="language-menu">
+        <summary aria-label="{% trans 'Language' %}"><svg class="icon"><use href="#i-globe"/></svg><span>{{ current_language|upper }}</span><span class="chevron"></span></summary>
+        <form action="{% url 'language' %}" method="post">{% csrf_token %}<input type="hidden" name="next" value="{{ language_next|default:request.get_full_path }}">
+          {% for code, label in languages %}<button type="submit" name="language" value="{{ code }}"{% if current_language == code %} aria-current="true"{% endif %} lang="{{ code }}">{{ label }}</button>{% endfor %}
+        </form>
+      </details>
+      {% if user.is_authenticated %}
+        <a class="icon-button notice-link" data-live-notices="{% url 'notices_unread' %}" href="{% url 'notifications' %}" aria-label="{% trans 'Notifications' %}"><svg class="icon"><use href="#i-bell"/></svg><span aria-live="polite"{% if not unread_count %} hidden{% endif %}>{{ unread_count|default_if_none:"0" }}</span></a>
+        {% if not workspace %}<a class="nav-login" href="{% url 'dashboard' %}">{% trans "Dashboard" %}</a>{% endif %}
+      {% else %}
+        <a class="nav-login" href="{% url 'login' %}">{% trans "Sign in" %}</a>
+        <a class="button button-small" href="{% url 'signup' %}">{% trans "Create account" %}</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+{% if not request.META.HTTP_X_PASHUDHAN_LIVE %}{% if messages %}<div class="wrap flash-wrap" role="status">{% for message in messages %}<p class="flash {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}{% endif %}
+{% if workspace %}<div class="workspace-layout">{% include "market/sidebar.html" %}{% endif %}
+<main id="content" tabindex="-1">{% block content %}{% endblock %}</main>
+{% if workspace %}</div>{% endif %}
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-grid">
+    <div><a class="brand footer-brand" href="{% url 'home' %}"><span class="brand-mark"><svg class="icon"><use href="#i-leaf"/></svg></span><span>Pashudhan</span></a><p>{% trans "An independent marketplace for India’s farming and dairy community." %}</p></div>
+    <div><h2>{% trans "Marketplace" %}</h2><a href="{% url 'category' 'cows' %}">{% trans "Cows" %}</a><a href="{% url 'category' 'dairy' %}">{% trans "Dairy products" %}</a><a href="{% url 'category' 'equipment' %}">{% trans "Farm equipment" %}</a></div>
+    <div><h2>{% trans "Pashudhan" %}</h2><a href="{% url 'info' 'about' %}">{% trans "About us" %}</a><a href="{% url 'info' 'help' %}">{% trans "Help centre" %}</a><a href="{% url 'info' 'contact' %}">{% trans "Contact and support" %}</a></div>
+    <div><h2>{% trans "Policies" %}</h2><a href="{% url 'info' 'terms' %}">{% trans "Terms of use" %}</a><a href="{% url 'info' 'privacy' %}">{% trans "Privacy policy" %}</a><a href="{% url 'info' 'policies' %}">{% trans "Marketplace policies" %}</a></div>
+  </div>
+  <div class="footer-bottom"><span>© {% now "Y" %} Pashudhan</span><span><a href="{% url 'reviewer_login' %}">{% trans "Reviewer sign in" %}</a> · <a href="{% url 'admin_login' %}">{% trans "Administrator sign in" %}</a></span></div>
+</div></footer>
+</body>
+</html>

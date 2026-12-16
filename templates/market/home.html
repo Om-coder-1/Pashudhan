@@ -1,0 +1,55 @@
+{% extends "base.html" %}{% load static i18n %}
+{% block title %}Pashudhan · {% trans "Agricultural marketplace" %}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <div class="location-kicker"><svg class="icon"><use href="#i-pin"/></svg>{% trans "ACROSS INDIA" %}</div>
+      <h1>{% trans "India’s marketplace for" %} <em>{% trans "farms and dairies" %}</em></h1>
+      <p>{% trans "Buy and sell cows, fresh dairy products and farm equipment. Every public listing is reviewed before it goes live." %}</p>
+      <form class="hero-search" action="{% url 'search' %}" method="get" role="search" data-suggestions="{% url 'suggestions' %}">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <label class="sr-only" for="home-search">{% trans "Search the marketplace" %}</label>
+        <input id="home-search" name="q" type="search" autocomplete="off" placeholder="{% trans 'Search cows, dairy or equipment…' %}">
+        <button class="button" type="submit">{% trans "Search" %}<svg class="icon"><use href="#i-arrow"/></svg></button>
+        <div class="suggestions" data-suggestions-results hidden></div>
+      </form>
+      <div class="actions hero-actions"><a class="hero-link" href="{% url 'catalog' %}">{% trans "Browse all listings" %}<svg class="icon"><use href="#i-arrow"/></svg></a>
+      {% if market_user %}<form method="post" action="{% url 'switch_mode' %}">{% csrf_token %}<button class="button button-outline" name="mode" value="SELLER">{% trans "Start selling" %}</button></form>
+      {% elif not user.is_authenticated %}<a class="button button-outline" href="{% url 'signup' %}">{% trans "Start selling" %}</a>{% endif %}</div>
+    </div>
+    <div class="hero-visual">
+      <img src="{% static 'img/hero.webp' %}" alt="{% trans 'Gir cow standing in a green pasture' %}" fetchpriority="high" width="764" height="508">
+    </div>
+  </div>
+</section>
+<section class="trust-strip" aria-label="{% trans 'Marketplace safeguards' %}"><div class="wrap trust-grid">
+  <span><svg class="icon"><use href="#i-shield"/></svg>{% trans "Listings reviewed before publication" %}</span>
+  <span><svg class="icon"><use href="#i-pin"/></svg>{% trans "Local sellers across India" %}</span>
+  <span><svg class="icon"><use href="#i-globe"/></svg>{% trans "Available in English, Marathi and Hindi" %}</span>
+</div></section>
+<section class="wrap section category-section">
+  <div class="section-head"><div><h2>{% trans "Explore the marketplace" %}</h2><p>{% trans "Browse by category to find what your farm or dairy needs." %}</p></div></div>
+  <div class="category-grid">
+  {% for row in categories %}
+    <a class="category-card" href="{% url 'category' row.slug %}">
+      <div class="category-photo"><img src="{% static row.image %}" alt="" width="764" height="508" loading="lazy"></div>
+      <div class="category-copy"><span class="category-icon"><svg class="icon"><use href="#i-{{ row.icon }}"/></svg></span><h3>{{ row.title }}</h3>
+        <p>{{ row.description }}</p><span class="text-link">{% trans "Browse listings" %}<svg class="icon"><use href="#i-arrow"/></svg></span>
+      </div>
+    </a>
+  {% endfor %}
+  </div>
+</section>
+<section class="featured-section"><div class="wrap section">
+  <div class="section-head"><div><h2>{% trans "Featured listings" %}</h2><p>{% trans "Approved listings from across the marketplace." %}</p></div>
+  <a class="button button-outline button-small" href="{% url 'catalog' %}">{% trans "View all listings" %}<svg class="icon"><use href="#i-arrow"/></svg></a></div>
+  <div class="listing-grid" data-live-panel="featured">{% for item in featured %}{% include "market/card.html" %}{% empty %}<p class="empty">{% trans "Approved listings will appear here as they become available." %}</p>{% endfor %}</div>
+</div></section>
+<div data-live-panel="recent">{% if recent %}<section class="wrap section"><div class="section-head"><h2>{% trans "Recently added" %}</h2></div>
+<div class="listing-grid">{% for item in recent %}{% include "market/card.html" %}{% endfor %}</div></section>{% endif %}</div>
+<section class="wrap section safety-section"><div class="panel safety-grid">
+  <div><h2>{% trans "How Pashudhan works" %}</h2><p>{% trans "Create one account to buy and sell. In Seller mode, add your listing and submit it to a Listing Reviewer. In Buyer mode, shop for products or arrange a cow inspection." %}</p></div>
+  <div><h2>{% trans "Before you trade" %}</h2><p>{% trans "Check the seller’s information, confirm local requirements and inspect animals before handover." %}</p><a class="text-link" href="{% url 'info' 'policies' %}">{% trans "Read marketplace policies" %}<svg class="icon"><use href="#i-arrow"/></svg></a></div>
+</div></section>
+{% endblock %}

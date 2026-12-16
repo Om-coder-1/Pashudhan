@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Delivery addresses" %} · Pashudhan{% endblock %}
+{% block content %}<div class="wrap page"><div class="medium"><div class="page-heading"><h1>{% trans "Delivery addresses" %}</h1></div>
+<section class="panel"><a class="button" href="{% url 'address_new' %}">{% trans "Add address" %}</a>
+<ul class="data-list">{% for address in addresses %}<li><strong>{{ address.label }}</strong><p>{{ address.delivery_line }}</p>{% include "market/map_view.html" with point=address.map_point %}
+<div class="actions"><a class="button button-small button-outline" href="{% url 'address_edit' address.pk %}">{% trans "Edit address" %}</a>
+<form method="post" action="{% url 'address_remove' address.pk %}">{% csrf_token %}<button class="button button-small button-outline">{% trans "Remove" %}</button></form></div>
+</li>{% empty %}<li>{% trans "No saved addresses." %}</li>{% endfor %}</ul></section></div></div>{% endblock %}

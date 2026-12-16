@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Review assignments" %} · Pashudhan{% endblock %}
+{% block content %}<div class="wrap page"><div class="page-heading"><h1>{% trans "Review assignments" %}</h1></div>
+<section class="panel" data-live-panel="review-assignments"><ul class="data-list">{% for row in page %}<li><a href="{% url 'listing_preview' row.revision.listing_id %}">{{ row.revision.title }}</a> · {{ row.revision.listing.get_category_display }}
+<form method="post" class="actions" action="{% url 'admin_assign' row.pk %}">{% csrf_token %}<label for="reviewer-{{ row.pk }}">{% trans "Listing Reviewer" %}</label><div><select id="reviewer-{{ row.pk }}" name="reviewer" required><option value="">{% trans "Choose reviewer" %}</option>
+{% for person in reviewers %}{% if person.pk != row.revision.author_id %}<option value="{{ person.pk }}" {% if person.pk == row.assignee_id %}selected{% endif %}>{{ person }}</option>{% endif %}{% endfor %}</select></div><button class="button button-small">{% trans "Assign reviewer" %}</button></form></li>{% empty %}<li>{% trans "No tasks awaiting review." %}</li>{% endfor %}</ul>{% include "market/pagination.html" %}</section></div>{% endblock %}

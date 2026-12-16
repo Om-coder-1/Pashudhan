@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Conversation" %} · Pashudhan{% endblock %}
+{% block content %}<div class="wrap page"><div class="medium"><nav class="breadcrumbs"><a href="{% url 'inbox' %}">{% trans "Messages" %}</a><span>/</span>{{ other.get_full_name }}</nav>
+<div class="page-heading"><h1>{{ thread.listing.current.title }}</h1><p>{{ other.get_full_name }}</p></div>
+<section class="panel"><div class="actions"><form method="post">{% csrf_token %}<button class="button button-outline button-small" name="seen" value="1">{% trans "Mark messages read" %}</button></form>
+<a class="underlined" href="{% url 'report' 'user' other.pk %}">{% trans "Report this user" %}</a></div>
+<div data-live-panel="messages"><ul class="data-list message-list">{% for row in notes.object_list reversed %}<li {% if row.sender_id == user.pk %}class="mine"{% endif %}><strong>{{ row.sender.get_full_name }}</strong> · <span class="muted">{{ row.created_at|date:"d M Y, H:i" }}</span><p>{{ row.body|linebreaksbr }}</p></li>{% empty %}<li>{% trans "No messages in this conversation." %}</li>{% endfor %}</ul>
+{% include "market/pagination.html" with page=notes %}</div></section>
+<section class="panel"><form method="post">{% csrf_token %}{% include "market/fields.html" %}<button class="button">{% trans "Send message" %}</button></form></section>
+</div></div>{% endblock %}

@@ -1,0 +1,8 @@
+{% load i18n %}
+<div class="field {% if field.widget_type == 'textarea' or field.widget_type == 'checkbox' %}full{% endif %}">
+  {% if field.widget_type == 'checkbox' %}<label class="check-line" for="{{ field.id_for_label }}">{{ field }} {{ field.label }}{% if field.field.required %}<span aria-hidden="true">*</span>{% endif %}</label>
+  {% else %}<label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span aria-hidden="true">*</span>{% endif %}</label>{{ field }}{% endif %}
+  {{ field.errors }}
+  {% if field.help_text %}<div class="helptext" id="{{ field.auto_id }}_helptext">{{ field.help_text|safe }}</div>{% endif %}
+  {% if field.name == "photos" %}<div class="field-preview" aria-live="polite" data-photo-preview></div>{% endif %}
+</div>

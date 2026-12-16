@@ -1,0 +1,2 @@
+{% load i18n %}
+<ul class="data-list">{% for row in cow_rows %}<li class="summary-line"><div><a href="{% url 'cow_detail' row.pk %}">{{ row.revision.title }}</a><p class="muted">₹{{ row.amount }} · {{ row.created_at|date:"d M Y" }}</p></div><span class="status">{{ row.get_state_display }}</span></li>{% empty %}<li class="muted">{% trans "No requests yet." %}</li>{% endfor %}</ul>

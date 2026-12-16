@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Seller profile" %} · Pashudhan{% endblock %}
+{% block content %}<div class="wrap page"><div class="page-heading"><p class="kicker">{% trans "Seller profile" %}</p>
+<h1>{{ seller.business_name|default:seller.user.first_name }}</h1><p>{{ seller.user.profile.district }} · {{ seller.user.profile.get_state_display }}{% if summary.count %} · {{ summary.average|floatformat:1 }}/5 ({{ summary.count }}){% endif %}</p></div>
+<h2>{% trans "Published listings" %}</h2><div class="listing-grid">{% for item in page %}{% include "market/card.html" %}{% empty %}<p class="empty">{% trans "No listings to show." %}</p>{% endfor %}</div>{% include "market/pagination.html" %}
+<section class="panel section-spacing"><h2>{% trans "Purchase reviews" %}</h2><ul class="data-list">
+{% for row in reviews %}<li><strong>{{ row.stars }} / 5</strong> · {{ row.listing.current.title }} · {{ row.created_at|date:"d M Y" }}<p>{{ row.body|linebreaksbr }}</p></li>{% empty %}<li>{% trans "No published reviews." %}</li>{% endfor %}
+</ul></section></div>{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ title }} · Pashudhan{% endblock %}
+{% block content %}<div class="wrap page"><div class="page-heading"><h1>{{ title }}</h1></div>
+<div class="listing-grid">{% for item in page %}{% include "market/card.html" %}{% empty %}<p class="empty">{% trans "No listings to show." %}</p>{% endfor %}</div>
+{% include "market/pagination.html" %}</div>{% endblock %}

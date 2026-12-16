@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Listing review" %} · Pashudhan{% endblock %}
+{% block content %}<div class="wrap page"><nav class="breadcrumbs"><a href="{% url 'reviewer_dashboard' %}">{% trans "Review queue" %}</a><span>/</span>{{ revision.title }}</nav>
+<header class="dash-hero"><div><h1>{{ revision.title }}</h1><p>{{ listing.get_category_display }} · {% trans "Revision" %} {{ revision.version }} · <span class="status" data-state="{{ listing.state }}">{{ listing.get_state_display }}</span></p></div><span class="dash-emblem"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></header>
+{% if review.assignee_id == user.pk %}
+<div class="dash-columns"><div><section class="panel">{% include "market/review_gallery.html" %}<p class="section-spacing">{{ revision.description|linebreaksbr }}</p><p>{{ revision.availability }} · ₹{{ revision.price }}</p><p>{{ revision.locality }}, {{ revision.district }}</p>
+{% if revision.map_pin %}<p>{% trans "PIN code" %} {{ revision.map_pin }}</p>{% endif %}
+{% if revision.geocoded_address %}<p>{{ revision.geocoded_address }}</p>{% endif %}
+{% if revision.gps_accuracy != None %}<p>{% trans "GPS accuracy" %} {{ revision.gps_accuracy }} m</p>{% endif %}
+{% if revision.pickup_address %}<p>{{ revision.pickup_address }}</p>{% endif %}{% if revision.pickup_landmark %}<p>{{ revision.pickup_landmark }}</p>{% endif %}{% include "market/map_view.html" with point=revision.map_point %}
+<dl class="details-list">{% for label,value in fields %}<dt>{{ label|capfirst }}</dt><dd>{{ value }}</dd>{% endfor %}</dl></section></div>
+<div><section class="panel"><h2>{% trans "Seller and evidence" %}</h2><p>{{ listing.seller.get_full_name }} · {% if listing.seller.seller %}{{ listing.seller.seller.get_state_display }}{% endif %}</p>
+{% if revision.seller_consent %}<p>{{ revision.seller_consent }}</p>{% endif %}
+<ul class="data-list">{% for proof in revision.documents.all %}<li><a href="{% url 'private_file' 'listing' proof.pk %}">{{ proof.get_kind_display }}</a></li>{% empty %}<li>{% trans "No supporting files." %}</li>{% endfor %}</ul>
+{% if changes %}<h3>{% trans "Changes from previous revision" %}</h3><dl>{% for label,before,after in changes %}<dt>{{ label }}</dt><dd>{{ before }} ? {{ after }}</dd>{% endfor %}</dl>{% endif %}{% if previous %}<div class="section-spacing"><h3>{% trans "Previous revision" %} {{ previous.version }}</h3><p>{{ previous.title }} · ₹{{ previous.price }}</p><p>{{ previous.description|linebreaksbr }}</p><p>{{ previous.locality }}, {{ previous.district }}</p>
+{% for decision in previous.reviews.all %}{% if decision.decision %}<p>{{ decision.get_decision_display }} · {{ decision.notes }}</p>{% if decision.seller_response %}<p>{{ decision.seller_response }}</p>{% endif %}{% endif %}{% endfor %}</div>{% endif %}
+<a class="underlined" href="{% url 'report' 'listing' listing.pk %}">{% trans "Escalate suspicious listing" %}</a></section>
+<section class="panel"><h2>{% trans "Review decision" %}</h2>
+{% if review.decision %}<p class="status">{{ review.get_decision_display }}</p><p>{{ review.notes|linebreaksbr }}</p>{% if review.internal_notes %}<p>{{ review.internal_notes|linebreaksbr }}</p>{% endif %}
+{% else %}
+<form method="post" class="stack">{% csrf_token %}{{ form.non_field_errors }}{{ form.decision.errors }}
+  {{ form.correction_reasons.as_field_group }}{% include "market/field.html" with field=form.notes %}{% if listing.category == "COW" %}{{ form.photo_checks.as_field_group }}{{ form.replacement_angles.as_field_group }}{% endif %}
+  <p class="muted">{% trans "A reason is required when rejecting a listing." %}</p>
+  <div class="actions">
+    <button class="button" name="decision" value="APPROVED">{% trans "Approve listing" %}</button>
+    <button class="button" name="decision" value="CHANGES">{% trans "Request changes" %}</button><button class="button button-danger" name="decision" value="REJECTED">{% trans "Reject listing" %}</button>
+  </div>
+</form>{% endif %}</section>
+</div></div>
+{% else %}<div class="panel narrow"><p>{{ revision.description|truncatewords:35 }}</p>
+{% if revision.author_id == user.pk %}<p>{% trans "Another reviewer must review listings you prepared." %}</p>{% else %}<p>{% trans "Claim the task to examine private evidence and record a decision." %}</p>
+<form method="post" action="{% url 'review_claim' review.pk %}">{% csrf_token %}<button class="button">{% trans "Claim task" %}</button></form>{% endif %}</div>{% endif %}
+</div>{% endblock %}

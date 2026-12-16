@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Support cases" %} · Pashudhan{% endblock %}
+{% block content %}<div class="wrap page"><div class="page-heading"><h1>{% if staff %}{% trans "Complaints and disputes" %}{% else %}{% trans "My support cases" %}{% endif %}</h1></div><section class="panel">
+{% if staff %}<form method="get" class="actions"><label for="case-state">{% trans "Status" %}</label><div><select id="case-state" name="state"><option value="">{% trans "All statuses" %}</option>{% for value,label in states %}<option value="{{ value }}" {% if request.GET.state == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div><button class="button button-small">{% trans "Apply filters" %}</button></form>
+{% else %}<a class="button" href="{% url 'support_new' %}">{% trans "Open a support request" %}</a>{% endif %}
+<ul class="data-list">{% for row in page %}<li class="summary-line"><div><a href="{% url 'case_detail' row.pk %}">#{{ row.pk }} · {{ row.get_kind_display }}</a><p class="muted">{{ row.reason|truncatewords:15 }} · {{ row.created_at|date:"d M Y" }}</p></div><span class="status">{{ row.get_state_display }}</span></li>{% empty %}<li>{% trans "No cases to show." %}</li>{% endfor %}</ul>
+{% include "market/pagination.html" %}</section></div>{% endblock %}

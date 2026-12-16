@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Reference data" %} · Pashudhan{% endblock %}
+{% block content %}<div class="wrap page"><div class="page-heading"><h1>{% trans "Reference data" %}</h1></div>
+<div class="dash-columns"><section class="panel"><h2>{% trans "Add or update a reference" %}</h2><form method="post">{% csrf_token %}{% include "market/fields.html" %}<button class="button">{% trans "Save reference" %}</button></form></section><section class="panel"><h2>{% trans "Reference entries" %}</h2><ul class="data-list">{% for row in page %}<li>{{ row.label }} · {{ row.group }} · {% if row.active %}{% trans "Active" %}{% else %}{% trans "Inactive" %}{% endif %}</li>{% empty %}<li>{% trans "No reference entries." %}</li>{% endfor %}</ul>{% include "market/pagination.html" %}</section></div></div>{% endblock %}

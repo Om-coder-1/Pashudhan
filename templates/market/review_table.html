@@ -1,0 +1,9 @@
+{% load i18n %}
+<div class="table-scroll"><table class="table"><thead><tr>
+<th>{% trans "Listing" %}</th><th>{% trans "Seller" %}</th><th>{% trans "Decision" %}</th><th>{% trans "Actions" %}</th>
+</tr></thead><tbody>
+{% for review in history %}<tr><td>{{ review.revision.title }}<br><small>{{ review.revision.listing.get_category_display }}</small></td>
+<td>{{ review.revision.listing.seller }}</td><td><span class="status" data-state="{{ review.decision }}">{{ review.get_decision_display }}</span></td>
+<td><a class="underlined" href="{% url 'review_detail' review.pk %}">{% trans "View details" %}</a></td></tr>
+{% empty %}<tr><td colspan="4">{% trans "No review decisions yet." %}</td></tr>{% endfor %}
+</tbody></table></div>

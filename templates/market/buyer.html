@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Buyer dashboard" %} · Pashudhan{% endblock %}
+{% block content %}<div class="wrap page">
+<div class="page-heading"><p class="kicker">{% trans "Buyer mode" %}</p><h1>{% trans "Buyer dashboard" %}</h1><p>{{ user.get_full_name|default:user.email }}</p></div>
+<section class="workspace-actions" aria-label="{% trans 'Marketplace actions' %}">
+  <div><svg class="icon"><use href="#i-search"/></svg><h2>{% trans "Find what you need" %}</h2><a href="{% url 'catalog' %}">{% trans "Browse marketplace" %}</a></div>
+  <div><svg class="icon"><use href="#i-leaf"/></svg><h2>{% trans "Have something to sell?" %}</h2>
+    <form method="post" action="{% url 'switch_mode' %}">{% csrf_token %}<button class="text-action" name="mode" value="SELLER">{% trans "Start selling" %}</button></form></div>
+</section>
+
+{% include "market/verification_callout.html" %}
+<div class="dash-columns section-spacing" data-live-panel="buyer-activity"><section class="panel"><div class="summary-line"><h2>{% trans "Recent orders" %}</h2><a class="text-link" href="{% url 'buyer_orders' %}">{% trans "View all" %}</a></div>{% include "market/order_list.html" %}</section>
+<section class="panel"><div class="summary-line"><h2>{% trans "Cow requests" %}</h2><a class="text-link" href="{% url 'buyer_cows' %}">{% trans "View all" %}</a></div>{% include "market/cow_list.html" with cow_rows=requests %}</section></div>
+</div>{% endblock %}

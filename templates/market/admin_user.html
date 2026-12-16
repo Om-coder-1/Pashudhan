@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ account }} · Pashudhan{% endblock %}
+{% block content %}<div class="wrap page"><div class="page-heading"><h1>{{ account }}</h1><p>{{ account.email }} · {{ account.get_role_display }}</p></div>
+<section class="panel"><dl class="details-list"><dt>{% trans "Phone number" %}</dt><dd>{{ account.profile.phone|default:"—" }}</dd><dt>{% trans "District" %}</dt><dd>{{ account.profile.district|default:"—" }}</dd><dt>{% trans "Email verified" %}</dt><dd>{{ account.email_verified|yesno:_("Yes,No") }}</dd>
+<dt>{% trans "Status" %}</dt><dd>{% if account.closed_at %}{% trans "Closed" %}{% elif account.is_active %}{% trans "Active" %}{% else %}{% trans "Suspended" %}{% endif %}</dd></dl>
+{% if account.role != "ADMIN" and not account.closed_at %}<div class="actions section-spacing">
+{% if account.is_active %}<form method="post" action="{% url 'admin_account_action' account.pk 'suspend' %}">{% csrf_token %}<button class="button button-danger">{% trans "Suspend account" %}</button></form>
+{% else %}<form method="post" action="{% url 'admin_account_action' account.pk 'activate' %}">{% csrf_token %}<button class="button">{% trans "Activate account" %}</button></form>{% endif %}
+{% if account.role == "REVIEWER" %}<form method="post" action="{% url 'admin_account_action' account.pk 'revoke' %}">{% csrf_token %}<button class="button button-outline">{% trans "Revoke reviewer access" %}</button></form>{% endif %}
+</div>{% endif %}</section>
+<div class="dash-columns section-spacing"><section class="panel"><h2>{% trans "Recent activity" %}</h2><ul class="data-list">{% for row in activity %}<li>{{ row.action }} · {{ row.entity }} #{{ row.entity_id }}</li>{% empty %}<li>{% trans "No audit events yet." %}</li>{% endfor %}</ul></section>
+<section class="panel"><h2>{% trans "Transactions" %}</h2>{% include "market/order_list.html" with orders=activity_orders %}{% include "market/cow_list.html" with cow_rows=activity_requests %}</section></div>
+{% if reviews %}<section class="panel section-spacing"><h2>{% trans "Review history" %}</h2><ul class="data-list">{% for row in reviews %}<li>{{ row.revision.title }} · {{ row.get_decision_display }} · {{ row.decided_at|date:"d M Y" }}</li>{% endfor %}</ul></section>{% endif %}
+</div>{% endblock %}

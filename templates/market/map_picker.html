@@ -1,0 +1,31 @@
+{% load i18n %}
+<details {% if expanded_map %}open {% endif %}class="map-widget full" data-map-picker data-bindings="{{ form.map_bindings }}" data-endpoint="{% url 'map_reverse' %}" data-search-endpoint="{% url 'map_search' %}" data-tiles="{{ map_tile_url }}">
+  <summary><svg class="icon"><use href="#i-pin"/></svg> {% trans "Choose location on map" %}</summary>
+  <div class="map-widget-content">
+    <p>{% trans "Find a town or PIN code, use your current location, or click the map. Drag the pin to adjust it." %}</p>
+    <div class="map-actions map-search">
+      <input type="search" data-map-query maxlength="90" aria-label="{% trans 'Town, district, or PIN code' %}" placeholder="{% trans 'Town, district, or PIN code' %}">
+      <button type="button" class="button" data-map-find>{% trans "Find place" %}</button>
+    </div>
+    <ul class="map-results" data-map-results hidden></ul>
+    <div class="map-actions">
+      <button type="button" class="button button-outline" data-map-gps>{% trans "Use my location" %}</button>
+      <button type="button" class="button button-outline" data-map-center>{% trans "Pin map center" %}</button>
+      <button type="button" class="button button-outline" data-map-lookup>{% trans "Fill address from pin" %}</button>
+      <button type="button" class="button button-outline" data-map-clear>{% trans "Clear pin" %}</button>
+    </div>
+    <div class="location-map" data-map-canvas aria-label="{% trans 'Location map' %}"></div>
+    {% if expanded_map %}
+    <details class="map-manual">
+      <summary>{% trans "Enter coordinates manually" %}</summary>
+      <div class="form-grid">
+        <label>{% trans "Latitude" %}<input type="number" step="any" min="-90" max="90" data-input-latitude></label>
+        <label>{% trans "Longitude" %}<input type="number" step="any" min="-180" max="180" data-input-longitude></label>
+      </div>
+      <button type="button" class="button button-outline" data-map-coordinates>{% trans "Use these coordinates" %}</button>
+    </details>
+    {% endif %}
+    <p class="map-status" data-map-status role="status"></p>
+    <noscript>{% trans "Enable JavaScript to use the map, or enter the address below." %}</noscript>
+  </div>
+</details>

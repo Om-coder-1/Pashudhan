@@ -1,0 +1,22 @@
+{% load i18n static %}
+{{ form.photos.errors }}
+<p data-photo-progress aria-live="polite"></p>
+<div class="cow-photo-grid">
+{% for card in form.photo_cards %}
+{% if forloop.counter == 5 %}</div><details><summary>{% trans "Optional additional photographs" %}</summary><div class="cow-photo-grid">{% endif %}
+<article class="cow-photo-card" data-angle="{{ card.angle }}">
+<h3>{{ card.field.label }}</h3>
+<svg viewBox="0 0 160 100" width="140" height="90" aria-hidden="true">
+{% if card.angle == 'LEFT' or card.angle == 'RIGHT' %}<g {% if card.angle == 'RIGHT' %}transform="translate(160 0) scale(-1 1)"{% endif %} fill="currentColor"><path d="M30 30h75l18 15 15-8 8 12-10 17-22-5-6 29H98l-4-25H48l-5 25H33l-3-38-12 13-5-6z"/><path d="m121 41-5-16 12 10 12-8-2 15z"/></g>{% else %}<g fill="currentColor"><ellipse cx="80" cy="48" rx="33" ry="34"/><path d="M50 60h14v32H50zm46 0h14v32H96z"/>{% if card.angle == 'FRONT' %}<path d="m57 27-17-9 5 18 18 8h34l18-8 5-18-17 9z"/><ellipse cx="80" cy="46" rx="22" ry="26" fill="#9fbfa6"/><circle cx="72" cy="40" r="3"/><circle cx="88" cy="40" r="3"/><ellipse cx="80" cy="58" rx="16" ry="9"/>{% else %}<path d="M77 30h6v44l8 12-7 5-7-15z" fill="#9fbfa6"/>{% endif %}</g>{% endif %}</svg>
+<p>{% if card.angle == 'LEFT' or card.angle == 'RIGHT' %}{% trans "Show the animal's own side, including legs." %}{% elif card.angle == 'FRONT' %}{% trans "Clearly show the face and front body." %}{% elif card.angle == 'REAR' %}{% trans "Show the rear clearly from a safe distance." %}{% else %}{% trans "Take a clear photograph of the indicated view." %}{% endif %}</p>
+{{ card.assign.as_field_group }}{{ card.field.errors }}<span class="photo-input">{{ card.field }}</span>
+<button type="button" data-camera>{% trans "Take Photo" %}</button><button type="button" data-gallery>{% trans "Choose from Gallery" %}</button>
+<img data-preview {% if card.existing %}src="{{ card.existing.url }}"{% else %}hidden{% endif %} width="240" alt="{{ card.field.label }}">
+<strong data-complete {% if not card.existing %}hidden{% endif %} class="photo-complete">? {% trans "Photo added" %}</strong>
+<button type="button" data-gallery>{% trans "Replace photograph" %}</button>
+<span hidden>{{ card.remove }}</span><button type="button" data-remove>{% trans "Remove photograph" %}</button>
+</article>{% endfor %}</div></details>
+{{ form.cover.as_field_group }}
+<p>{% trans "Angle labels are seller declarations. A reviewer must visually verify all views." %}</p>
+
+<script src="{% static 'cow-photos.js' %}" defer></script>

@@ -1,0 +1,48 @@
+{% extends "base.html" %}{% load static i18n %}
+{% block title %}{{ title }} · Pashudhan{% endblock %}
+{% block content %}
+<div class="page-banner"><div class="wrap">
+  <nav class="breadcrumbs"><a href="{% url 'home' %}">{% trans "Home" %}</a><span>/</span><span>{{ title }}</span></nav>
+  <h1>{{ title }}</h1>
+  {% for row in categories %}{% if row.code == category %}<p>{{ row.description }}</p>{% endif %}{% endfor %}
+</div></div>
+<div class="wrap page catalog-page">
+  <nav class="tabs" aria-label="{% trans 'Marketplace categories' %}">
+    <a href="{% url 'catalog' %}" {% if not category %}aria-current="page"{% endif %}>{% trans "All listings" %}</a>
+    {% for row in categories %}<a href="{% url 'category' row.slug %}" {% if row.code == category %}aria-current="page"{% endif %}>{{ row.title }}</a>{% endfor %}
+  </nav>
+  <div class="catalog-grid">
+    <form class="panel filters" method="get" aria-label="{% trans 'Filter listings' %}">
+      <h2>{% trans "Filters" %}</h2>
+      <label for="catalog-search">{% trans "Search" %}</label><input id="catalog-search" type="search" name="q" value="{{ request.GET.q }}" placeholder="{% trans 'Name, breed or town' %}">
+      <label for="state">{% trans "State or union territory" %}</label><select id="state" name="state"><option value="">{% trans "All India" %}</option>{% for value, label in states %}<option value="{{ value }}" {% if request.GET.state == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+      <label for="district">{% trans "District" %}</label><select id="district" name="district"><option value="">{% trans "All districts" %}</option>{% for name in districts %}<option {% if request.GET.district == name %}selected{% endif %}>{{ name }}</option>{% endfor %}</select>
+      <div class="field-pair"><div><label for="minimum">{% trans "Min price" %}</label><input id="minimum" name="minimum" type="number" min="0" value="{{ request.GET.minimum }}"></div>
+      <div><label for="maximum">{% trans "Max price" %}</label><input id="maximum" name="maximum" type="number" min="0" value="{{ request.GET.maximum }}"></div></div>
+      {% if category == 'COW' %}
+      <label>{% trans "Approximate age" %}<select name="age_range"><option value="">{% trans "Any" %}</option>{% for code,label in age_ranges %}<option value="{{ code }}" {% if request.GET.age_range == code %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label><label>{% trans "Milk status" %}<select name="lactation">{% for code,label in lactations %}<option value="{{ code }}" {% if request.GET.lactation == code %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label><label><input type="checkbox" name="yield_unknown" value="1" {% if request.GET.yield_unknown %}checked{% endif %}>{% trans "Unknown milk yield" %}</label><label for="breed">{% trans "Breed" %}</label><select id="breed" name="breed"><option value="">{% trans "Any breed" %}</option>{% for value,name in breeds %}<option value="{{ value }}" {% if request.GET.breed == value %}selected{% endif %}>{{ name }}</option>{% endfor %}</select>
+      <div class="field-pair"><div><label for="min-age">{% trans "Min age (months)" %}</label><input id="min-age" type="number" name="min_age" min="0" value="{{ request.GET.min_age }}"></div>
+      <div><label for="max-age">{% trans "Max age (months)" %}</label><input id="max-age" type="number" name="max_age" min="0" value="{{ request.GET.max_age }}"></div></div>
+      <label for="yield">{% trans "Min milk yield (L)" %}</label><input id="yield" type="number" name="min_yield" min="0" step="0.1" value="{{ request.GET.min_yield }}">
+      {% elif category == 'DAIRY' %}<label for="product-type">{% trans "Product type" %}</label><input id="product-type" name="product_type" value="{{ request.GET.product_type }}">
+      <label for="unit">{% trans "Unit" %}</label><select id="unit" name="unit"><option value="">{% trans "Any" %}</option>{% for value,name in units %}<option value="{{ value }}" {% if request.GET.unit == value %}selected{% endif %}>{{ name }}</option>{% endfor %}</select>
+      {% elif category == 'EQUIPMENT' %}<label for="equipment-type">{% trans "Equipment type" %}</label><input id="equipment-type" name="equipment_type" value="{{ request.GET.equipment_type }}">
+      <label for="brand">{% trans "Brand" %}</label><input id="brand" name="brand" value="{{ request.GET.brand }}">
+      <label>{% trans "Working status" %}<select name="working_status"><option value="">{% trans "Any" %}</option>{% for code,label in working_statuses %}<option value="{{ code }}" {% if request.GET.working_status == code %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label><label for="condition">{% trans "Condition" %}</label><select id="condition" name="condition"><option value="">{% trans "Any" %}</option>{% for value,name in conditions %}<option value="{{ value }}" {% if request.GET.condition == value %}selected{% endif %}>{{ name }}</option>{% endfor %}</select>{% endif %}
+      {% if category != 'COW' %}<label class="check-line"><input name="delivery" type="checkbox" value="1" {% if request.GET.delivery == '1' %}checked{% endif %}>{% trans "Local delivery available" %}</label>{% endif %}
+      <label for="sort">{% trans "Sort by" %}</label><select name="sort" id="sort"><option value="recent">{% trans "Newest first" %}</option><option value="relevance" {% if request.GET.sort == "relevance" %}selected{% endif %}>{% trans "Relevance" %}</option><option value="low" {% if request.GET.sort == "low" %}selected{% endif %}>{% trans "Price: low to high" %}</option><option value="high" {% if request.GET.sort == "high" %}selected{% endif %}>{% trans "Price: high to low" %}</option></select>
+      <button class="button">{% trans "Apply filters" %}</button>
+    </form>
+    <div data-live-panel="catalog">
+    {% if map_listings %}
+    {{ map_listings|json_script:"catalog-map-listings" }}
+    <details class="map-widget" data-catalog-map data-tiles="{{ map_tile_url }}"><summary>{% trans "Show listings on map" %}</summary>
+      <div class="map-widget-content"><div class="location-map" data-map-canvas aria-label="{% trans 'Location map' %}"></div>
+      <p>{% trans "Showing approximate areas for pinned listings on this page." %}</p></div>
+    </details>{% endif %}
+    <p class="muted result-count">{% blocktrans count count=page.paginator.count %}{{ count }} listing{% plural %}{{ count }} listings{% endblocktrans %}</p>
+    <div class="listing-grid">{% for item in page %}{% include "market/card.html" %}{% empty %}<div class="empty"><h2>{% trans "No matching listings" %}</h2><p>{% trans "Try adjusting your search or filters." %}</p></div>{% endfor %}</div>
+    {% include "market/pagination.html" %}</div>
+  </div>
+</div>
+{% endblock %}

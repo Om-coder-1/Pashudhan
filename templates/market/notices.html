@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Notifications" %} · Pashudhan{% endblock %}
+{% block content %}<div class="wrap page"><div class="page-heading"><h1>{% trans "Notifications" %}</h1></div><section class="panel" data-live-panel="notices">
+<form method="post" action="{% url 'notices_read' %}">{% csrf_token %}<button class="button button-outline button-small">{% trans "Mark all read" %}</button></form>
+<ul class="data-list">{% for row in page %}<li class="summary-line"><div>{% if row.link %}<a href="{{ row.link }}">{{ row.event_label }}</a>{% else %}{{ row.event_label }}{% endif %}
+{% if not row.read_at %}<span class="status">{% trans "Unread" %}</span>{% endif %}<p class="muted">{{ row.label }} · {{ row.created_at|date:"d M Y, H:i" }}</p></div>
+{% if not row.read_at %}<form method="post" action="{% url 'notices_read' %}">{% csrf_token %}<button class="button button-small button-outline" name="id" value="{{ row.pk }}">{% trans "Mark read" %}</button></form>{% endif %}</li>{% empty %}<li>{% trans "No notifications yet." %}</li>{% endfor %}</ul>{% include "market/pagination.html" %}
+</section></div>{% endblock %}

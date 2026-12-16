@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Messages" %} · Pashudhan{% endblock %}
+{% block content %}<div class="wrap page"><div class="page-heading"><h1>{% trans "Messages" %}</h1></div><section class="panel" data-live-panel="inbox">
+<ul class="data-list">{% for row in threads %}<li><a href="{% url 'conversation' row.pk %}">{{ row.listing.current.title }}</a><p class="muted">{% if row.buyer_id == user.pk %}{{ row.seller.get_full_name }}{% else %}{{ row.buyer.get_full_name }}{% endif %} · {{ row.updated_at|date:"d M Y, H:i" }}</p></li>{% empty %}<li>{% trans "No conversations yet." %}</li>{% endfor %}</ul>
+{% include "market/pagination.html" with page=threads %}</section></div>{% endblock %}

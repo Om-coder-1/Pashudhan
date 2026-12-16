@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Compare cows" %} · Pashudhan{% endblock %}
+{% block content %}<div class="wrap page"><div class="page-heading"><h1>{% trans "Compare cows" %}</h1><p>{% trans "Compare up to three cows side by side." %}</p></div>
+{% if rows %}<div class="panel table-scroll"><table class="table"><thead><tr><th scope="col">{% trans "Specification" %}</th>{% for row in rows %}<th scope="col"><a href="{% url 'listing_detail' row.pk %}">{{ row.approved.title }}</a></th>{% endfor %}</tr></thead><tbody>
+<tr><th scope="row">{% trans "Price" %}</th>{% for row in rows %}<td>₹{{ row.approved.price }}</td>{% endfor %}</tr>
+<tr><th scope="row">{% trans "Breed" %}</th>{% for row in rows %}<td>{{ row.approved.cow.get_breed_display }}</td>{% endfor %}</tr>
+<tr><th scope="row">{% trans "Age in months" %}</th>{% for row in rows %}<td>{{ row.approved.cow.age_label }}</td>{% endfor %}</tr>
+<tr><th scope="row">{% trans "Daily milk yield (litres)" %}</th>{% for row in rows %}<td>{{ row.approved.cow.milk_yield|default_if_none:"—" }}</td>{% endfor %}</tr>
+<tr><th scope="row">{% trans "Lactation status" %}</th>{% for row in rows %}<td>{{ row.approved.cow.get_lactation_display }}</td>{% endfor %}</tr>
+<tr><th scope="row">{% trans "District" %}</th>{% for row in rows %}<td>{{ row.approved.district }}</td>{% endfor %}</tr>
+<tr><th scope="row">{% trans "Actions" %}</th>{% for row in rows %}<td><form method="post" action="{% url 'compare_change' row.pk %}">{% csrf_token %}<button class="button button-small button-outline">{% trans "Remove" %}</button></form></td>{% endfor %}</tr>
+</tbody></table></div>{% else %}<p class="empty">{% trans "Add cows from their listing pages." %}</p>{% endif %}
+<a class="button section-spacing" href="{% url 'category' 'cows' %}">{% trans "Browse cows" %}</a></div>{% endblock %}

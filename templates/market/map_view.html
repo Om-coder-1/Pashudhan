@@ -1,0 +1,11 @@
+{% load i18n %}
+{% if point %}
+<details class="map-widget map-preview" data-map-preview data-latitude="{{ point.lat }}" data-longitude="{{ point.lon }}" data-tiles="{{ map_tile_url }}"{% if approximate %} data-map-approximate{% endif %}>
+  <summary>{% if approximate %}{% trans "View approximate area on map" %}{% else %}{% trans "View saved pin on map" %}{% endif %}</summary>
+  <div class="map-widget-content">
+    <div class="location-map" data-map-canvas aria-label="{% trans 'Location map' %}"></div>
+    {% if approximate %}<p>{% trans "The public map shows the general area. The exact pin stays private." %}</p>
+    {% else %}<a class="underlined" href="https://www.openstreetmap.org/?mlat={{ point.lat|urlencode }}&amp;mlon={{ point.lon|urlencode }}#map=17/{{ point.lat|urlencode }}/{{ point.lon|urlencode }}" target="_blank" rel="noopener noreferrer">{% trans "Open this pin in OpenStreetMap" %}</a>{% endif %}
+  </div>
+</details>
+{% endif %}

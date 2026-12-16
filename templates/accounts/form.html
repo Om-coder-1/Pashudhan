@@ -1,0 +1,52 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ title }} · Pashudhan{% endblock %}
+{% block content %}
+<div class="wrap page{% if auth_kind == 'signup' or auth_kind == 'login' %} account-page{% endif %}">
+{% if auth_kind == 'signup' or auth_kind == 'login' %}<aside class="account-aside">
+  <div><span class="brand-mark"><svg class="icon"><use href="#i-leaf"/></svg></span>
+  <p class="account-brand">Pashudhan</p><p class="account-lead">{% trans "One account for buying and selling." %}</p></div>
+  <p>{% trans "Explore livestock, dairy and farm equipment across India." %}</p>
+</aside>{% endif %}
+<div class="account-main{% if auth_kind != 'signup' and auth_kind != 'login' %} narrow{% endif %}">
+  <div class="page-heading"><h1>{{ title }}</h1>
+  {% if auth_kind == 'signup' %}<p>{% trans "Use the same account to buy and sell." %}</p>{% endif %}
+  {% if auth_kind == 'profile' %}<p>{{ user.email }} · {{ user.get_role_display }}</p>{% endif %}</div>
+  <div class="panel">
+    {% if local_verify_link %}<p class="local-verify-notice"><a class="button" href="{{ local_verify_link }}">{% trans "Verify this local account" %}</a></p>{% endif %}
+    {% if auth_kind == 'reviewer_register' %}<p>{% trans "Enter the invitation from your administrator to create your reviewer account." %}</p>{% endif %}
+    {% if seller %}<p class="status">{{ seller.get_state_display }}</p>{% if seller.notes %}<p>{{ seller.notes }}</p>{% endif %}{% if seller.evidence %}<p><a class="underlined" href="{% url 'private_file' 'seller' seller.pk %}">{% trans "Download private evidence" %}</a></p>{% endif %}{% endif %}
+    <form method="post" enctype="multipart/form-data"{% if staff_signout %} action="{% url 'logout' %}"{% endif %}>{% csrf_token %}
+    {% if staff_signout %}<input type="hidden" name="staff_destination" value="{{ staff_signout }}">
+    <p>{% trans "You are already signed in. Sign out to open the staff page." %}</p>{% endif %}
+    {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
+    {% if auth_kind == 'signup' or auth_kind == 'profile' %}
+      {{ form.non_field_errors }}
+      {% for field in form.hidden_fields %}{{ field }}{{ field.errors }}{% endfor %}
+      <fieldset class="entry-group">
+        <legend>{% trans "Account details" %}</legend>
+        <div class="form-grid">{% for field in form.basic_fields %}{% include "market/field.html" %}{% endfor %}</div>
+      </fieldset>
+      <fieldset class="entry-group">
+        <legend>{% trans "Your location" %}</legend>
+        <p class="muted">{% trans "Add your location now or update it after signing in." %}</p>
+        {% include "market/map_picker.html" %}
+        <div class="form-grid">{% for field in form.address_fields %}{% include "market/field.html" %}{% endfor %}</div>
+      </fieldset>
+      {% if auth_kind == 'signup' %}{% include "market/field.html" with field=form.accept_terms %}{% endif %}
+    {% elif form %}{% include "market/fields.html" %}{% endif %}
+    {% if auth_kind == 'signup' %}<p class="muted"><a class="underlined" href="{% url 'info' 'terms' %}">{% trans "Terms of use" %}</a> · <a class="underlined" href="{% url 'info' 'privacy' %}">{% trans "Privacy policy" %}</a></p>{% endif %}
+    <button class="button" type="submit">{{ button }}</button></form>
+    {% if staff_role == 'REVIEWER' %}
+      <div class="auth-links"><a href="{% url 'reviewer_register' %}">{% trans "Listing Reviewer registration" %}</a><a href="{% url 'staff_access' %}">{% trans "Staff access" %}</a></div>
+    {% elif auth_kind == 'reviewer_register' %}<div class="auth-links"><a href="{% url 'reviewer_login' %}">{% trans "Reviewer sign in" %}</a></div>
+    {% elif staff_role == 'ADMIN' %}
+      <div class="auth-links"><a href="{% url 'staff_access' %}">{% trans "Staff access" %}</a></div>
+    {% endif %}
+    {% if auth_kind == 'login' and not staff_role %}<div class="auth-links"><a href="{% url 'password_reset' %}">{% trans "Forgot password?" %}</a>{% if email_verification_required %}<a href="{% url 'resend' %}">{% trans "Resend verification" %}</a>{% endif %}<a href="{% url 'signup' %}">{% trans "Create account" %}</a><a href="{% url 'staff_access' %}">{% trans "Staff access" %}</a></div>{% endif %}
+    {% if auth_kind == 'signup' %}<div class="auth-links"><a href="{% url 'login' %}">{% trans "Already registered? Sign in" %}</a></div>{% endif %}
+    {% if auth_kind == 'profile' %}<div class="auth-links"><a href="{% url 'change_email' %}">{% trans "Change email" %}</a><a href="{% url 'password_change' %}">{% trans "Change password" %}</a>{% if market_user %}<a href="{% url 'addresses' %}">{% trans "Delivery addresses" %}</a>{% endif %}<a href="{% url 'cases' %}">{% trans "My support cases" %}</a></div>{% endif %}
+  </div>
+  {% if auth_kind == 'profile' and market_user %}<details class="panel"><summary>{% trans "Close account" %}</summary><p>{% trans "Closing your account revokes access and sends open transactions for administrative review." %}</p>
+  <form method="post" action="{% url 'close_account' %}">{% csrf_token %}<label for="close-password">{% trans "Confirm password" %}</label><input id="close-password" type="password" name="password" required autocomplete="current-password"><button class="button button-danger section-spacing">{% trans "Close account" %}</button></form></details>{% endif %}
+</div></div>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Review history" %} · Pashudhan{% endblock %}
+{% block content %}<div class="wrap page"><div class="page-heading"><h1>{% trans "Review history" %}</h1></div>
+<section class="panel" data-live-panel="review-history">{% include "market/review_table.html" %}{% include "market/pagination.html" with page=history %}</section>
+</div>{% endblock %}

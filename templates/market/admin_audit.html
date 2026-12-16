@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Audit log" %} · Pashudhan{% endblock %}
+{% block content %}<div class="wrap page"><div class="page-heading"><h1>{% trans "Audit log" %}</h1></div>
+<section class="panel"><div class="table-scroll"><table class="table"><thead><tr><th>{% trans "Date and time" %}</th><th>{% trans "Actor" %}</th><th>{% trans "Action" %}</th><th>{% trans "Record" %}</th><th>{% trans "Note" %}</th></tr></thead><tbody>
+{% for row in page %}<tr><td>{{ row.created_at|date:"d M Y, H:i" }}</td><td>{{ row.actor_id|default_if_none:"—" }}</td><td>{{ row.action }}</td><td>{{ row.entity }} #{{ row.entity_id }}</td><td>{{ row.note }}</td></tr>{% empty %}<tr><td colspan="5">{% trans "No audit events yet." %}</td></tr>{% endfor %}</tbody></table></div>{% include "market/pagination.html" %}</section></div>{% endblock %}

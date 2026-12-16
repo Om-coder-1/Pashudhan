@@ -1,0 +1,268 @@
+What are you selling? | आप क्या बेच रहे हैं? | तुम्ही काय विकत आहात?
+What dairy product are you selling? | आप कौन सा दुग्ध उत्पाद बेच रहे हैं? | तुम्ही कोणता दुग्धपदार्थ विकत आहात?
+What equipment are you selling? | आप कौन सा उपकरण बेच रहे हैं? | तुम्ही कोणते उपकरण विकत आहात?
+Which breed is your cow? | आपकी गाय की नस्ल कौन सी है? | तुमच्या गायीची जात कोणती आहे?
+Approximately how old is your cow? | आपकी गाय की उम्र लगभग कितनी है? | तुमच्या गायीचे अंदाजे वय किती आहे?
+Is the cow currently giving milk? | क्या गाय अभी दूध दे रही है? | गाय सध्या दूध देते का?
+How much milk does your cow give every day? | आपकी गाय रोज कितना दूध देती है? | तुमची गाय दररोज किती दूध देते?
+Does the cow have any known health problem? | क्या गाय को कोई ज्ञात स्वास्थ्य समस्या है? | गायीला माहीत असलेली आरोग्य समस्या आहे का?
+Don't know | पता नहीं | माहीत नाही
+Below 1 year | 1 वर्ष से कम | 1 वर्षापेक्षा कमी
+1 to below 2 years | 1 से 2 वर्ष से कम | 1 ते 2 वर्षांपेक्षा कमी
+2 to below 4 years | 2 से 4 वर्ष से कम | 2 ते 4 वर्षांपेक्षा कमी
+4 to below 6 years | 4 से 6 वर्ष से कम | 4 ते 6 वर्षांपेक्षा कमी
+6 to below 8 years | 6 से 8 वर्ष से कम | 6 ते 8 वर्षांपेक्षा कमी
+8 years or above | 8 वर्ष या अधिक | 8 वर्षे किंवा अधिक
+Approximate age | लगभग उम्र | अंदाजे वय
+Exact age in months (optional) | महीनों में सही उम्र (वैकल्पिक) | महिन्यांमधील अचूक वय (ऐच्छिक)
+Yes, giving milk | हाँ, दूध दे रही है | होय, दूध देते
+Currently dry | अभी दूध नहीं दे रही | सध्या दूध देत नाही
+Has not calved yet | अभी तक बछड़ा नहीं हुआ | अजून वेत झालेले नाही
+No known health problem | कोई ज्ञात स्वास्थ्य समस्या नहीं | माहीत असलेली आरोग्य समस्या नाही
+Currently under treatment | अभी इलाज चल रहा है | सध्या उपचार सुरू आहेत
+Has a known health problem | ज्ञात स्वास्थ्य समस्या है | माहीत असलेली आरोग्य समस्या आहे
+What problem does the seller know about? | विक्रेता को कौन सी समस्या पता है? | विक्रेत्याला कोणती समस्या माहीत आहे?
+Difficulty walking | चलने में परेशानी | चालण्यास त्रास
+Feeding difficulty | खाने में परेशानी | खाण्यास त्रास
+Udder or milk concern | थन या दूध संबंधी समस्या | कास किंवा दुधाची समस्या
+Injury | चोट | दुखापत
+Feeding type | चारे का प्रकार | चाऱ्याचा प्रकार
+Reducing herd size | पशुओं की संख्या घटाना | जनावरांची संख्या कमी करणे
+Financial requirement | पैसों की जरूरत | पैशांची गरज
+Changing farming activity | खेती का काम बदलना | शेती व्यवसाय बदलणे
+Moving to another location | दूसरी जगह जाना | दुसऱ्या ठिकाणी जाणे
+Prefer not to say | बताना नहीं चाहते | सांगायचे नाही
+Fresh cow milk | ताजा गाय का दूध | ताजे गायीचे दूध
+Curd | दही | दही
+Paneer | पनीर | पनीर
+Ghee | घी | तूप
+Butter | मक्खन | लोणी
+Buttermilk | छाछ | ताक
+Cheese | चीज़ | चीज
+Other dairy product | अन्य दुग्ध उत्पाद | इतर दुग्धपदार्थ
+Loose or packaged? | खुला या पैक किया हुआ? | सुटे की पॅकबंद?
+Loose | खुला | सुटे
+Packaged | पैक किया हुआ | पॅकबंद
+Other product name | अन्य उत्पाद का नाम | इतर उत्पादनाचे नाव
+Measurement unit | माप की इकाई | मोजमापाचे एकक
+Amount in one selling unit | एक बिक्री इकाई में मात्रा | एका विक्री एककातील प्रमाण
+One selling unit | एक बिक्री इकाई | एक विक्री एकक
+Available selling units | उपलब्ध बिक्री इकाइयाँ | उपलब्ध विक्री एकके
+litre | लीटर | लिटर
+ml | मिलीलीटर | मिलिलिटर
+g | ग्राम | ग्रॅम
+kg | किलोग्राम | किलोग्रॅम
+custom pack | अपनी पैक इकाई | स्वतःचे पॅक एकक
+When is the milk available? | दूध कब उपलब्ध है? | दूध कधी उपलब्ध आहे?
+Morning | सुबह | सकाळ
+Evening | शाम | संध्याकाळ
+Morning and evening | सुबह और शाम | सकाळ आणि संध्याकाळ
+Collection or milking date | दूध निकालने या संग्रह की तारीख | दूध काढल्याची किंवा संकलनाची तारीख
+Milk treatment | दूध पर की गई प्रक्रिया | दुधावर केलेली प्रक्रिया
+Raw | कच्चा | कच्चे
+Pasteurised | पाश्चुरीकृत | पाश्चराइज्ड
+Preparation or packing date | बनाने या पैक करने की तारीख | बनवल्याची किंवा पॅक केल्याची तारीख
+Seller-declared use-by or best-before date | विक्रेता द्वारा बताई उपयोग की अंतिम तारीख | विक्रेत्याने सांगितलेली वापराची अंतिम तारीख
+Storage | भंडारण | साठवण
+Keep refrigerated | फ्रिज में रखें | फ्रिजमध्ये ठेवा
+Keep frozen | जमाकर रखें | गोठवून ठेवा
+Cool dry place | ठंडी सूखी जगह | थंड कोरडी जागा
+Tractor | ट्रैक्टर | ट्रॅक्टर
+Rotavator | रोटावेटर | रोटाव्हेटर
+Cultivator | कल्टीवेटर | कल्टिव्हेटर
+Plough | हल | नांगर
+Sprayer | छिड़काव यंत्र | फवारणी यंत्र
+Water pump | पानी का पंप | पाण्याचा पंप
+Milking machine | दूध निकालने की मशीन | दूध काढण्याचे यंत्र
+Chaff cutter | चारा काटने की मशीन | कडबा कुट्टी यंत्र
+Harvester | कटाई मशीन | कापणी यंत्र
+Seed drill | बीज बोने की मशीन | पेरणी यंत्र
+Irrigation equipment | सिंचाई उपकरण | सिंचन उपकरणे
+Hand tools | हाथ के औजार | हाताची अवजारे
+Other equipment | अन्य उपकरण | इतर उपकरणे
+Other equipment name | अन्य उपकरण का नाम | इतर उपकरणाचे नाव
+What is its condition? | इसकी हालत कैसी है? | याची स्थिती कशी आहे?
+Is it working? | क्या यह काम करता है? | हे चालते का?
+Working properly | ठीक से काम करता है | व्यवस्थित चालते
+Needs repair | मरम्मत चाहिए | दुरुस्ती हवी
+Not working | काम नहीं करता | चालत नाही
+Does it have known damage? | क्या इसमें कोई ज्ञात नुकसान है? | यात माहीत असलेले नुकसान आहे का?
+No known damage | कोई ज्ञात नुकसान नहीं | माहीत असलेले नुकसान नाही
+Has damage | नुकसान है | नुकसान आहे
+What needs attention? | किस चीज की मरम्मत चाहिए? | कशाकडे लक्ष द्यावे लागेल?
+Damaged part | खराब हिस्सा | खराब भाग
+Missing part | गायब हिस्सा | नसलेला भाग
+Mechanical problem | यांत्रिक समस्या | यांत्रिक समस्या
+Electrical problem | बिजली की समस्या | विजेची समस्या
+Body damage | बाहरी ढांचे का नुकसान | बाहेरील भागाचे नुकसान
+Other problem | अन्य समस्या | इतर समस्या
+Choose an answer | उत्तर चुनें | उत्तर निवडा
+Choose simple answers. We will write your listing for you. | सरल उत्तर चुनें। हम आपका विज्ञापन लिख देंगे। | सोपी उत्तरे निवडा. आम्ही तुमची जाहिरात लिहू.
+Tell us about it | इसके बारे में बताएं | याबद्दल सांगा
+Price and location | कीमत और स्थान | किंमत आणि ठिकाण
+Check your listing | अपना विज्ञापन जांचें | तुमची जाहिरात तपासा
+Add more details (Optional) | अधिक जानकारी जोड़ें (वैकल्पिक) | अधिक माहिती जोडा (ऐच्छिक)
+Additional note (optional, 150 characters) | अतिरिक्त टिप्पणी (वैकल्पिक, 150 अक्षर) | अतिरिक्त नोंद (ऐच्छिक, 150 अक्षरे)
+Selling price (INR) | बिक्री मूल्य (रुपये) | विक्री किंमत (रुपये)
+Pickup or delivery? | आकर लेना या पहुंचाना? | स्वतः नेणे की पोहोचवणे?
+Pickup and delivery | आकर लेना और पहुंचाना | स्वतः नेणे आणि पोहोचवणे
+Delivery | पहुंचाना | पोहोचवणे
+PIN code (optional) | पिन कोड (वैकल्पिक) | पिन कोड (ऐच्छिक)
+Use current location or select on map (optional) | वर्तमान स्थान लें या नक्शे पर चुनें (वैकल्पिक) | सध्याचे ठिकाण वापरा किंवा नकाशावर निवडा (ऐच्छिक)
+Only your general location is public. Exact pickup details can be arranged privately before handover. | केवल सामान्य स्थान सार्वजनिक है। लेने की सही जानकारी निजी रूप से तय करें। | फक्त साधारण ठिकाण सार्वजनिक आहे. नेण्याची अचूक माहिती खासगीत ठरवा.
+I confirm ownership and that these details and photos are accurate. | मैं स्वामित्व और जानकारी व फोटो सही होने की पुष्टि करता हूँ। | मी मालकी आणि माहिती व फोटो अचूक असल्याची खात्री देतो.
+Generate my listing preview | मेरे विज्ञापन का पूर्वावलोकन बनाएं | माझ्या जाहिरातीचे पूर्वावलोकन तयार करा
+Automatically generated from your answers | आपके उत्तरों से अपने आप बनाया गया | तुमच्या उत्तरांवरून आपोआप तयार केले
+Back | पीछे | मागे
+Save Draft | मसौदा सहेजें | मसुदा जतन करा
+Continue Later | बाद में जारी रखें | नंतर पुढे जा
+Delete Draft | मसौदा हटाएं | मसुदा हटवा
+Confirm delete draft | मसौदा हटाने की पुष्टि करें | मसुदा हटवण्याची खात्री करा
+Last saved | पिछली बार सहेजा | शेवटचे जतन
+Listing progress | विज्ञापन की प्रगति | जाहिरातीची प्रगती
+Find a breed | नस्ल खोजें | जात शोधा
+Not specified | नहीं बताया | सांगितलेले नाही
+Leave blank if you don't know. | पता नहीं हो तो खाली छोड़ें। | माहीत नसल्यास रिकामे ठेवा.
+Product photos | उत्पाद के फोटो | उत्पादनाचे फोटो
+Photographs | फोटो | फोटो
+Photograph | फोटो | फोटो
+Photograph %(number)s | फोटो %(number)s | फोटो %(number)s
+First photograph | पहला फोटो | पहिला फोटो
+Keep current photograph | मौजूदा फोटो रखें | सध्याचा फोटो ठेवा
+Use an existing photograph | मौजूदा फोटो चुनें | सध्याचा फोटो वापरा
+Saved photograph | सहेजा गया फोटो | जतन केलेला फोटो
+Saved photographs and legacy assignments | सहेजे गए फोटो और पुराने फोटो के कोण | जतन केलेले फोटो आणि जुन्या फोटोंचे कोन
+Clearly show the face and front body. | चेहरा और सामने का शरीर साफ दिखाएं। | चेहरा आणि पुढील शरीर स्पष्ट दाखवा.
+Show the entire side of the cow, including legs. | पैरों समेत गाय की पूरी बाजू दिखाएं। | पायांसह गायीची संपूर्ण बाजू दाखवा.
+Take a clear photograph of the indicated view. | बताए गए कोण से साफ फोटो लें। | दिलेल्या बाजूचा स्पष्ट फोटो काढा.
+Angle labels are seller declarations. A reviewer must visually verify all views. | कोण विक्रेता ने बताए हैं। समीक्षक सभी दृश्य जांचेगा। | कोन विक्रेत्याने सांगितले आहेत. समीक्षक सर्व दृश्ये तपासेल.
+Please correct these details | यह जानकारी सुधारें | ही माहिती दुरुस्त करा
+Incorrect product category | उत्पाद की श्रेणी गलत है | उत्पादनाचा प्रकार चुकीचा आहे
+Photograph needs correction | फोटो सुधारना जरूरी है | फोटो दुरुस्त करणे आवश्यक आहे
+Price needs correction | कीमत सुधारना जरूरी है | किंमत दुरुस्त करणे आवश्यक आहे
+Product information is inconsistent | उत्पाद की जानकारी मेल नहीं खाती | उत्पादनाची माहिती विसंगत आहे
+Location needs correction | स्थान सुधारना जरूरी है | ठिकाण दुरुस्त करणे आवश्यक आहे
+Known condition needs clarification | बताई गई हालत स्पष्ट करें | सांगितलेली स्थिती स्पष्ट करा
+Product availability needs correction | उत्पाद की उपलब्धता सुधारें | उत्पादनाची उपलब्धता दुरुस्त करा
+Other reason | अन्य कारण | इतर कारण
+Please select an answer. Choose Don't know if you are unsure. | उत्तर चुनें। निश्चित नहीं हो तो पता नहीं चुनें। | उत्तर निवडा. खात्री नसल्यास माहीत नाही निवडा.
+Please enter a positive selling price. | शून्य से अधिक बिक्री मूल्य डालें। | शून्यापेक्षा अधिक विक्री किंमत भरा.
+Please add a product photograph. | उत्पाद का फोटो जोड़ें। | उत्पादनाचा फोटो जोडा.
+Please add the %(angle)s view. | %(angle)s दृश्य का फोटो जोड़ें। | %(angle)s दृश्याचा फोटो जोडा.
+This photo is already used. Choose a different photograph for each view. | यह फोटो पहले से इस्तेमाल हुआ है। हर दृश्य के लिए अलग फोटो चुनें। | हा फोटो आधी वापरला आहे. प्रत्येक दृश्यासाठी वेगळा फोटो निवडा.
+Keep at most %(count)s photographs. | अधिकतम %(count)s फोटो रखें। | जास्तीत जास्त %(count)s फोटो ठेवा.
+Remove a photograph before adding another. | नया फोटो जोड़ने से पहले एक फोटो हटाएं। | दुसरा फोटो जोडण्याआधी एक फोटो काढा.
+Assign each required angle only once. | प्रत्येक जरूरी कोण केवल एक बार चुनें। | प्रत्येक आवश्यक कोन एकदाच निवडा.
+Do not assign the same photograph to multiple slots. | एक फोटो कई जगह न लगाएं। | एकच फोटो अनेक जागी वापरू नका.
+Assign or remove unlabelled photographs before submitting. | भेजने से पहले बिना कोण वाले फोटो का कोण चुनें या हटाएं। | पाठवण्याआधी कोन नसलेल्या फोटोंचा कोन निवडा किंवा फोटो काढा.
+Choose a photograph from this draft. | इस मसौदे का फोटो चुनें। | या मसुद्यातील फोटो निवडा.
+A heifer has not calved yet. Please correct the animal type or milk status. | बछिया का अभी बछड़ा नहीं हुआ। पशु का प्रकार या दूध की स्थिति सुधारें। | कालवडीचे अजून वेत झालेले नाही. प्राण्याचा प्रकार किंवा दूध स्थिती दुरुस्त करा.
+Exact age must match the selected age range. | सही उम्र चुनी हुई उम्र सीमा से मेल खानी चाहिए। | अचूक वय निवडलेल्या वयोगटाशी जुळले पाहिजे.
+The examination date cannot be in the future. | जांच की तारीख भविष्य की नहीं हो सकती। | तपासणीची तारीख भविष्यातील नसावी.
+Check the preparation or packing date. | बनाने या पैक करने की तारीख जांचें। | बनवल्याची किंवा पॅक केल्याची तारीख तपासा.
+Enter a positive amount in one selling unit. | एक बिक्री इकाई में शून्य से अधिक मात्रा डालें। | एका विक्री एककात शून्यापेक्षा अधिक प्रमाण भरा.
+Fresh milk is sold per litre. Enter the number of litres available. | ताजा दूध प्रति लीटर बिकता है। उपलब्ध लीटर डालें। | ताजे दूध प्रति लिटर विकले जाते. उपलब्ध लिटर भरा.
+Confirm today's collection date. Refresh availability when the next milk is available. | आज के संग्रह की पुष्टि करें। अगला दूध आने पर उपलब्धता बदलें। | आजच्या संकलनाची खात्री करा. पुढचे दूध आल्यावर उपलब्धता बदला.
+Confirm today's milk availability. | आज दूध उपलब्ध होने की पुष्टि करें। | आजच्या दूध उपलब्धतेची खात्री करा.
+Delete this private draft? Published listings and historical photographs will not be deleted. | यह निजी मसौदा हटाएं? प्रकाशित विज्ञापन और पुराने फोटो नहीं हटेंगे। | हा खासगी मसुदा हटवायचा? प्रकाशित जाहिराती आणि जुने फोटो हटणार नाहीत.
+Replace my previous custom title and description with an automatic description | मेरा पुराना शीर्षक और विवरण अपने आप बने विवरण से बदलें | माझे जुने शीर्षक आणि वर्णन आपोआप तयार केलेल्या वर्णनाने बदला
+Your previous custom title and description are retained unless you choose to replace them. | जब तक आप बदलना नहीं चुनते, पुराना शीर्षक और विवरण सुरक्षित रहेगा। | तुम्ही बदलण्याची निवड करेपर्यंत जुने शीर्षक आणि वर्णन जतन राहील.
+%(product)s available in %(location)s. | %(location)s में %(product)s उपलब्ध है। | %(location)s येथे %(product)s उपलब्ध आहे.
+Approximate age: %(age)s. | लगभग उम्र: %(age)s। | अंदाजे वय: %(age)s.
+Milk status: %(status)s. | दूध की स्थिति: %(status)s। | दूध स्थिती: %(status)s.
+Around %(yield)s litres of milk per day. | रोज लगभग %(yield)s लीटर दूध। | दररोज सुमारे %(yield)s लिटर दूध.
+Seller-declared health: %(health)s. | विक्रेता द्वारा बताया स्वास्थ्य: %(health)s। | विक्रेत्याने सांगितलेले आरोग्य: %(health)s.
+Seller-declared milk treatment: %(treatment)s. | विक्रेता द्वारा बताई दूध की प्रक्रिया: %(treatment)s। | विक्रेत्याने सांगितलेली दूध प्रक्रिया: %(treatment)s.
+Availability: %(availability)s. | उपलब्धता: %(availability)s। | उपलब्धता: %(availability)s.
+Storage: %(storage)s. | भंडारण: %(storage)s। | साठवण: %(storage)s.
+Working status: %(status)s. | काम करने की स्थिति: %(status)s। | चालण्याची स्थिती: %(status)s.
+Seller-declared damage: %(damage)s. | विक्रेता द्वारा बताया नुकसान: %(damage)s। | विक्रेत्याने सांगितलेले नुकसान: %(damage)s.
+Price is negotiable. | कीमत पर बातचीत हो सकती है। | किमतीबाबत बोलणी होऊ शकतात.
+A saved photograph could not be read. Please replace it. | सहेजा गया फोटो नहीं खुला। कृपया बदलें। | जतन केलेला फोटो उघडला नाही. कृपया बदला.
+Add all four required cow views and at most two additional photographs. | गाय के चार जरूरी दृश्य और अधिकतम दो अतिरिक्त फोटो जोड़ें। | गायीची चार आवश्यक दृश्ये आणि जास्तीत जास्त दोन अतिरिक्त फोटो जोडा.
+Add between 1 and 12 photos before submitting. | भेजने से पहले 1 से 12 फोटो जोड़ें। | पाठवण्याआधी 1 ते 12 फोटो जोडा.
+Approval requires an eligible seller. | स्वीकृति के लिए पात्र विक्रेता जरूरी है। | मंजुरीसाठी पात्र विक्रेता आवश्यक आहे.
+Available until | इस समय तक उपलब्ध | या वेळेपर्यंत उपलब्ध
+Briefly explain the known problem in at least three characters. | ज्ञात समस्या कम से कम तीन अक्षरों में बताएं। | माहीत असलेली समस्या किमान तीन अक्षरांत सांगा.
+Changes from previous revision | पिछले संस्करण से बदलाव | मागील आवृत्तीपासून बदल
+Choose a suitable measurement unit for this product. | इस उत्पाद की सही माप इकाई चुनें। | या उत्पादनासाठी योग्य मोजमाप एकक निवडा.
+Choose an eligible seller account. | पात्र विक्रेता खाता चुनें। | पात्र विक्रेत्याचे खाते निवडा.
+Claim a listing, check its submitted details and photos, then approve it or send the seller a rejection reason. | विज्ञापन लें, जानकारी और फोटो जांचें, फिर स्वीकार करें या अस्वीकृति का कारण भेजें। | जाहिरात घ्या, माहिती व फोटो तपासा, नंतर मंजूर करा किंवा नकाराचे कारण पाठवा.
+Collection date | संग्रह की तारीख | संकलनाची तारीख
+Confirm actual availability today. Marketplace availability ends within %(hours)s hours or at midnight, whichever is earlier. This is not a food-safety shelf life. | आज की वास्तविक उपलब्धता की पुष्टि करें। उपलब्धता %(hours)s घंटे या आधी रात, जो पहले हो, तक है। यह खाद्य सुरक्षा की समय सीमा नहीं है। | आजच्या प्रत्यक्ष उपलब्धतेची खात्री करा. उपलब्धता %(hours)s तास किंवा मध्यरात्र, जे आधी असेल, तेव्हा संपेल. ही अन्नसुरक्षेची मुदत नाही.
+Confirm ownership, price and general location before submitting. | भेजने से पहले स्वामित्व, कीमत और सामान्य स्थान की पुष्टि करें। | पाठवण्याआधी मालकी, किंमत आणि साधारण ठिकाणाची खात्री करा.
+Confirm that this quantity of milk is available today. | पुष्टि करें कि इतना दूध आज उपलब्ध है। | एवढे दूध आज उपलब्ध असल्याची खात्री करा.
+Confirmed marketplace availability ends | पुष्टि की गई उपलब्धता समाप्त होगी | खात्री केलेली उपलब्धता संपेल
+Contact support | सहायता से संपर्क करें | मदतीसाठी संपर्क करा
+Contact support about the seller account restriction before submitting. | भेजने से पहले विक्रेता खाते के प्रतिबंध के बारे में सहायता लें। | पाठवण्याआधी विक्रेता खात्यावरील निर्बंधाबद्दल मदत घ्या.
+Date | तारीख | तारीख
+Details | जानकारी | माहिती
+Draft saved. You can continue later. | मसौदा सहेजा गया। बाद में जारी रख सकते हैं। | मसुदा जतन केला. नंतर पुढे सुरू करू शकता.
+Enter private pickup instructions before confirming this order. | ऑर्डर की पुष्टि से पहले निजी संग्रह निर्देश डालें। | ऑर्डरची खात्री करण्याआधी खासगी नेण्याच्या सूचना भरा.
+Expired food cannot be published. | अवधि समाप्त खाद्य प्रकाशित नहीं हो सकता। | मुदत संपलेले खाद्य प्रकाशित करता येणार नाही.
+I confirm this milk is available today. Availability ends within the configured marketplace window, no later than midnight. This is not a food-safety expiry. | मैं पुष्टि करता हूँ कि दूध आज उपलब्ध है। उपलब्धता तय समय सीमा में, अधिकतम आधी रात तक समाप्त होगी। यह खाद्य सुरक्षा की समाप्ति तारीख नहीं है। | दूध आज उपलब्ध असल्याची मी खात्री देतो. उपलब्धता ठरलेल्या वेळेत, जास्तीत जास्त मध्यरात्री संपेल. ही अन्नसुरक्षेची अंतिम तारीख नाही.
+L per day | लीटर प्रतिदिन | लिटर दररोज
+Last activity | पिछली गतिविधि | शेवटची हालचाल
+Manufacturing year | निर्माण वर्ष | निर्मिती वर्ष
+Milk status | दूध की स्थिति | दूध स्थिती
+No inquiries yet. | अभी कोई पूछताछ नहीं। | अजून चौकशी नाही.
+No unfinished drafts. | कोई अधूरा मसौदा नहीं। | अपूर्ण मसुदे नाहीत.
+Number of calvings | बछड़े होने की संख्या | वेतांची संख्या
+Private drafts | निजी मसौदे | खासगी मसुदे
+Private pickup instructions (if not already supplied) | निजी संग्रह निर्देश (यदि पहले नहीं दिए) | खासगी नेण्याच्या सूचना (आधी दिल्या नसल्यास)
+Remove extra photographs before adding new ones. | नए फोटो जोड़ने से पहले अतिरिक्त फोटो हटाएं। | नवे फोटो जोडण्याआधी अतिरिक्त फोटो काढा.
+Request changes for photographs requiring replacement. | बदलने योग्य फोटो के लिए सुधार मांगें। | बदलणे आवश्यक असलेल्या फोटोंसाठी दुरुस्ती मागा.
+Resolve existing milk reservations before refreshing availability. | उपलब्धता बदलने से पहले मौजूदा दूध आरक्षण निपटाएं। | उपलब्धता बदलण्याआधी सध्याची दूध आरक्षणे निकाली काढा.
+Resolve existing reservations before changing the reviewed milk listing. | दूध के स्वीकृत विज्ञापन को बदलने से पहले आरक्षण निपटाएं। | मंजूर दूध जाहिरात बदलण्याआधी आरक्षणे निकाली काढा.
+Resume Draft | मसौदा जारी रखें | मसुदा पुढे सुरू करा
+Resume assisted draft | सहायता वाला मसौदा जारी रखें | सहाय्यित मसुदा पुढे सुरू करा
+Review submissions for the three marketplaces. | तीनों श्रेणियों के विज्ञापन जांचें। | तिन्ही प्रकारांच्या जाहिराती तपासा.
+Select a valid review decision. | सही समीक्षा निर्णय चुनें। | योग्य समीक्षा निर्णय निवडा.
+Seller note | विक्रेता की टिप्पणी | विक्रेत्याची नोंद
+Short health note | स्वास्थ्य की छोटी टिप्पणी | आरोग्याची छोटी नोंद
+Short problem description | समस्या का छोटा विवरण | समस्येचे थोडक्यात वर्णन
+Show the animal's own side, including legs. | पैरों समेत पशु की अपनी बाजू दिखाएं। | पायांसह प्राण्याची स्वतःची बाजू दाखवा.
+Stock updates require an eligible seller and an approved product. | स्टॉक बदलने के लिए पात्र विक्रेता और स्वीकृत उत्पाद जरूरी है। | साठा बदलण्यासाठी पात्र विक्रेता आणि मंजूर उत्पादन आवश्यक आहे.
+Switch to the matching marketplace mode to continue. | जारी रखने के लिए सही बाजार मोड चुनें। | पुढे जाण्यासाठी योग्य बाजार मोड निवडा.
+This listing changed. Open a fresh working copy before submitting. | यह विज्ञापन बदल गया है। भेजने से पहले नई कार्य प्रति खोलें। | ही जाहिरात बदलली आहे. पाठवण्याआधी नवीन कार्यप्रत उघडा.
+This seller account is restricted. Contact support before appealing. | विक्रेता खाता प्रतिबंधित है। अपील से पहले सहायता लें। | विक्रेता खात्यावर निर्बंध आहेत. अपील करण्याआधी मदत घ्या.
+This seller account is restricted. Contact support before submitting. | विक्रेता खाता प्रतिबंधित है। भेजने से पहले सहायता लें। | विक्रेता खात्यावर निर्बंध आहेत. पाठवण्याआधी मदत घ्या.
+Unknown milk yield | दूध की मात्रा पता नहीं | दूध उत्पादन माहीत नाही
+Use a different photograph for each view. | हर दृश्य के लिए अलग फोटो इस्तेमाल करें। | प्रत्येक दृश्यासाठी वेगळा फोटो वापरा.
+Use distinct photographs, with at most six cow photos. | अलग फोटो चुनें, गाय के अधिकतम छह फोटो रखें। | वेगळे फोटो निवडा, गायीचे जास्तीत जास्त सहा फोटो ठेवा.
+View details | जानकारी देखें | माहिती पहा
+Visually confirm all six photograph checks before approving. | स्वीकार करने से पहले फोटो की सभी छह जांच देखें। | मंजुरीपूर्वी फोटोंच्या सर्व सहा तपासण्या प्रत्यक्ष पाहून करा.
+Working status | काम करने की स्थिति | चालण्याची स्थिती
+Your listing has been sent for review. | आपका विज्ञापन समीक्षा के लिए भेज दिया गया है। | तुमची जाहिरात तपासणीसाठी पाठवली आहे.
+selling units | बिक्री इकाइयाँ | विक्री एकके
+Choose a JPG, PNG or WebP photograph up to 4 MB. | 4 MB तक JPG, PNG या WebP फोटो चुनें। | 4 MB पर्यंत JPG, PNG किंवा WebP फोटो निवडा.
+Use a different photograph for each view. | हर दृश्य का अलग फोटो चुनें। | प्रत्येक दृश्याचा वेगळा फोटो निवडा.
+Today | आज | आज
+Seller-declared health | विक्रेता द्वारा बताया स्वास्थ्य | विक्रेत्याने सांगितलेले आरोग्य
+Known health problem | ज्ञात स्वास्थ्य समस्या | माहीत असलेली आरोग्य समस्या
+Storage instructions | भंडारण निर्देश | साठवणीच्या सूचना
+Known damage | ज्ञात नुकसान | माहीत असलेले नुकसान
+Known problem | ज्ञात समस्या | माहीत असलेली समस्या
+Horsepower (HP) | हॉर्सपावर (HP) | हॉर्सपॉवर (HP)
+Usage hours | उपयोग के घंटे | वापराचे तास
+Invoice available | बिल उपलब्ध है | बिल उपलब्ध आहे
+Warranty available | वारंटी उपलब्ध है | हमी उपलब्ध आहे
+Use saved location | सहेजा गया स्थान इस्तेमाल करें | जतन केलेले ठिकाण वापरा
+Change location | स्थान बदलें | ठिकाण बदला
+Could not save your draft. Please try again before changing language. | मसौदा सहेजा नहीं गया। भाषा बदलने से पहले फिर कोशिश करें। | मसुदा जतन झाला नाही. भाषा बदलण्याआधी पुन्हा प्रयत्न करा.
+Grass | घास | गवत
+Fodder | चारा | चारा
+Concentrate | पशु आहार | पशुखाद्य
+Grazing | चराई | चराई
+White | सफेद | पांढरा
+Black | काला | काळा
+Brown | भूरा | तपकिरी
+Red | लाल | लाल
+Grey | धूसर | करडा
+Mixed | मिश्रित | मिश्र
+%(months)s months | %(months)s महीने | %(months)s महिने
+Front | सामने | समोर
+Left | बाईं ओर | डावी बाजू
+Right | दाईं ओर | उजवी बाजू
+Rear | पीछे | मागे
+Show the rear clearly from a safe distance. | सुरक्षित दूरी से पीछे का हिस्सा साफ दिखाएं। | सुरक्षित अंतरावरून मागील भाग स्पष्ट दाखवा.

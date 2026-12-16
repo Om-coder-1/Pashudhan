@@ -1,0 +1,9 @@
+{% load i18n %}
+{% with primary=revision.images.all.0 %}
+{% if primary %}<div data-review-gallery>
+<a href="{% url 'listing_image' primary.pk %}" class="review-main-photo"><img src="{% url 'listing_image' primary.pk %}" alt="{{ revision.title }}" width="760" height="470"></a>
+{% if revision.images.all|length > 1 %}<div class="review-thumbs">
+{% for photo in revision.images.all %}<a href="{% url 'listing_image' photo.pk %}" data-review-photo{% if forloop.first %} aria-current="true"{% endif %} aria-label="{% blocktrans with number=forloop.counter %}View photo {{ number }}{% endblocktrans %}"><img src="{% url 'listing_image' photo.pk %}" alt="" width="75" height="58"></a>{% endfor %}
+</div>{% endif %}</div>{% else %}<p class="empty">{% trans "No photos yet." %}</p>{% endif %}
+{% endwith %}
+<div class="image-grid">{% for photo in revision.images.all %}<figure><img src="{% url 'listing_image' photo.pk %}" width="180" alt="{{ photo.get_angle_display }}"><figcaption>{{ photo.get_angle_display|default:_("Unverified angle") }}</figcaption></figure>{% endfor %}</div>

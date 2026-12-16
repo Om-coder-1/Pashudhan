@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Staff access" %} · Pashudhan{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <div class="page-heading"><h1>{% trans "Staff access" %}</h1></div>
+  <div class="workspace-actions">
+    <div>
+      <h2>{% trans "Listing Reviewer" %}</h2>
+      <p>{% trans "Review listings and request corrections before publication." %}</p>
+      <div class="actions"><a class="button" href="{% url 'reviewer_login' %}">{% trans "Reviewer sign in" %}</a><a class="button button-outline" href="{% url 'reviewer_register' %}">{% trans "Listing Reviewer registration" %}</a></div>
+    </div>
+    <div>
+      <h2>{% trans "Administrator" %}</h2>
+      <p>{% trans "Manage staff invitations, seller documents and marketplace activity." %}</p>
+      <a class="button" href="{% url 'admin_login' %}">{% trans "Administrator sign in" %}</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

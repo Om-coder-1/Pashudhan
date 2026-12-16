@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Checkout" %} · Pashudhan{% endblock %}
+{% block content %}<div class="wrap page"><div class="medium"><div class="page-heading"><h1>{% trans "Checkout" %}</h1><p>{% trans "A separate order is created for each seller." %}</p></div>
+{% if lines %}<div class="dash-columns"><section class="panel"><h2>{% trans "Fulfilment and payment" %}</h2>
+<form method="post" data-checkout>{% csrf_token %}
+{{ form.non_field_errors }}{% for field in form.hidden_fields %}{{ field }}{{ field.errors }}{% endfor %}
+{% include "market/field.html" with field=form.fulfilment %}
+<fieldset class="entry-group" data-delivery-fields>
+  <legend>{% trans "Delivery address" %}</legend>
+  {% include "market/field.html" with field=form.saved_address %}
+  <p class="muted">{% trans "Choose a saved address or enter a new one." %}</p>
+  <div data-new-address>
+    {% include "market/map_picker.html" %}
+    {% include "market/field.html" with field=form.address %}
+    {% include "market/field.html" with field=form.state %}
+    {% include "market/field.html" with field=form.district %}
+  </div>
+</fieldset>
+{% include "market/field.html" with field=form.acknowledge %}
+<button class="button">{% trans "Place orders" %}</button></form></section>
+<section class="panel"><h2>{% trans "Order summary" %}</h2><ul class="data-list">{% for item in lines %}<li class="summary-line"><span>{{ item.revision.title }} × {{ item.quantity }}</span><span>₹{{ item.line_total }}</span></li>{% endfor %}</ul>
+{% if pickup_available %}<p class="summary-line"><strong>{% trans "Pickup total" %}</strong><span>₹{{ total|floatformat:2 }}</span></p>{% endif %}
+{% if delivery_available %}<p class="summary-line"><span>{% trans "Delivery fees" %}</span><span>₹{{ fee|floatformat:2 }}</span></p><p class="summary-line"><strong>{% trans "With local delivery" %}</strong><span>₹{{ delivery_total|floatformat:2 }}</span></p>{% else %}<p class="muted">{% trans "One or more products are pickup only." %}</p>{% endif %}
+</section></div>{% else %}<p class="empty">{% trans "Your cart is empty." %}</p>{% endif %}
+<a class="text-link section-spacing" href="{% url 'cart' %}">{% trans "Back to cart" %}</a></div></div>{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Case" %} #{{ case.pk }} · Pashudhan{% endblock %}
+{% block content %}<div class="wrap page"><div class="medium"><div class="page-heading"><h1>{% trans "Case" %} #{{ case.pk }}</h1><p>{{ case.get_kind_display }} · <span class="status">{{ case.get_state_display }}</span></p></div>
+<section class="panel"><h2>{% trans "Case details" %}</h2><p>{{ case.reason|linebreaksbr }}</p>
+{% if case.listing_id %}<p>{% trans "Listing" %} #{{ case.listing_id }} · {{ case.listing.current.title }} {% if admin_view %}<a class="underlined" href="{% url 'listing_preview' case.listing_id %}">{% trans "Inspect listing" %}</a>{% endif %}</p>{% endif %}
+{% if admin_view %}<p>{% trans "Opened by" %} · {{ case.filed_by }}</p>{% if case.reported_user_id %}<p><a class="underlined" href="{% url 'admin_user' case.reported_user_id %}">{% trans "Reported user" %} · {{ case.reported_user }}</a></p>{% endif %}{% endif %}
+{% if case.order_id %}<p><a class="underlined" href="{% url 'order_detail' case.order_id %}">{% trans "Order" %} #{{ case.order_id }}</a></p>{% endif %}
+{% if case.cow_request_id %}<p><a class="underlined" href="{% url 'cow_detail' case.cow_request_id %}">{% trans "Cow purchase request" %} #{{ case.cow_request_id }}</a></p>{% endif %}
+{% if case.resolution %}<h3>{% trans "Administrative response" %}</h3><p>{{ case.resolution|linebreaksbr }}</p>{% endif %}
+</section>
+{% if admin_view %}{% if case.state == 'OPEN' or case.state == 'REVIEW' %}<section class="panel"><h2>{% trans "Update case" %}</h2><form method="post">{% csrf_token %}{% include "market/fields.html" %}
+<div class="actions"><button class="button button-outline" name="action" value="review">{% trans "Move to review" %}</button><button class="button" name="action" value="resolve">{% trans "Resolve case" %}</button>
+{% if case.order_id or case.cow_request_id %}<button class="button button-danger" name="action" value="cancel">{% trans "Resolve by cancelling transaction" %}</button>{% endif %}
+<button class="button button-outline" name="action" value="dismiss">{% trans "Dismiss" %}</button></div></form></section>{% endif %}{% endif %}
+</div></div>{% endblock %}
