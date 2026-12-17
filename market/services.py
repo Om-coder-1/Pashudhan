@@ -49,6 +49,22 @@ def audit(actor, action, obj, note=""):
 def notice(user, event, label="", route=None, pk=None):
     link = reverse(route, args=[pk] if pk is not None else []) if route else ""
     Notice.objects.create(recipient=user, event=event, label=label, link=link)
+    from django.conf import settings
+    if settings.EMAIL_TRANSACTION_NOTICES and settings.PUBLIC_BASE_URL and user.email_verified and user.is_active and event in {
+        "listing_approved", "listing_rejected", "listing_changes", "cow_request_created", "cow_request_update",
+        "order_placed", "order_update", "payment_update", "new_assignment", "seller_verification_updated"
+    }:
+        from django.core.mail import send_mail
+        import logging
+        def send_update():
+            try:
+                subject = "Pashudhan — " + event.replace("_", " ").capitalize()
+                url = settings.PUBLIC_BASE_URL + link if link else settings.PUBLIC_BASE_URL
+                send_mail(subject, "You have a marketplace update. Sign in to view the details:\n" + url,
+                          settings.DEFAULT_FROM_EMAIL, [user.email], fail_silently=True)
+            except Exception:
+                logging.getLogger(__name__).warning("Could not send marketplace update email")
+        transaction.on_commit(send_update)
 
 
 def eligible_seller(user):

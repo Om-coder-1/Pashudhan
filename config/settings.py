@@ -18,6 +18,13 @@ if not SECRET_KEY:
     raise ImproperlyConfigured("Set SECRET_KEY for production.")
 ALLOWED_HOSTS = [item.strip() for item in os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1,[::1]").split(",") if item.strip()]
 CSRF_TRUSTED_ORIGINS = os.getenv("CSRF_TRUSTED_ORIGINS", "").split()
+render_host = os.getenv("RENDER_EXTERNAL_HOSTNAME", "").strip()
+if render_host:
+    if render_host not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(render_host)
+    if f"https://{render_host}" not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(f"https://{render_host}")
+PUBLIC_BASE_URL = os.getenv("PUBLIC_BASE_URL", f"https://{render_host}" if render_host else "").rstrip("/")
 INSTALLED_APPS = [
     "django.contrib.auth", "django.contrib.contenttypes", "django.contrib.sessions",
     "django.contrib.messages", "django.contrib.staticfiles", "django.contrib.humanize", "accounts", "market",
@@ -53,7 +60,7 @@ if os.getenv("DATABASE_ENGINE") == "postgresql":
         "PASSWORD": os.getenv("PGPASSWORD", ""),
         "HOST": os.getenv("PGHOST", "localhost"),
         "PORT": os.getenv("PGPORT", "5432"),
-        "OPTIONS": {"sslmode": os.getenv("PGSSLMODE", "prefer")},
+        "OPTIONS": {"sslmode": os.getenv("PGSSLMODE", "prefer"), "connect_timeout": 10},
         "CONN_MAX_AGE": 60,
     }
 AUTH_USER_MODEL = "accounts.User"
@@ -82,6 +89,17 @@ STORAGES = {
 }
 MEDIA_ROOT = os.getenv("MEDIA_ROOT") or BASE_DIR / "media"
 MEDIA_URL = "/media/"
+SUPABASE_S3_ENDPOINT = os.getenv("SUPABASE_S3_ENDPOINT", "").strip()
+SUPABASE_S3_REGION = os.getenv("SUPABASE_S3_REGION", "").strip()
+SUPABASE_S3_ACCESS_KEY = os.getenv("SUPABASE_S3_ACCESS_KEY", "")
+SUPABASE_S3_SECRET_KEY = os.getenv("SUPABASE_S3_SECRET_KEY", "")
+SUPABASE_STORAGE_BUCKET = os.getenv("SUPABASE_STORAGE_BUCKET", "pashudhan-media")
+if os.getenv("MEDIA_STORAGE") == "supabase":
+    if not all((SUPABASE_S3_ENDPOINT.startswith("https://"), SUPABASE_S3_REGION, SUPABASE_S3_ACCESS_KEY, SUPABASE_S3_SECRET_KEY, SUPABASE_STORAGE_BUCKET)):
+        raise ImproperlyConfigured("Complete the Supabase S3 settings before starting.")
+    STORAGES["default"] = {"BACKEND": "config.cloud_storage.SupabaseStorage"}
+if os.getenv("COLLEGE_CLOUD") == "1" and (os.getenv("MEDIA_STORAGE") != "supabase" or os.getenv("DATABASE_ENGINE") != "postgresql"):
+    raise ImproperlyConfigured("College cloud mode requires PostgreSQL and Supabase storage.")
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 LOGIN_URL = "/accounts/login/"
 LOGIN_REDIRECT_URL = "/dashboard/"
@@ -110,9 +128,17 @@ EMAIL_HOST_USER = os.getenv("SMTP_USER", "")
 EMAIL_HOST_PASSWORD = os.getenv("SMTP_PASSWORD", "")
 EMAIL_USE_TLS = os.getenv("SMTP_TLS", "1") == "1"
 EMAIL_TIMEOUT = 10
-if not DEBUG and not EMAIL_HOST:
-    raise ImproperlyConfigured("Configure SMTP_HOST before running in production.")
+BREVO_API_KEY = os.getenv("BREVO_API_KEY", "")
+if BREVO_API_KEY:
+    EMAIL_BACKEND = "config.cloud_email.BrevoBackend"
+if not DEBUG and not (EMAIL_HOST or BREVO_API_KEY):
+    raise ImproperlyConfigured("Configure BREVO_API_KEY or SMTP_HOST before running in production.")
 DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "webmaster@localhost")
+if not DEBUG and DEFAULT_FROM_EMAIL == "webmaster@localhost":
+    raise ImproperlyConfigured("Set DEFAULT_FROM_EMAIL to a verified sender.")
+if os.getenv("COLLEGE_CLOUD") == "1" and not BREVO_API_KEY:
+    raise ImproperlyConfigured("College cloud mode requires BREVO_API_KEY.")
+EMAIL_TRANSACTION_NOTICES = os.getenv("EMAIL_TRANSACTION_NOTICES", "0") == "1"
 
 MAP_GEOCODER_URL = os.getenv("MAP_GEOCODER_URL", "https://nominatim.openstreetmap.org/reverse").strip()
 MAP_GEOCODER_USER_AGENT = os.getenv("MAP_GEOCODER_USER_AGENT", "PashudhanMarketplace/1.2").strip()

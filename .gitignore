@@ -10,3 +10,6 @@ collected-static/
 
 .env.production
 .env.*.local
+
+.env.college
+.env.*.secret

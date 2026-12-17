@@ -11,3 +11,6 @@ __pycache__
 media
 collected-static
 .qa
+
+.env.college
+.env.*.secret

@@ -1,0 +1,5 @@
+College release verification:
+- Django system check: passed
+- Existing accounts and market server-side tests: 71 passed (36.888s; browser tag excluded).
+- New cloud adapter tests: 5 passed (mocked Brevo HTTPS and S3 operations).
+- External email delivery, hosted Postgres, hosted storage, package installation on Render and browser testing: not verified; user credentials required.
