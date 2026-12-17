@@ -24,7 +24,7 @@ from accounts.views import form_page, token_email
 from . import services as svc
 from .forms import (
     AssistedSellerForm, CheckoutForm, CowRequestForm, DecisionForm, DETAIL_ACCESSORS, DETAIL_FORMS,
-    InspectionForm, ListingForm, MessageForm, OfferForm, QuantityForm, RatingForm, ReasonForm, SellerEvidenceForm,
+    InspectionForm, ReservationForm, TransportForm, FulfilmentForm, ListingForm, MessageForm, OfferForm, QuantityForm, RatingForm, ReasonForm, SellerEvidenceForm,
     listing_sections,
 )
 from .models import (
@@ -69,11 +69,18 @@ def home(request):
 
 
 def catalog(request, slug=None):
+    svc.release_due_reservations()
     if slug and slug not in CATEGORY_META:
         raise Http404
     category = CATEGORY_META[slug][0] if slug else request.GET.get("category")
+    if not slug and category in Category.values:
+        slug = next(key for key, value in CATEGORY_META.items() if value[0] == category)
     title = next((row["title"] for row in categories() if row["code"] == category), _("Marketplace"))
-    query = public_listings()
+    query = public_listings(include_reserved=True)
+    if request.GET.get("availability") == "available":
+        query = query.filter(state=Listing.State.PUBLISHED)
+    elif request.GET.get("availability") == "reserved":
+        query = query.filter(state=Listing.State.RESERVED)
     search = request.GET.get("q", "").strip()[:100]
     district = request.GET.get("district", "").strip()[:60]
     state = request.GET.get("state", "").strip()[:55]
@@ -139,21 +146,46 @@ def catalog(request, slug=None):
         query=query.filter(approved__equipment__working_status=request.GET["working_status"])
     if request.GET.get("delivery") == "1":
         query = query.filter(approved__delivery=True)
+    nearby_requested=request.GET.get("nearby")=="1"
+    profile=getattr(request.user,"profile",None) if request.user.is_authenticated and request.user.role==USER else None
+    nearby_point=getattr(profile,"map_point",{}) or {}
+    nearby_available=bool(nearby_point.get("lat") and nearby_point.get("lon"))
+    nearby_radius=50
+    if nearby_requested and nearby_available:
+        from math import radians, sin, cos, asin, sqrt
+        try:
+            nearby_radius=int(request.GET.get("radius",50))
+        except (ValueError,TypeError):
+            nearby_radius=50
+        nearby_radius=max(10,min(250,nearby_radius))
+        origin_lat,origin_lon=map(radians,(float(nearby_point["lat"]),float(nearby_point["lon"])))
+        matches=[]
+        for row in query.exclude(approved__map_point={}).iterator(chunk_size=200):
+            try:
+                point=row.approved.approximate_point
+                if not point: continue
+                lat,lon=map(radians,(float(point["lat"]),float(point["lon"])))
+                h=sin((lat-origin_lat)/2)**2+cos(origin_lat)*cos(lat)*sin((lon-origin_lon)/2)**2
+                distance=12742*asin(sqrt(max(0,min(1,h))))
+                if distance<=nearby_radius: matches.append(row.pk)
+            except (ValueError,KeyError,TypeError):
+                continue
+        query=query.filter(pk__in=matches)
     sort = request.GET.get("sort")
     if sort == "relevance" and search:
         query = query.annotate(relevance=forms_relevance(search)).order_by("-relevance","-created_at","-pk")
     else:
         query = query.order_by({"low":"approved__price","high":"-approved__price"}.get(sort,"-created_at"), "-pk")
-    district_scope = public_listings().filter(approved__state=state) if state else public_listings()
+    district_scope = public_listings(include_reserved=True).filter(approved__state=state) if state else public_listings(include_reserved=True)
     page = page_for(request, query)
-    return render(request, "market/catalog.html", {"title":title, "category":category, "slug":slug,
-        "age_ranges":AGES,"working_statuses":WORKING,"lactations":DETAIL_FORMS[Category.COW].base_fields["lactation"].choices, "categories":categories(), "page":page, "states":STATE_CHOICES,
+    return render(request, "market/catalog.html", {"title":title, "category":category, "slug":slug,"nearby_requested":nearby_requested,"nearby_available":nearby_available,"nearby_radius":nearby_radius,
+        "age_ranges":AGES,"working_statuses":WORKING,"lactations":[("",_("Any"))]+[(v,l) for v,l in DETAIL_FORMS[Category.COW].base_fields["lactation"].choices if v], "categories":categories(), "page":page, "states":STATE_CHOICES,
         "map_listings":[{"point":row.approved.approximate_point,"title":row.approved.title,
                          "url":reverse("listing_detail",args=[row.pk])} for row in page if row.approved.approximate_point],
         "districts":district_scope.order_by("approved__district").values_list("approved__district",flat=True).distinct(),
         "breeds":list(DETAIL_FORMS[Category.COW].base_fields["breed"].choices)[1:],
         "units":list(DETAIL_FORMS[Category.DAIRY].base_fields["unit"].choices)[1:],
-        "conditions":list(DETAIL_FORMS[Category.EQUIPMENT].base_fields["condition"].choices)[1:]})
+        "conditions":[(value,label) for value,label in DETAIL_FORMS[Category.EQUIPMENT].base_fields["condition"].choices if value]})
 
 
 def forms_relevance(term):
@@ -174,7 +206,8 @@ def revision_fields(revision, private=False):
 
 
 def listing_detail(request, pk):
-    listing = get_object_or_404(public_listings(), pk=pk)
+    svc.release_due_reservations(pk)
+    listing = get_object_or_404(public_listings(include_reserved=True), pk=pk)
     user = request.user
     ratings = listing.ratings.filter(published=True).order_by("-created_at")
     return render(request, "market/listing_detail.html", {"listing":listing,"revision":listing.approved,
@@ -201,8 +234,13 @@ def info(request, slug):
 @allowed(USER, mode="BUYER")
 def buyer_dashboard(request):
     return render(request, "market/buyer.html", {"cart_count":request.user.cart_lines.count(),
-        "favorites_count":request.user.favorites.count(), "orders":request.user.purchases.order_by("-created_at")[:6],
-        "requests":request.user.cow_buys.select_related("revision").order_by("-created_at")[:6]})
+        "favorites_count":request.user.favorites.count(), "order_count":request.user.purchases.count(), "request_count":request.user.cow_buys.count(), "orders":request.user.purchases.order_by("-created_at")[:6],
+        "requests":request.user.cow_buys.select_related("revision").order_by("-created_at")[:6],
+        "active_orders":request.user.purchases.filter(state__in=[Order.State.PENDING,Order.State.CONFIRMED,Order.State.PREPARING,Order.State.READY,Order.State.DISPATCHED]).count(),
+        "active_offers":request.user.cow_buys.filter(state__in=[CowRequest.State.OPEN,CowRequest.State.COUNTERED,CowRequest.State.AGREED,CowRequest.State.RESERVED,CowRequest.State.PURCHASE]).count(),
+        "unread_messages":Message.objects.filter(Q(thread__buyer=request.user)|Q(thread__seller=request.user),read_at__isnull=True).exclude(sender=request.user).count(),
+        "upcoming_inspections":request.user.cow_buys.filter(state__in=svc.COW_INSPECTION,inspection_accepted=True,inspection_at__gte=timezone.now()).select_related("revision").order_by("inspection_at")[:5],
+        "recent_listings":public_listings().exclude(seller=request.user).order_by("-created_at")[:4], "categories":categories()})
 
 
 @allowed(USER, mode="SELLER")
@@ -217,12 +255,18 @@ def seller_dashboard(request):
         filtered = listings.filter(state__in=[Listing.State.REJECTED, Listing.State.CHANGES])
     elif choice in Listing.State.values:
         filtered = listings.filter(state=choice)
-    return render(request,"market/seller.html",{"listings":page_for(request,filtered), "categories":categories(),
+    return render(request,"market/seller.html",{"listings":page_for(request,filtered,12 if choice else 5), "categories":categories(),
         "drafts":user.listing_drafts.filter(deleted=False,submitted=None), "seller":getattr(user,"seller",None), "total":listings.count(),
         "published":listings.filter(state=Listing.State.PUBLISHED).count(),
+        "pending_count":listings.filter(state__in=[Listing.State.SUBMITTED, Listing.State.IN_REVIEW]).count(),
+        "offer_count":user.cow_sales.filter(state=CowRequest.State.OPEN).count(),
+        "pending_orders":user.sales.filter(state=Order.State.PENDING).count(),
+        "completed_count":user.sales.filter(state=Order.State.COMPLETED).count()+user.cow_sales.filter(state=CowRequest.State.COMPLETED).count(),
+        "listing_filters": [ ("all", _("All listings")), ("pending", _("Pending")), ("PUBLISHED", _("Approved")), ("REJECTED", _("Needs attention")), ("RESERVED", _("Reserved")), ("SOLD", _("Sold")), ("ARCHIVED", _("Archived")), ("WITHDRAWN", _("Withdrawn")) ],
         "revenue":user.sales.filter(state=Order.State.COMPLETED).aggregate(total=Sum("total"))["total"] or 0,
         "orders":user.sales.order_by("-created_at")[:5],
-        "requests":user.cow_sales.select_related("revision").order_by("-created_at")[:5]})
+        "requests":user.cow_sales.select_related("revision").order_by("-created_at")[:5],
+        "upcoming_inspections":user.cow_sales.filter(state__in=svc.COW_INSPECTION,inspection_accepted=True,inspection_at__gte=timezone.now()).select_related("revision").order_by("inspection_at")[:5]})
 
 
 @seller_only
@@ -244,6 +288,42 @@ def verification(request):
         messages.success(request,_("Verification submitted for review."))
         return redirect("seller_dashboard")
     return form_page(request,_("Seller verification"),form,_("Submit evidence"),seller=seller)
+
+
+def profile_location(user):
+    profile = getattr(user, "profile", None)
+    point = getattr(profile, "map_point", {}) or {}
+    return {**{name:getattr(profile,name,"") for name in ("state","district","locality")},
+            "map_pin":getattr(profile,"pin",""), "pickup_address":getattr(profile,"address",""),
+            "map_latitude":point.get("lat",""), "map_longitude":point.get("lon","")}
+
+
+def listing_saved_addresses(user):
+    return [{"id":a.pk,"label":a.label,"locality":a.locality,"state":a.state,"district":a.district,
+             "map_pin":a.pin,"pickup_address":a.line,"map_latitude":a.map_point.get("lat",""),
+             "map_longitude":a.map_point.get("lon","")} for a in user.addresses.filter(active=True).order_by("-updated_at")]
+
+
+def remember_listing_location(user, data):
+    from config.locations import coordinates
+    profile = getattr(user,"profile",None)
+    if not profile:
+        return
+    state,district,locality = (data.get(n,"").strip() for n in ("state","district","locality"))
+    if state not in dict(STATE_CHOICES) or not district or not locality or len(district)>60 or len(locality)>90:
+        return
+    try:
+        point=coordinates(data.get("map_latitude"),data.get("map_longitude"))
+    except forms.ValidationError:
+        return
+    pin=data.get("map_pin","")
+    if pin and (len(pin)!=6 or not pin.isascii() or not pin.isdigit() or pin.startswith("0")):
+        return
+    profile.state,profile.district,profile.locality=state,district,locality
+    profile.map_point=point
+    profile.pin=pin
+    profile.address=data.get("pickup_address","")[:160]
+    profile.save(update_fields=["state","district","locality","map_point","pin","address","updated_at"])
 
 
 def listing_editor(request, category, listing=None, assisted=False):
@@ -274,6 +354,8 @@ def listing_editor(request, category, listing=None, assisted=False):
     if request.method == "POST":
         draft,errors=drafts.save(draft,request.POST,request.FILES)
     data=drafts.form_data(draft)
+    if request.method == "POST" and not assisted and request.POST.get("remember_location") == "1" and not errors:
+        remember_listing_location(request.user,data)
     initial={key:data.getlist(key) if len(data.getlist(key))>1 else data.get(key) for key in data}
     bound=request.method=="POST" and request.POST.get("draft") != "1"
     base=ListingForm(data if bound else None,category=category,source=source,draft=draft,initial=initial,map_initial={"lat":data.get("map_latitude",""),"lon":data.get("map_longitude","")})
@@ -334,8 +416,8 @@ def listing_editor(request, category, listing=None, assisted=False):
         return redirect(request.path+"?draft="+str(draft.pk))
     return render(request,"market/listing_form.html",{
         "title":_("Edit listing") if listing else _("Create listing"),"form":base,"details":detail,"assist":assist,
-        "category":Category(category).label,"category_code":category,"draft":draft,"preview":preview,
-        "saved_location":{name:getattr(getattr(request.user,"profile",None),name,"") for name in ("state","district","locality")}, "location_fields":[base[name] for name in ("state","district","locality","map_pin","pickup_address","pickup_landmark")], "sections":listing_sections(base,detail,category),"optional_fields":[detail[n] for n in detail.optional],
+        "category":Category(category).label,"category_code":category,"draft":draft,"draft_version":draft.updated_at.isoformat(),"preview":preview,
+        "saved_location":profile_location(request.user) if not assisted else {}, "saved_addresses":listing_saved_addresses(request.user) if not assisted else [], "remember_location":data.get("remember_location")=="1", "location_fields":[base[name] for name in ("state","district","locality","map_pin","pickup_address","pickup_landmark")], "sections":listing_sections(base,detail,category),"optional_fields":[detail[n] for n in detail.optional],
         "source":source,"listing":listing,"listing_states":STATE_OPTIONS[1:],
         "existing_photos":zip(base.existing_photos,base["remove_photos"]),
         "feedback":source.reviews.exclude(decision="").order_by("-decided_at").first() if source else None,
@@ -349,6 +431,27 @@ def draft_image(request, pk):
     response=FileResponse(photo.file.open("rb"),content_type="image/jpeg")
     response["Cache-Control"]="private, no-store"
     return response
+
+
+@require_POST
+@allowed(USER, REVIEWER, verified=True)
+@rate_limit("draft-autosave", 120, 60)
+def listing_autosave(request, pk):
+    from .models import ListingDraft
+    if request.user.role == USER and request.session.get("market_mode","BUYER") != "SELLER":
+        raise PermissionDenied
+    with transaction.atomic():
+        locked=get_object_or_404(ListingDraft.objects.select_for_update(),pk=pk,owner=request.user,deleted=False,submitted=None)
+        if locked.listing_id and (locked.listing.current_id != locked.source_id or locked.listing.state in {Listing.State.RESERVED,Listing.State.SOLD,Listing.State.SUSPENDED,Listing.State.ARCHIVED}):
+            return JsonResponse({"error":"conflict"},status=409)
+        if request.POST.get("version") != locked.updated_at.isoformat():
+            return JsonResponse({"error":"conflict"},status=409)
+        exclude={"csrfmiddlewaretoken","draft","submit","preview","delete","draft_id","autosave","version","photos"}
+        locked.data={key:request.POST.getlist(key) for key in request.POST if key not in exclude and not key.startswith(("remove_","assign_","photo_"))}
+        try: locked.step=min(4,max(1,int(request.POST.get("step",1))))
+        except ValueError: locked.step=1
+        locked.save(update_fields=["data","step","updated_at"])
+    return JsonResponse({"version":locked.updated_at.isoformat()})
 
 
 @seller_only
@@ -453,7 +556,7 @@ def stock(request,pk):
 
 def listing_image(request,pk):
     photo = get_object_or_404(ListingImage.objects.select_related("revision__listing"),pk=pk)
-    public = public_listings().filter(pk=photo.revision.listing_id,approved_id=photo.revision_id).exists()
+    public = public_listings(include_reserved=True).filter(pk=photo.revision.listing_id,approved_id=photo.revision_id).exists()
     user = request.user
     preview = (
         user.is_authenticated and user.role == REVIEWER and email_is_eligible(user)
@@ -500,6 +603,12 @@ def private_file(request, kind, pk):
 def reviewer_dashboard(request):
     tasks = Review.objects.filter(decision="", revision__listing__state__in=[Listing.State.SUBMITTED,Listing.State.IN_REVIEW],
                                   revision__listing__current_id=F("revision_id")).filter(Q(assignee=None)|Q(assignee=request.user))
+    tasks = tasks.exclude(revision__author=request.user)
+    queue_count=tasks.count()
+    assigned_count=tasks.filter(assignee=request.user).count()
+    term=request.GET.get("q", "").strip()[:100]
+    if term:
+        tasks=tasks.filter(Q(revision__title__icontains=term)|Q(revision__district__icontains=term)|Q(revision__listing__seller__email__icontains=term))
     if request.GET.get("category") in Category.values:
         tasks = tasks.filter(revision__listing__category=request.GET["category"])
     if request.GET.get("assigned") == "1":
@@ -512,7 +621,7 @@ def reviewer_dashboard(request):
     history = reviewer_decisions(request.user)
     return render(request, "market/reviewer.html", {
         "drafts":request.user.listing_drafts.filter(submitted=None,deleted=False), "tasks": page_for(request, tasks), "history": history[:12],
-        "decision_count": history.count(), "approved_count": history.filter(decision=Review.Decision.APPROVED).count(),
+        "queue_count":queue_count,"assigned_count":assigned_count,"correction_count":history.filter(decision=Review.Decision.CHANGES).count(), "decision_count": history.count(), "approved_count": history.filter(decision=Review.Decision.APPROVED).count(),
         "categories": categories(),
         "assisted": Listing.objects.filter(current__author=request.user).select_related("current").order_by("-updated_at")[:8],
     })
@@ -610,13 +719,13 @@ def reason_action(request,title,callback,route,*args):
 @buyer_only
 def favorites(request):
     return render(request,"market/results.html",{"title":_("Favourites"),
-        "page":page_for(request,public_listings().filter(favorite__buyer=request.user).order_by("-created_at"))})
+        "page":page_for(request,public_listings(include_reserved=True).filter(favorite__buyer=request.user).order_by("-created_at"))})
 
 
 @require_POST
 @buyer_only
 def favorite_toggle(request,pk):
-    listing = get_object_or_404(public_listings(),pk=pk)
+    listing = get_object_or_404(public_listings(include_reserved=True),pk=pk)
     item, created = Favorite.objects.get_or_create(buyer=request.user,listing=listing)
     if not created:
         item.delete()
@@ -626,7 +735,7 @@ def favorite_toggle(request,pk):
 @buyer_only
 def compare(request):
     ids = request.session.get("comparison",[])
-    rows = list(public_listings().filter(category=Category.COW,pk__in=ids))
+    rows = list(public_listings(include_reserved=True).filter(category=Category.COW,pk__in=ids))
     return render(request,"market/compare.html",{"rows":sorted(rows,key=lambda item:ids.index(item.pk))})
 
 
@@ -637,7 +746,7 @@ def compare_change(request,pk):
     if pk in ids:
         ids.remove(pk)
     else:
-        get_object_or_404(public_listings(),pk=pk,category=Category.COW)
+        get_object_or_404(public_listings(include_reserved=True),pk=pk,category=Category.COW)
         if len(ids) >= 3:
             return conflict(request,_("Compare up to three cows."),"compare")
         ids.append(pk)
@@ -645,8 +754,11 @@ def compare_change(request,pk):
     return redirect("compare")
 
 
-def cart_display(user):
-    lines = list(CartItem.objects.filter(buyer=user).select_related("revision","listing","listing__approved")
+def cart_display(user, listing_id=None):
+    scope=CartItem.objects.filter(buyer=user)
+    if listing_id is not None:
+        scope=scope.filter(listing_id=listing_id)
+    lines = list(scope.select_related("revision","listing","listing__approved")
                  .order_by("created_at"))
     for item in lines:
         item.line_total = item.revision.price * item.quantity
@@ -673,15 +785,26 @@ def cart_change(request,pk):
             svc.set_cart(request.user,pk,form.cleaned_data["quantity"])
         except svc.Conflict as error:
             return conflict(request,error,"cart")
-    return redirect("cart")
+    return redirect(reverse("checkout",query={"listing":pk}) if request.POST.get("buy_now") == "1" else "cart")
 
 
 @buyer_only
 def checkout(request):
-    form = CheckoutForm(request.POST or None,initial={"key":uuid.uuid4()},user=request.user)
-    lines = cart_display(request.user)
+    profile=getattr(request.user,"profile",None)
+    address=", ".join(dict.fromkeys(filter(None,[getattr(profile,n,"") for n in ("address","locality","district","state","pin")])))[:350]
+    saved = request.user.addresses.filter(active=True).order_by("-updated_at").first()
+    form = CheckoutForm(request.POST or None,initial={"key":uuid.uuid4(),"saved_address":saved.pk if saved else None,"address":address,"state":getattr(profile,"state",""),"district":getattr(profile,"district","")},user=request.user,map_initial=getattr(profile,"map_point",{}))
+    selected = request.POST.get("listing") if request.method == "POST" else request.GET.get("listing")
+    if selected and (not selected.isdigit() or len(selected)>18):
+        raise Http404
+    lines = cart_display(request.user, int(selected) if selected else None)
+    if request.method != "POST" and lines:
+        choices = [(code,label) for code,label in Order.Fulfilment.choices if all((line.revision.delivery if code=="DELIVERY" else line.revision.pickup_available) for line in lines)]
+        form.fields["fulfilment"].choices=choices
+        if len(choices)==1: form.initial["fulfilment"]=choices[0][0]
     status = 200
     if request.method == "POST" and form.is_valid():
+        form.cleaned_data["listing_id"] = int(selected) if selected else None
         try:
             rows = svc.place_orders(request.user,form.cleaned_data)
         except svc.Conflict as error:
@@ -697,7 +820,7 @@ def checkout(request):
     total = sum(row.line_total for row in lines)
     return render(request,"market/checkout.html",{"form":form,"lines":lines,"total":total,
         "delivery_total":total+sum(fees.values()),"fee":sum(fees.values()),
-        "delivery_available":all(row.revision.delivery for row in lines),
+        "selected_listing":selected, "delivery_available":all(row.revision.delivery for row in lines),
         "pickup_available":all(row.revision.pickup_available for row in lines)},status=status)
 
 
@@ -711,13 +834,29 @@ def seller_orders(request):
     return list_orders(request,True)
 
 
+def history_filter(request, queryset, active_states):
+    choice = request.GET.get("status", "all")
+    counts = {"all": queryset.count(), "active": queryset.filter(state__in=active_states).count(),
+              "completed": queryset.filter(state="COMPLETED").count(),
+              "closed": queryset.exclude(state__in=[*active_states, "COMPLETED"]).count()}
+    if choice not in counts:
+        choice = "all"
+    if choice == "active":
+        queryset = queryset.filter(state__in=active_states)
+    elif choice == "completed":
+        queryset = queryset.filter(state="COMPLETED")
+    elif choice == "closed":
+        queryset = queryset.exclude(state__in=[*active_states, "COMPLETED"])
+    tabs = [(key, label, counts[key]) for key, label in (("all", _("All")), ("active", _("Active")), ("completed", _("Completed")), ("closed", _("Closed / disputed")))]
+    return queryset, choice, tabs
+
+
 def list_orders(request,sales):
-    user = request.user
-    queryset = user.sales if sales else user.purchases
-    if request.GET.get("status") == "completed":
-        queryset = queryset.filter(state=Order.State.COMPLETED)
+    queryset, choice, tabs = history_filter(request, request.user.sales if sales else request.user.purchases,
+        [Order.State.PENDING, Order.State.CONFIRMED, Order.State.PREPARING, Order.State.READY, Order.State.DISPATCHED])
     return render(request,"market/history.html",{"title":_("Sales orders") if sales else _("Purchase orders"),
-        "orders":page_for(request,queryset.order_by("-created_at"))})
+        "orders":page_for(request,queryset.order_by("-created_at")), "history_kind":"order", "sales":sales,
+        "history_status":choice,"history_tabs":tabs})
 
 
 @allowed(USER,mode="BUYER")
@@ -731,10 +870,11 @@ def seller_cows(request):
 
 
 def list_cows(request,sales):
-    user = request.user
-    queryset = user.cow_sales if sales else user.cow_buys
+    queryset, choice, tabs = history_filter(request, request.user.cow_sales if sales else request.user.cow_buys,
+        [CowRequest.State.OPEN, CowRequest.State.COUNTERED, CowRequest.State.AGREED, CowRequest.State.RESERVED, CowRequest.State.PURCHASE])
     return render(request,"market/history.html",{"title":_("Incoming cow requests") if sales else _("My cow requests"),
-        "cow_rows":page_for(request,queryset.select_related("revision").order_by("-created_at"))})
+        "cow_rows":page_for(request,queryset.select_related("revision").order_by("-created_at")),
+        "history_kind":"cow", "sales":sales, "history_status":choice,"history_tabs":tabs})
 
 
 def access_transaction(request,model,pk,write=False):
@@ -756,9 +896,9 @@ def access_transaction(request,model,pk,write=False):
 def order_detail(request,pk):
     row, buyer = access_transaction(request,Order,pk)
     active_side = request.user.role == USER and request.session.get("market_mode","BUYER") == ("BUYER" if buyer else "SELLER")
-    pickup_visible = not buyer or row.state in {"CONFIRMED","READY","COMPLETED"}
+    pickup_visible = not buyer or row.state in {"CONFIRMED","PREPARING","READY","COMPLETED"}
     return render(request,"market/order.html",{"order":row,"buyer_side":buyer,"active_side":active_side,
-                                               "pickup_visible":pickup_visible})
+                                               "pickup_visible":pickup_visible,"fulfilment_form":FulfilmentForm(initial={"at":row.fulfilment_at,"note":row.fulfilment_note})})
 
 
 @allowed(USER,verified=True)
@@ -770,21 +910,31 @@ def order_transition(request,pk,action):
     if request.method != "POST":
         from django.http import HttpResponseNotAllowed
         return HttpResponseNotAllowed(["POST"])
-    if action not in {"confirm","fulfil","complete","payment_report","payment_confirm"}:
+    if action not in {"confirm","prepare","fulfil","complete","payment_report","payment_confirm","schedule"}:
         raise Http404
     try:
-        svc.order_action(row,request.user,action,request.POST.get("pickup_instructions", ""))
+        if action == "schedule":
+            form = FulfilmentForm(request.POST)
+            if not form.is_valid():
+                messages.error(request, _("Enter a valid date and delivery or pickup instructions."))
+                return redirect("order_detail",pk)
+            svc.order_action(row,request.user,action,data=form.cleaned_data)
+        else:
+            svc.order_action(row,request.user,action,request.POST.get("pickup_instructions", ""))
     except svc.Conflict as error:
-        return conflict(request,error,"order_detail",pk)
+        return render(request,"market/order.html",{"order":row,"buyer_side":_buyer_side,"active_side":True,"pickup_visible":not _buyer_side or row.state in {"CONFIRMED","PREPARING","READY","COMPLETED"},"fulfilment_form":FulfilmentForm(initial={"at":row.fulfilment_at,"note":row.fulfilment_note}),"action_error":str(error)},status=409)
     return redirect("order_detail",pk)
 
 
 @buyer_only
 def cow_new(request,pk):
+    svc.release_due_reservations(pk)
     listing = get_object_or_404(public_listings(),pk=pk,category=Category.COW)
     if listing.seller_id == request.user.pk:
         raise PermissionDenied
-    form = CowRequestForm(request.POST or None,initial={"amount":listing.approved.price})
+    profile=getattr(request.user,"profile",None)
+    location=", ".join(dict.fromkeys(filter(None,[getattr(profile,n,"") for n in ("locality","district","state")])))[:100]
+    form = CowRequestForm(request.POST or None,initial={"amount":listing.approved.price,"location":location},map_initial=getattr(profile,"map_point",{}))
     status=200
     if request.method == "POST" and form.is_valid():
         try:
@@ -798,38 +948,75 @@ def cow_new(request,pk):
         "form":form,"button":_("Send request")},status=status)
 
 
+def cow_context(request, row, buyer, **forms_override):
+    active_side = request.user.role == USER and request.session.get("market_mode","BUYER") == ("BUYER" if buyer else "SELLER")
+    now = timezone.now()
+    terminal = row.state in svc.COW_TERMINAL | {CowRequest.State.DISPUTED}
+    inspection_stage = row.state in svc.COW_INSPECTION
+    purchase_stage = row.state == CowRequest.State.PURCHASE
+    place = ", ".join(filter(None,[row.revision.pickup_address,row.revision.pickup_landmark]))
+    # Buyer must not receive the private farm address until the seller shares it.
+    if buyer:
+        place = row.inspection_place or ""
+    inspection_form = InspectionForm(initial={"place":row.inspection_place or place}, map_initial=row.inspection_map_point or ({} if buyer else row.revision.map_point))
+    transport_form = TransportForm(initial={"place":row.transport_place or place,"method":row.transport_method or ("PICKUP" if row.revision.pickup_available else "DELIVERY"),"fee":row.transport_fee},map_initial=row.transport_map_point)
+    transport_form.fields["method"].choices = [(code,label) for code,label in transport_form.fields["method"].choices if (code=="PICKUP" and row.revision.pickup_available) or (code=="DELIVERY" and row.revision.delivery)]
+    context = {"row":row,"buyer_side":buyer,"active_side":active_side,"terminal":terminal,"inspection_stage":inspection_stage,"purchase_stage":purchase_stage,
+        "inspection_future":bool(inspection_stage and row.inspection_accepted and row.inspection_at and row.inspection_at>now),
+        "inspection_waiting_other":bool(inspection_stage and row.inspection_accepted and (row.buyer_inspected if buyer else row.seller_inspected) and not (row.seller_inspected if buyer else row.buyer_inspected)),
+        "purchase_waiting_other":bool(inspection_stage and (row.buyer_agreed if buyer else row.seller_agreed) and not (row.seller_agreed if buyer else row.buyer_agreed)),
+        "transport_future":bool(purchase_stage and row.transport_accepted and row.transport_at and row.transport_at>now),
+        "can_negotiate":row.state in svc.COW_NEGOTIATION and (not row.expires_at or row.expires_at>now) and ((buyer and row.state=="COUNTERED") or (not buyer and row.state=="OPEN")),
+        "can_accept_inspection":bool(inspection_stage and row.inspection_at and row.inspection_at>now and row.inspection_proposer_id and row.inspection_proposer_id!=request.user.pk and not row.inspection_accepted),
+        "can_record_inspection":bool(inspection_stage and row.inspection_accepted and row.inspection_at and row.inspection_at<=now and not (row.buyer_inspected if buyer else row.seller_inspected)),
+        "can_purchase":inspection_stage and row.buyer_inspected and row.seller_inspected and not (row.buyer_agreed if buyer else row.seller_agreed),
+        "can_accept_transport":bool(purchase_stage and not row.transport_accepted and row.transport_at and row.transport_at>now and row.transport_proposer_id and row.transport_proposer_id!=request.user.pk),
+        "can_handover":bool(purchase_stage and row.transport_accepted and row.payment_acknowledged and row.transport_at and row.transport_at<=now and not (row.buyer_confirmed if buyer else row.seller_confirmed)),
+        "can_cancel":not terminal and not (row.payment_reported or row.buyer_confirmed or row.seller_confirmed),
+        "offer_form":OfferForm(initial={"amount":row.amount}),"inspection_form":inspection_form,"reservation_form":ReservationForm(initial={"until":row.reservation_requested_until or now+timedelta(days=3)}),"transport_form":transport_form}
+    context["activity"] = AuditEvent.objects.filter(entity="CowRequest",entity_id=row.pk).order_by("-created_at")[:20]
+    context.update(forms_override)
+    return context
+
+
 @allowed(USER,ADMIN)
 def cow_detail(request,pk):
     row,buyer = access_transaction(request,CowRequest,pk)
-    active_side = request.user.role == USER and request.session.get("market_mode","BUYER") == ("BUYER" if buyer else "SELLER")
-    return render(request,"market/cow_request.html",{"row":row,"buyer_side":buyer,"active_side":active_side,
-        "offer_form":OfferForm(),"inspection_form":InspectionForm(
-            initial={"place":row.inspection_place or ", ".join(filter(None,[row.revision.pickup_address,row.revision.pickup_landmark]))},
-            map_initial=row.inspection_map_point or row.revision.map_point,
-        )})
+    if row.state == "RESERVED" and row.reservation_until and row.reservation_until <= timezone.now():
+        try:
+            svc.cow_action(row,None,"expire",{})
+        except svc.Conflict:
+            pass
+        row.refresh_from_db()
+    return render(request,"market/cow_request.html",cow_context(request,row,buyer))
 
 
 @allowed(USER,verified=True)
 def cow_transition(request,pk,action):
-    row,_buyer_side = access_transaction(request,CowRequest,pk,True)
+    row,buyer = access_transaction(request,CowRequest,pk,True)
+    svc.release_due_reservations(row.listing_id)
+    row.refresh_from_db()
     if action in {"cancel","decline"}:
         return reason_action(request,_("Cancel or decline request"),
             lambda reason:svc.cow_action(row,request.user,action,{"reason":reason}),"cow_detail",pk)
     if request.method != "POST":
         from django.http import HttpResponseNotAllowed
         return HttpResponseNotAllowed(["POST"])
-    if action not in {"counter","inspect","accept","handover"}:
+    allowed_actions = {"counter","inspect","accept","reserve","request_reservation","decline_reservation","release","inspection_accept","inspection_decline","inspected","purchase","transport","transport_accept","payment_report","payment_confirm","handover"}
+    if action not in allowed_actions:
         raise Http404
-    form_class = {"counter":OfferForm,"inspect":InspectionForm}.get(action)
-    form = form_class(request.POST) if form_class else None
+    form_info = {"counter":(OfferForm,"offer_form"),"inspect":(InspectionForm,"inspection_form"),"reserve":(ReservationForm,"reservation_form"),"request_reservation":(ReservationForm,"reservation_form"),"transport":(TransportForm,"transport_form")}.get(action)
+    form = form_info[0](request.POST) if form_info else None
     if form is not None and not form.is_valid():
-        return render(request,"accounts/form.html",{"title":_("Correct the request"),"form":form,"button":_("Submit")},status=422)
+        return render(request,"market/cow_request.html",cow_context(request,row,buyer,**{form_info[1]:form}),status=422)
     if action == "handover" and request.POST.get("acknowledge") != "yes":
-        return conflict(request,_("Confirm inspection, payment arrangements and lawful pickup documentation."),"cow_detail",pk)
+        return render(request,"market/cow_request.html",cow_context(request,row,buyer,action_error=_("Confirm lawful handover and documentation.")),status=409)
     try:
         svc.cow_action(row,request.user,action,form.cleaned_data if form else {})
     except svc.Conflict as error:
-        return conflict(request,error,"cow_detail",pk)
+        row.refresh_from_db()
+        return render(request,"market/cow_request.html",cow_context(request,row,buyer,action_error=str(error),**({form_info[1]:form} if form else {})),status=409)
+    messages.success(request,_("Transaction updated."))
     return redirect("cow_detail",pk)
 
 
@@ -865,7 +1052,7 @@ def rating_new(request,kind,pk):
 @require_POST
 @buyer_only
 def start_conversation(request,pk):
-    listing = get_object_or_404(public_listings(),pk=pk)
+    listing = get_object_or_404(public_listings(include_reserved=True),pk=pk)
     if listing.seller_id == request.user.pk:
         raise PermissionDenied
     thread,_created = Conversation.objects.get_or_create(listing=listing,buyer=request.user,seller=listing.seller)
@@ -966,7 +1153,7 @@ def notices_read(request):
 def report(request,kind,pk=None):
     actor = request.user
     if kind == "listing":
-        listing = public_listings().filter(pk=pk).first()
+        listing = public_listings(include_reserved=True).filter(pk=pk).first()
         if not listing and actor.role==REVIEWER:
             listing = Listing.objects.filter(pk=pk,current__reviews__assignee=actor).first()
         if not listing:
@@ -1209,11 +1396,13 @@ def admin_transactions(request,kind):
         rows = Conversation.objects.select_related("buyer", "seller", "listing__current").order_by("-updated_at")
         return render(request, "market/admin_inquiries.html", {"page": page_for(request, rows)})
     if kind=="orders":
-        return render(request,"market/history.html",{"title":_("All orders"),
-            "orders":page_for(request,Order.objects.order_by("-pk"))})
+        rows, choice, tabs = history_filter(request, Order.objects.all(), [Order.State.PENDING, Order.State.CONFIRMED, Order.State.PREPARING, Order.State.READY, Order.State.DISPATCHED])
+        return render(request,"market/history.html",{"title":_("All orders"), "history_kind":"order", "history_status":choice, "history_tabs":tabs,
+            "orders":page_for(request,rows.order_by("-pk"))})
     if kind=="requests":
-        return render(request,"market/history.html",{"title":_("All cow requests"),
-            "cow_rows":page_for(request,CowRequest.objects.select_related("revision").order_by("-pk"))})
+        rows, choice, tabs = history_filter(request, CowRequest.objects.all(), [CowRequest.State.OPEN, CowRequest.State.COUNTERED, CowRequest.State.AGREED, CowRequest.State.RESERVED, CowRequest.State.PURCHASE])
+        return render(request,"market/history.html",{"title":_("All cow requests"), "history_kind":"cow", "history_status":choice, "history_tabs":tabs,
+            "cow_rows":page_for(request,rows.select_related("revision").order_by("-pk"))})
     raise Http404
 
 
@@ -1321,7 +1510,7 @@ def health(request):
 @rate_limit("search-suggestions",60,60)
 def search_suggestions(request):
     term=request.GET.get("q","").strip()[:80]
-    rows=public_listings().filter(approved__title__icontains=term).order_by("-created_at")[:6] if len(term)>=2 else []
+    rows=public_listings(include_reserved=True).filter(Q(approved__title__icontains=term)|Q(approved__cow__breed__icontains=term)|Q(approved__locality__icontains=term)|Q(approved__district__icontains=term)|Q(approved__equipment__brand__icontains=term)|Q(approved__dairy__product_type__icontains=term)).order_by("-created_at")[:6] if len(term)>=2 else []
     return JsonResponse({"results":[{"title":row.approved.title,"url":reverse("listing_detail",args=[row.pk])} for row in rows]})
 
 
@@ -1330,7 +1519,7 @@ def seller_store(request,pk):
         user_id=pk,user__is_active=True,user__role=USER,state="VERIFIED")
     if not email_is_eligible(seller.user):
         raise Http404
-    listings = public_listings().filter(seller=seller.user).order_by("-created_at")
+    listings = public_listings(include_reserved=True).filter(seller=seller.user).order_by("-created_at")
     ratings = Rating.objects.filter(listing__seller=seller.user,published=True).select_related("listing__current").order_by("-pk")
     summary = ratings.aggregate(average=Avg("stars"),count=Count("pk"))
     return render(request,"market/seller_store.html",{"seller":seller,"page":page_for(request,listings),

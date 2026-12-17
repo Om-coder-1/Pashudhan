@@ -1,0 +1,15 @@
+Commerce release verification
+
+Server-side suite:
+python manage.py test accounts market.tests market.test_release_ui market.test_studio market.test_listing_redesign market.test_ui_refresh market.test_commerce --noinput
+Ran 69 tests in 44.163s
+OK
+System check identified no issues (0 silenced).
+
+Targeted commerce suite: 4 tests passed (included in the 69 above).
+Migration 0019 and 0020 applied successfully on packaged database copy.
+SQLite integrity_check: ok. foreign_key_check: no violations.
+Baseline counts preserved: 3 users, 1 listing, 1 revision, 5 listing images, 0 cow requests and 0 orders. Test fixtures not included.
+
+Browser suite: NOT PASSED / environment blocked. Default Playwright binary absent; retry with system Chromium hit ERR_BLOCKED_BY_ADMINISTRATOR on local server. Intercepted navigation also blocked. No live browser end-to-end result claimed.
+Dependency download was unavailable; Django runtime recovered from previous source archive for testing only.

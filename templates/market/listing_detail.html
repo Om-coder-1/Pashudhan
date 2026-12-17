@@ -11,7 +11,7 @@
 {% if listing.category != "COW" %}<p>{{ listing.inventory.available_units }} {% trans "selling units" %}{% if listing.total_available %} ({{ listing.total_available }}){% endif %}</p>{% endif %}<p class="value">₹{{ revision.price|floatformat:"-2"|intcomma }}{% if revision.selling_unit %} / {{ revision.selling_unit }}{% endif %}</p>
 {% if revision.content_language != request.LANGUAGE_CODE %}<p class="muted">{% trans "Seller description language" %} · {{ revision.get_content_language_display }}</p>{% endif %}
 {% if revision.seller_note %}<p><strong>{% trans "Seller note" %}</strong>: {{ revision.seller_note }}</p>{% endif %}{% if listing.inventory.available_until %}<p>{% trans "Confirmed marketplace availability ends" %}: {{ listing.inventory.available_until }}</p>{% endif %}<p lang="{{ revision.content_language }}">{{ revision.description|linebreaksbr }}</p><p>{{ revision.availability }}</p>
-{% if listing.category != 'COW' %}<p>{% if revision.pickup_available %}{% trans "Pickup available" %}{% endif %}{% if revision.delivery %} · {% trans "Local delivery available" %}{% if revision.service_area %} · {{ revision.service_area }}{% endif %}{% endif %}</p>{% endif %}
+{% if listing.category != 'COW' %}<p>{% if revision.pickup_available %}{% trans "Pickup available" %}{% endif %}{% if revision.delivery %} · {% trans "Local delivery available" %}{% if revision.service_area %} · {{ revision.service_area }}{% endif %} · {% trans "Delivery fee" %}: ₹{{ revision.delivery_fee }} · {{ revision.delivery_districts }}{% endif %}</p>{% endif %}
 {% if not private %}
   <p><a class="underlined" href="{% url 'seller_store' listing.seller_id %}">{% trans "View seller profile" %}</a></p>
   {% include "market/map_view.html" with point=revision.approximate_point approximate=True %}
@@ -19,9 +19,9 @@
   {% else %}<p class="muted">{% trans "Pay at pickup or on delivery where available." %}</p>{% endif %}
   <div class="actions">
   {% if market_user and active_mode == 'BUYER' %}
-  {% if not owner %}{% if listing.category == 'COW' %}<a class="button" href="{% url 'cow_new' listing.pk %}">{% trans "Request inspection" %}</a>
+  {% if not owner %}{% if listing.category == 'COW' %}{% if listing.state == 'RESERVED' %}<p class="status">{% trans "Currently reserved — purchase unavailable" %}</p>{% else %}<a class="button" href="{% url 'cow_new' listing.pk %}">{% trans "Make offer / request inspection" %}</a>{% endif %}
   <form method="post" action="{% url 'compare_change' listing.pk %}">{% csrf_token %}<button class="button button-outline">{% trans "Add or remove comparison" %}</button></form>
-  {% else %}<form class="line-form" method="post" action="{% url 'cart_change' listing.pk %}">{% csrf_token %}<label for="listing-qty">{% trans "Quantity" %}</label><input id="listing-qty" name="quantity" type="number" min="1" value="{% if listing.category == 'DAIRY' %}{{ revision.dairy.min_order }}{% else %}1{% endif %}" required><button class="button">{% trans "Add to cart" %}</button></form>{% endif %}
+  {% else %}<form class="line-form" method="post" action="{% url 'cart_change' listing.pk %}">{% csrf_token %}<label for="listing-qty">{% trans "Quantity" %}</label><input id="listing-qty" name="quantity" type="number" min="1" value="{% if listing.category == 'DAIRY' %}{{ revision.dairy.min_order }}{% else %}1{% endif %}" required><button class="button">{% trans "Add to cart" %}</button><button class="button button-outline" name="buy_now" value="1">{% trans "Buy now" %}</button></form>{% endif %}
   <form method="post" action="{% url 'start_conversation' listing.pk %}">{% csrf_token %}<button class="button button-outline">{% trans "Message seller" %}</button></form>{% endif %}
   <form method="post" action="{% url 'favorite_toggle' listing.pk %}">{% csrf_token %}<button class="button button-outline">{% if favorite %}{% trans "Remove favourite" %}{% else %}{% trans "Save favourite" %}{% endif %}</button></form>
   {% elif not user.is_authenticated %}<a class="button" href="{% url 'login' %}?next={{ request.path|urlencode }}">{% trans "Sign in to buy" %}</a>

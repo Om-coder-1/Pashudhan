@@ -14,7 +14,8 @@ class ChoiceCards(forms.RadioSelect):
 
 
 def cards(label, choices, required=True):
-    return forms.ChoiceField(label=label, choices=[("", _("Choose an answer")), *choices], required=required, widget=ChoiceCards)
+    compact = len(choices) <= 6 and required
+    return forms.ChoiceField(label=label, choices=list(choices) if compact else [("", _("Choose an answer")), *choices], required=required, widget=ChoiceCards if compact else forms.Select)
 
 
 class ListingForm(MapFormMixin, forms.ModelForm):
@@ -28,7 +29,7 @@ class ListingForm(MapFormMixin, forms.ModelForm):
 
     class Meta:
         model = Revision
-        fields = ("price", "state", "district", "locality", "map_pin", "pickup_address", "pickup_landmark", "seller_note", "consent", "geocoded_address", "gps_accuracy")
+        fields = ("price", "state", "district", "locality", "map_pin", "pickup_address", "pickup_landmark", "seller_note", "consent", "geocoded_address", "gps_accuracy", "delivery_fee", "delivery_districts", "service_area")
         widgets = {"geocoded_address": forms.HiddenInput, "gps_accuracy": forms.HiddenInput, "seller_note": forms.Textarea(attrs={"rows":2,"maxlength":150})}
         labels = {"seller_note": _("Additional note (optional, 150 characters)"), "price": _("Selling price (INR)"), "locality": _("Village or town")}
 
@@ -36,6 +37,18 @@ class ListingForm(MapFormMixin, forms.ModelForm):
         super().__init__(*args, **kwargs)
         from .forms import PhotosField, MultiFileInput
         self.category, self.source, self.draft = category, source, draft
+        for name in ("delivery_fee","delivery_districts","service_area"):
+            self.fields[name].required = False
+        self.fields["delivery_fee"].min_value = 0
+        self.fields["delivery_fee"].widget.attrs.update(min=0,step="0.01")
+        self.fields["delivery_fee"].label = _("Local delivery fee (₹ per seller order)")
+        self.fields["delivery_districts"].help_text = _("Comma-separated district names in the listing state. Leave blank to deliver in your own district only.")
+        self.fields["service_area"].label = _("Delivery area, lead time or transport conditions (optional)")
+        if category == "COW":
+            self.fields["fulfilment"].label = _("Handover options")
+            self.fields["fulfilment"].choices = [("PICKUP",_("Buyer-arranged pickup")),("DELIVERY",_("Seller-arranged transport")),("BOTH",_("Either option"))]
+            self.fields["delivery_fee"].widget = forms.HiddenInput()
+            self.fields["delivery_districts"].widget = forms.HiddenInput()
         self.existing_photos = list(draft.images.all()) if draft else list(source.images.all()) if source else []
         chosen=self.data.get("cover") if self.is_bound else self.initial.get("cover")
         self.existing_photos.sort(key=lambda p: (str(p.pk)!=chosen) if chosen else (p.angle not in {"LEFT","RIGHT"}) if category=="COW" else False)
@@ -50,7 +63,7 @@ class ListingForm(MapFormMixin, forms.ModelForm):
                 self.fields["photo_"+slot] = PhotosField(required=False, label=label, widget=forms.FileInput(attrs={"accept":"image/jpeg,image/png,image/webp"}))
                 self.fields["remove_"+slot] = forms.BooleanField(required=False)
                 self.fields["assign_"+slot] = forms.ChoiceField(label=_("Use an existing photograph"), required=False, choices=[("", _("Keep current photograph"))]+[(str(p.pk), _("Photograph %(number)s") % {"number":i}) for i,p in enumerate(self.existing_photos,1)])
-                self.photo_cards.append({"angle":slot,"field":self["photo_"+slot],"remove":self["remove_"+slot],"assign":self["assign_"+slot],"existing":next((p for p in self.existing_photos if getattr(p,"slot",p.angle)==slot),None)})
+                self.photo_cards.append({"angle":slot,"guide":"img/guide-"+slot+".webp","field":self["photo_"+slot],"remove":self["remove_"+slot],"assign":self["assign_"+slot],"existing":next((p for p in self.existing_photos if getattr(p,"slot",p.angle)==slot),None)})
         elif source and source.listing.approved_id:
             self.fields["quantity"].required = False
         self.fields["price"].widget.attrs.update(inputmode="decimal", min=1000 if category == "COW" else "0.01")
@@ -67,6 +80,17 @@ class ListingForm(MapFormMixin, forms.ModelForm):
         data["retained_photos"] = self.existing_photos
         data["delivery"] = data.get("fulfilment") in ("DELIVERY", "BOTH")
         data["pickup_available"] = data.get("fulfilment") in ("PICKUP", "BOTH")
+        if data.get("delivery_fee") is None:
+            data["delivery_fee"] = self.source.delivery_fee if self.source and "delivery_fee" not in self.data else 0
+        if data["delivery_fee"] < 0:
+            self.add_error("delivery_fee", _("Delivery fee cannot be negative."))
+        if self.category == "COW" or not data["delivery"]:
+            data["delivery_fee"] = 0
+            data["delivery_districts"] = ""
+        elif not data.get("delivery_districts"):
+            data["delivery_districts"] = (self.source.delivery_districts if self.source and "delivery_districts" not in self.data and self.source.state == data.get("state") else "") or data.get("district", "")
+        if not data["delivery"]:
+            data["service_area"] = ""
         if self.draft:
             from .drafts import photo_errors
             if self.category=="COW":
@@ -183,4 +207,4 @@ def listing_sections(base, detail, category):
     identity = {"COW":("animal","breed"),"DAIRY":("product_code","product_type","packaged"),"EQUIPMENT":("equipment_code","equipment_type",)}[category]
     essentials = [name for name in detail.fields if name not in identity and name not in detail.optional]
     common = [name for name in ("price","quantity","fulfilment") if name in base.fields]
-    return [("identity", _("What are you selling?"), [detail[n] for n in identity]), ("details", _("Tell us about it"), [detail[n] for n in essentials]), ("price-location", _("Price and location"), [base[n] for n in common]), ("preview", _("Check your listing"), [base[n] for n in ("seller_note","regenerate","consent") if n in base.fields])]
+    return [("identity", _("Product details"), [detail[n] for n in (*identity, *essentials)]), ("details", _("Photographs"), []), ("price-location", _("Price and location"), [base[n] for n in common]), ("preview", _("Check your listing"), [base[n] for n in ("seller_note","regenerate","consent") if n in base.fields])]

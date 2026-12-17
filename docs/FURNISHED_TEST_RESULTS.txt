@@ -1,0 +1,52 @@
+PASHUDHAN FURNISHED RELEASE — verification
+
+Ran 65 tests in 24.232s
+
+OK
+Destroying test database for alias 'default'...
+Found 65 test(s).
+System check identified no issues (0 silenced).
+
+System check identified no issues (0 silenced).
+
+1 static file copied to '/tmp/pash-release-static', 32 unmodified, 94 post-processed.
+
+cow 1440 PASS
+cow 1024 PASS
+cow 768 PASS
+cow 390 PASS
+cow 360 PASS
+cow 320 PASS
+dairy 1440 PASS
+dairy 1024 PASS
+dairy 768 PASS
+dairy 390 PASS
+dairy 360 PASS
+dairy 320 PASS
+equipment 1440 PASS
+equipment 1024 PASS
+equipment 768 PASS
+equipment 390 PASS
+equipment 360 PASS
+equipment 320 PASS
+buyer 1440 PASS
+buyer 390 PASS
+reviewer 1440 PASS
+reviewer 390 PASS
+home 1440 PASS
+home 390 PASS
+seller 1440 PASS
+seller 390 PASS
+catalog 1440 PASS
+catalog 390 PASS
+admin 1440 PASS
+admin 390 PASS
+login 1440 PASS
+login 390 PASS
+cart 1440 PASS
+cart 390 PASS
+addresses 1440 PASS
+addresses 390 PASS
+JS errors: []
+
+Live-server browser suite: blocked before workflow execution by environment policy (net::ERR_BLOCKED_BY_ADMINISTRATOR).

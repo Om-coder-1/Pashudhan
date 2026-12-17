@@ -171,8 +171,8 @@ def accept_invite(request, raw):
                 or user.listings.exclude(state__in=["DRAFT","SOLD","WITHDRAWN","EXPIRED","REJECTED"]).exists()
                 or Order.objects.filter(buyer=user).exclude(state__in=["COMPLETED","CANCELLED","EXPIRED","REJECTED"]).exists()
                 or Order.objects.filter(seller=user).exclude(state__in=["COMPLETED","CANCELLED","EXPIRED","REJECTED"]).exists()
-                or CowRequest.objects.filter(buyer=user).filter(state__in=["OPEN","COUNTERED","RESERVED","DISPUTED"]).exists()
-                or CowRequest.objects.filter(seller=user).filter(state__in=["OPEN","COUNTERED","RESERVED","DISPUTED"]).exists()
+                or CowRequest.objects.filter(buyer=user).filter(state__in=["OPEN","COUNTERED","AGREED","RESERVED","PURCHASE","DISPUTED"]).exists()
+                or CowRequest.objects.filter(seller=user).filter(state__in=["OPEN","COUNTERED","AGREED","RESERVED","PURCHASE","DISPUTED"]).exists()
             )
             if has_conflict or (row.user_id and user.pk != row.user_id):
                 form.add_error(None, _("This account is currently ineligible for reviewer appointment."))

@@ -1,0 +1,29 @@
+Django system check: PASS
+Migration check: No changes detected
+Backend: 62 tests passed (23.530s)
+Browser (offline Chromium, external lookups mocked):
+cow 1440 PASS
+cow 1024 PASS
+cow 768 PASS
+cow 390 PASS
+cow 360 PASS
+cow 320 PASS
+dairy 1440 PASS
+dairy 1024 PASS
+dairy 768 PASS
+dairy 390 PASS
+dairy 360 PASS
+dairy 320 PASS
+equipment 1440 PASS
+equipment 1024 PASS
+equipment 768 PASS
+equipment 390 PASS
+equipment 360 PASS
+equipment 320 PASS
+buyer 1440 PASS
+buyer 390 PASS
+reviewer 1440 PASS
+reviewer 390 PASS
+home 1440 PASS
+home 390 PASS
+JS errors: []

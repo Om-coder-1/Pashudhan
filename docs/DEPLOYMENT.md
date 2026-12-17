@@ -37,3 +37,23 @@ Email confirmation is off by default. To enable the one-time token flow, set `RE
 ## Live updates
 
 Visible marketplace pages use same-origin GET requests about every eight seconds. Keep authenticated HTML and notification responses out of shared caches. Configure production SMTP for reviewer invitations, email verification and password recovery. SQLite suits a single-server installation. For concurrent production workloads, configure the PostgreSQL settings in `.env.example` and keep media in durable storage.
+
+## Final release container option (Linux)
+
+The supplied Dockerfile runs the application under a non-root account with Gunicorn. It excludes the development database, existing media and private environment files from the image. The container is intended to run behind a trusted HTTPS reverse proxy; it is not a substitute for TLS termination.
+
+1. Copy `.env.production.example` to a private `.env.production`. Replace the example hostname, set a unique high-entropy secret (for example, generate one with `python -c "import secrets; print(secrets.token_urlsafe(64))"`), and supply valid SMTP details. Keep email verification enabled for launch. Choose a persistent database and media storage. Set `TRUST_HTTPS_PROXY=1` only when the proxy sanitizes forwarding headers; use the correct `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS`.
+2. Build the image and create a durable named volume. The default uses SQLite; prefer PostgreSQL for multiple instances or substantial concurrent traffic.
+
+```bash
+docker build -t pashudhan:release .
+docker volume create pashudhan-data
+docker run --rm --env-file .env.production -v pashudhan-data:/data pashudhan:release python manage.py migrate
+docker run --rm -it --env-file .env.production -v pashudhan-data:/data pashudhan:release python manage.py bootstrap_admin
+docker run --rm --env-file .env.production -v pashudhan-data:/data pashudhan:release python manage.py check --deploy --fail-level WARNING
+docker run -d --name pashudhan --restart unless-stopped --env-file .env.production -v pashudhan-data:/data -p 127.0.0.1:8000:8000 pashudhan:release
+```
+
+3. Configure the HTTPS reverse proxy to reach the loopback port; test `/health/` via the real HTTPS hostname, review headers, and verify SMTP and browser permissions. Back up the persistent volume and database before updates. Do not place private media under a public static file server: retain Django's permission-checked media routes. If deploying to a managed platform, mount persistent media and configure its PostgreSQL connection and HTTPS proxy settings instead.
+
+The Dockerfile and instructions are supplied as deployment scaffolding, not an executed deployment. Docker image building, actual SMTP, real map providers, TLS and production load testing were not available in the release environment. Verify dependency installation and perform staging acceptance before public launch.

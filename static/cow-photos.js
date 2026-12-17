@@ -1,7 +1,8 @@
 (() => {
  const cards = [...document.querySelectorAll('.cow-photo-card')];
  const progress = document.querySelector('[data-photo-progress]');
- if (!progress) return;
+ if (!progress || !cards.length) return;
+ cards.forEach(card=>card.classList.add("photo-enhanced"));
  const refresh = () => {
   const count = cards.slice(0,4).filter(c => !c.querySelector('[data-preview]').hidden && !c.querySelector('input[type=checkbox]').checked).length;
   progress.textContent = count === 4 ? gettext('All 4 required photos added') : interpolate(gettext('%s of 4 required photos added'), [count]);
@@ -14,8 +15,9 @@
   }
  });
  cards.forEach(card => {
+  const removeButton=card.querySelector('[data-remove]');
   const input = card.querySelector('input[type=file]'), remove = card.querySelector('input[type=checkbox]'), preview = card.querySelector('[data-preview]'), done = card.querySelector('[data-complete]');
-  card.querySelector('[data-remove]')?.addEventListener('click',()=>{remove.checked=true;remove.dispatchEvent(new Event('change'));preview.hidden=true;refresh();});
+  card.querySelector('[data-remove]')?.addEventListener('click',()=>{remove.checked=true;remove.dispatchEvent(new Event('change',{bubbles:true}));preview.hidden=true;done.hidden=true;removeButton.hidden=true;refresh();});
   card.querySelectorAll('[data-gallery],[data-camera]').forEach(button => button.addEventListener('click', () => {
    if (button.hasAttribute('data-camera')) input.setAttribute('capture','environment'); else input.removeAttribute('capture');
    input.click();
@@ -30,7 +32,7 @@
     hashes.set(input,hash);
    }
    if (preview.dataset.objectUrl) URL.revokeObjectURL(preview.dataset.objectUrl);
-   preview.src = preview.dataset.objectUrl = URL.createObjectURL(file); preview.hidden=false;done.hidden=false;remove.checked=false;refresh();
+   preview.src = preview.dataset.objectUrl = URL.createObjectURL(file); preview.hidden=false;done.hidden=false;removeButton.hidden=false;remove.checked=false;refresh();
   });
   remove.addEventListener('change',()=>{if(remove.checked){input.value='';input.setCustomValidity('');hashes.delete(input);}done.hidden=remove.checked || preview.hidden;refresh();});
  });

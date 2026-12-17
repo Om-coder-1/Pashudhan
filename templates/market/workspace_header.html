@@ -1,0 +1,12 @@
+{% load i18n %}
+<header class="workspace-header"><div class="workspace-topbar">
+  <a class="brand workspace-brand" href="{% url 'dashboard' %}"><span class="brand-mark"><svg class="icon"><use href="#i-leaf"/></svg></span><span>Pashudhan<span class="brand-sub">{{ workspace.role }}</span></span></a>
+  <a class="return-home" aria-label="{% trans 'Return to homepage' %}" href="{% url 'home' %}"><svg class="icon"><use href="#i-arrow"/></svg><span>{% trans "Return to homepage" %}</span></a>
+  <div class="workspace-top-actions">
+    {% if market_user %}<form class="mode-switch" method="post" action="{% url 'switch_mode' %}" aria-label="{% trans 'Switch mode' %}">{% csrf_token %}<button name="mode" value="BUYER" aria-pressed="{% if active_mode == 'BUYER' %}true{% else %}false{% endif %}">{% trans "Buyer" %}</button><button name="mode" value="SELLER" aria-pressed="{% if active_mode == 'SELLER' %}true{% else %}false{% endif %}">{% trans "Seller" %}</button></form>{% endif %}
+    {% get_current_language as current_language %}{% get_available_languages as languages %}
+    <details class="language-menu"><summary aria-label="{% trans 'Language' %}"><svg class="icon"><use href="#i-globe"/></svg>{{ current_language|upper }}<span class="chevron"></span></summary><form action="{% url 'language' %}" method="post">{% csrf_token %}<input type="hidden" name="next" value="{{ language_next|default:request.get_full_path }}">{% for code,label in languages %}<button type="submit" name="language" value="{{ code }}"{% if current_language == code %} aria-current="true"{% endif %}>{{ label }}</button>{% endfor %}</form></details>
+    <a class="icon-button notice-link" data-live-notices="{% url 'notices_unread' %}" href="{% url 'notifications' %}" aria-label="{% trans 'Notifications' %}"><svg class="icon"><use href="#i-bell"/></svg><span aria-live="polite"{% if not unread_count %} hidden{% endif %}>{{ unread_count|default_if_none:"0" }}</span></a>
+    <details class="account-popover language-menu"><summary aria-label="{% trans 'Account' %}"><span class="avatar"><svg class="icon"><use href="#i-user"/></svg></span><span class="account-name">{{ user.get_full_name|default:user.email }}</span><span class="chevron"></span></summary><div>{% for item in workspace.account.links %}<a href="{{ item.url }}">{{ item.label }}</a>{% endfor %}<a href="{% url 'cases' %}">{% trans "My support cases" %}</a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">{% trans "Sign out" %}</button></form></div></details>
+  </div>
+</div></header>

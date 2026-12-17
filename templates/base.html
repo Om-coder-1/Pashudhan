@@ -7,18 +7,24 @@
   <meta name="theme-color" content="#173d2d">
   <title>{% block title %}Pashudhan{% endblock %}</title>
   <link rel="icon" type="image/svg+xml" href="{% static 'img/mark.svg' %}">
-  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}?v=2">
+  <link rel="stylesheet" href="{% static 'css/marketplace.css' %}?v=2">
+  {% block page_styles %}{% endblock %}
+  <link rel="stylesheet" href="{% static 'css/release.css' %}?v=3">
+  <link rel="stylesheet" href="{% static 'css/commerce.css' %}?v=2">
+  <link rel="stylesheet" href="{% static 'css/polish.css' %}?v=20261217-2">
+  <script defer src="{% static 'js/polish.js' %}?v=20261217-2"></script>
   <script defer src="{% url 'javascript_catalog' %}"></script>
-  <script defer src="{% static 'js/site.js' %}"></script>
+  <script defer src="{% static 'js/site.js' %}?v=3"></script>
   <script defer src="{% static 'js/live.js' %}"></script>
   <link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">
   <script defer src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
-  <script defer src="{% static 'js/location-map.js' %}"></script>
+  <script defer src="{% static 'js/location-map.js' %}?v=2"></script>
 </head>
-<body data-live-user="{{ user.pk|default:0 }}" data-live-mode="{{ active_mode }}">
+<body class="{% if workspace %}workspace-body{% else %}public-body{% endif %}"  {% block body_attributes %}{% endblock %} data-live-user="{{ user.pk|default:0 }}" data-live-mode="{{ active_mode }}">
 {% include "icons.html" %}
 <a class="skip" href="#content">{% trans "Skip to content" %}</a>
-<header class="site-header">
+{% if workspace %}{% include "market/workspace_header.html" %}{% else %}<header class="site-header">
   <div class="wrap nav-row">
     <a class="brand" href="{% url 'home' %}"><span class="brand-mark"><svg class="icon"><use href="#i-leaf"/></svg></span><span>Pashudhan<span class="brand-sub">{% trans "AGRICULTURAL MARKETPLACE" %}</span></span></a>
     <button class="menu-button icon-button" type="button" data-menu aria-expanded="false" aria-controls="primary-navigation" aria-label="{% trans 'Toggle navigation' %}"><svg class="icon"><use href="#i-menu"/></svg></button>
@@ -28,7 +34,7 @@
       <a href="{% url 'category' 'dairy' %}" {% if slug == 'dairy' %}aria-current="page"{% endif %}>{% trans "Dairy" %}</a>
       <a href="{% url 'category' 'equipment' %}" {% if slug == 'equipment' %}aria-current="page"{% endif %}>{% trans "Equipment" %}</a>
       <a href="{% url 'info' 'help' %}">{% trans "Help" %}</a>
-      <a href="{% url 'staff_access' %}">{% trans "Staff access" %}</a>
+      
     </nav>
     <div class="nav-actions">
       {% get_current_language as current_language %}{% get_available_languages as languages %}
@@ -47,19 +53,19 @@
       {% endif %}
     </div>
   </div>
-</header>
+</header>{% endif %}
 {% if not request.META.HTTP_X_PASHUDHAN_LIVE %}{% if messages %}<div class="wrap flash-wrap" role="status">{% for message in messages %}<p class="flash {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}{% endif %}
 {% if workspace %}<div class="workspace-layout">{% include "market/sidebar.html" %}{% endif %}
 <main id="content" tabindex="-1">{% block content %}{% endblock %}</main>
 {% if workspace %}</div>{% endif %}
-<footer class="site-footer"><div class="wrap">
+{% if not workspace %}<footer class="site-footer"><div class="wrap">
   <div class="footer-grid">
     <div><a class="brand footer-brand" href="{% url 'home' %}"><span class="brand-mark"><svg class="icon"><use href="#i-leaf"/></svg></span><span>Pashudhan</span></a><p>{% trans "An independent marketplace for India’s farming and dairy community." %}</p></div>
     <div><h2>{% trans "Marketplace" %}</h2><a href="{% url 'category' 'cows' %}">{% trans "Cows" %}</a><a href="{% url 'category' 'dairy' %}">{% trans "Dairy products" %}</a><a href="{% url 'category' 'equipment' %}">{% trans "Farm equipment" %}</a></div>
     <div><h2>{% trans "Pashudhan" %}</h2><a href="{% url 'info' 'about' %}">{% trans "About us" %}</a><a href="{% url 'info' 'help' %}">{% trans "Help centre" %}</a><a href="{% url 'info' 'contact' %}">{% trans "Contact and support" %}</a></div>
     <div><h2>{% trans "Policies" %}</h2><a href="{% url 'info' 'terms' %}">{% trans "Terms of use" %}</a><a href="{% url 'info' 'privacy' %}">{% trans "Privacy policy" %}</a><a href="{% url 'info' 'policies' %}">{% trans "Marketplace policies" %}</a></div>
   </div>
-  <div class="footer-bottom"><span>© {% now "Y" %} Pashudhan</span><span><a href="{% url 'reviewer_login' %}">{% trans "Reviewer sign in" %}</a> · <a href="{% url 'admin_login' %}">{% trans "Administrator sign in" %}</a></span></div>
-</div></footer>
+  <div class="footer-bottom"><span>© {% now "Y" %} Pashudhan</span><span><a href="{% url 'staff_access' %}">{% trans "Staff access" %}</a> · <a href="{% url 'reviewer_login' %}">{% trans "Reviewer sign in" %}</a> · <a href="{% url 'admin_login' %}">{% trans "Administrator sign in" %}</a></span></div>
+</div></footer>{% endif %}
 </body>
 </html>

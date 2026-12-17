@@ -1001,3 +1001,167 @@ msgstr "पीछे"
 
 msgid "Show the rear clearly from a safe distance."
 msgstr "सुरक्षित दूरी से पीछे का हिस्सा साफ दिखाएं।"
+
+msgid "Return to homepage"
+msgstr "मुखपृष्ठ पर लौटें"
+
+msgid "Switch mode"
+msgstr "मोड बदलें"
+
+msgid "Manage your listings, offers and orders in one place."
+msgstr "अपनी लिस्टिंग, प्रस्ताव और ऑर्डर एक ही जगह प्रबंधित करें।"
+
+msgid "Choose a listing category"
+msgstr "लिस्टिंग की श्रेणी चुनें"
+
+msgid "Choose what you want to sell."
+msgstr "आप क्या बेचना चाहते हैं, चुनें।"
+
+msgid "Manage your published listings and drafts."
+msgstr "प्रकाशित लिस्टिंग और ड्राफ्ट प्रबंधित करें।"
+
+msgid "Recent listings"
+msgstr "हाल की लिस्टिंग"
+
+msgid "Under review"
+msgstr "समीक्षा में"
+
+msgid "New offers"
+msgstr "नए प्रस्ताव"
+
+msgid "Pending orders"
+msgstr "लंबित ऑर्डर"
+
+msgid "Completed transactions"
+msgstr "पूर्ण लेनदेन"
+
+msgid "Reviewed listing"
+msgstr "समीक्षित लिस्टिंग"
+
+msgid "Create an account"
+msgstr "खाता बनाएं"
+
+msgid "List or browse"
+msgstr "लिस्टिंग बनाएं या देखें"
+
+msgid "Connect"
+msgstr "संपर्क करें"
+
+msgid "Trade safely"
+msgstr "सुरक्षित व्यापार करें"
+
+msgid "Product details"
+msgstr "उत्पाद का विवरण"
+
+msgid "Illustrative reference view"
+msgstr "उदाहरण चित्र"
+
+msgid "Example view"
+msgstr "उदाहरण"
+
+msgid "Browse cows, dairy products and farm equipment."
+msgstr "गायें, डेयरी उत्पाद और कृषि उपकरण देखें।"
+
+msgid "Needs attention"
+msgstr "ध्यान आवश्यक"
+
+msgid "Unsaved changes"
+msgstr "बदलाव सहेजे नहीं गए"
+
+msgid "Draft saved"
+msgstr "ड्राफ्ट सहेजा गया"
+
+msgid "Live listing preview"
+msgstr "लिस्टिंग का लाइव पूर्वावलोकन"
+
+msgid "Your photo will appear here"
+msgstr "आपकी फोटो यहाँ दिखाई देगी"
+
+msgid "Your product photograph"
+msgstr "आपके उत्पाद की फोटो"
+
+msgid ""
+"This is a draft preview. The final description is generated from your "
+"answers."
+msgstr "यह मसौदे का पूर्वावलोकन है। अंतिम विवरण आपके उत्तरों से बनेगा।"
+
+msgid "Farm or pickup location"
+msgstr "फार्म या पिकअप का स्थान"
+
+msgid "Use profile location"
+msgstr "प्रोफ़ाइल का स्थान उपयोग करें"
+
+msgid "Choose a saved address"
+msgstr "सहेजा हुआ पता चुनें"
+
+msgid "Confirm or edit address"
+msgstr "पते की पुष्टि करें या बदलें"
+
+msgid "Save this as my default farm location"
+msgstr "इसे मेरा डिफ़ॉल्ट फार्म स्थान बनाएं"
+
+msgid "Use my current location"
+msgstr "मेरे वर्तमान स्थान का उपयोग करें"
+
+msgid "Search breeds"
+msgstr "नस्ल खोजें"
+
+msgid "Review centre"
+msgstr "समीक्षा केंद्र"
+
+msgid "Search listings"
+msgstr "लिस्टिंग खोजें"
+
+msgid "Clear filters"
+msgstr "फ़िल्टर हटाएं"
+
+msgid "Title, district or seller email"
+msgstr "शीर्षक, जिला या विक्रेता का ईमेल"
+
+msgid "Correction decisions"
+msgstr "सुधार के निर्णय"
+
+msgid "Open task"
+msgstr "कार्य खोलें"
+
+msgid "Unassigned"
+msgstr "असाइन नहीं किया गया"
+
+msgid "Corrections requested"
+msgstr "सुधार का अनुरोध"
+
+msgid "Active orders"
+msgstr "सक्रिय ऑर्डर"
+
+msgid "Active cattle requests"
+msgstr "सक्रिय पशु अनुरोध"
+
+msgid "Recently added listings"
+msgstr "हाल में जोड़ी गई लिस्टिंग"
+
+msgid "No published listings are available yet."
+msgstr "अभी कोई प्रकाशित लिस्टिंग उपलब्ध नहीं है।"
+
+msgid "Near my saved location"
+msgstr "मेरे सहेजे हुए स्थान के पास"
+
+msgid "Approximate radius (km)"
+msgstr "अनुमानित दूरी (किमी)"
+
+msgid "Only listings with a saved map location are included."
+msgstr "केवल मानचित्र स्थान वाली लिस्टिंग शामिल हैं।"
+
+msgid "Save a map location in your profile to enable nearby search."
+msgstr "आसपास खोजने के लिए प्रोफ़ाइल में मानचित्र स्थान सहेजें।"
+
+msgid "Saving details…"
+msgstr "विवरण सहेजे जा रहे हैं…"
+
+msgid "Details saved · Save Draft to keep photo changes"
+msgstr "विवरण सहेजे गए · फोटो के बदलाव रखने के लिए मसौदा सहेजें"
+
+msgid "Could not autosave · Use Save Draft"
+msgstr "स्वतः नहीं सहेजा जा सका · मसौदा सहेजें"
+
+msgid "Draft changed elsewhere · Reload or save to overwrite"
+msgstr "मसौदा दूसरी जगह बदला गया · फिर लोड करें या बदलकर सहेजें"

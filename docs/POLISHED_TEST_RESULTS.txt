@@ -1,0 +1,38 @@
+=== Existing server-side suite ===
+.....................................
+----------------------------------------------------------------------
+Ran 69 tests in 40.509s
+
+OK
+Destroying test database for alias 'default'...
+Found 69 test(s).
+System check identified no issues (0 silenced).
+Cow requests expired: 1. Orders expired: 0. Listings expired: 0.
+=== New regression suite ===
+Creating test database for alias 'default'...
+..
+----------------------------------------------------------------------
+Ran 2 tests in 1.983s
+
+OK
+Destroying test database for alias 'default'...
+Found 2 test(s).
+System check identified no issues (0 silenced).
+=== Final offline visual checks ===
+home 390 overflow 0 sticky 0
+home 900 overflow 0 sticky 0
+home 1440 overflow 0 sticky 0
+buyer 390 overflow 0 sticky 0
+buyer 900 overflow 0 sticky 0
+buyer 1440 overflow 0 sticky 0
+seller 390 overflow 0 sticky 0
+seller 900 overflow 0 sticky 0
+seller 1440 overflow 0 sticky 0
+transaction-buyer 390 overflow 0 sticky 0
+transaction-buyer 900 overflow 0 sticky 0
+transaction-buyer 1440 overflow 0 sticky 0
+equipment 390 overflow 0 sticky 0
+equipment 900 overflow 0 sticky 0
+equipment 1440 overflow 0 sticky 0
+FAILURES []
+JS ERRORS []

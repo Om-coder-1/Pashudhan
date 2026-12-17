@@ -1,26 +1,12 @@
-# Virtual environments
-.venv/
-venv/
-
-# Python cache
-__pycache__/
-*.pyc
-
-# Node.js
-node_modules/
-dist/
-
-# Environment variables and secrets
 .env
-.env.*
-!.env.example
-
-# Local database
-db.sqlite3
-
-# Temporary files
-*.log
+.venv/
+__pycache__/
+*.py[cod]
 *.sqlite3
 media/
+collected-static/
+
 .qa/
-user,txt
+
+.env.production
+.env.*.local

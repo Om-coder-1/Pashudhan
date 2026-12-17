@@ -2,6 +2,10 @@
 
 Pashudhan is a marketplace for cows and heifers, cow-milk dairy products, and farm equipment across India. It uses Django 5.2, SQLite, and server-rendered HTML with English, Marathi, and Hindi interfaces. One public account can switch between Buyer and Seller modes. The Administrator appoints Listing Reviewers, and listings require review before publication.
 
+## Furnished release
+
+The final shared visual theme applies to the public marketplace, product pages, account forms, operational workspaces, orders, conversations and listing/review workflows. The focused listing studio keeps four steps, live preview, saved addresses and the original validation. See [release notes](docs/FURNISHED_RELEASE.md) and [production configuration](docs/DEPLOYMENT.md).
+
 ## Run on Windows with PowerShell
 
 Extract the ZIP. In VS Code, open the extracted folder containing `manage.py` and run:
@@ -9,7 +13,7 @@ Extract the ZIP. In VS Code, open the extracted folder containing `manage.py` an
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 .\.venv\Scripts\python.exe manage.py migrate
 .\.venv\Scripts\python.exe manage.py bootstrap_admin
 .\.venv\Scripts\python.exe manage.py runserver
@@ -23,7 +27,7 @@ Run `python manage.py check` and `python manage.py test` with the project's virt
 
 1. Use the credentials you chose in `bootstrap_admin` to sign in through **Staff access → Administrator sign in**.
 2. In the Administrator dashboard, invite a Listing Reviewer. In local mode the invitation link prints in the Django terminal. Configure SMTP to send the invitation by email.
-3. Create a marketplace account from **Create account**. Switch to **Seller mode** from the **Account** section in the left sidebar.
+3. Create a marketplace account from **Create account**. Switch to **Seller mode** from the Buyer/Seller control in the workspace header.
 4. Submit your first listing and use the reviewer account to approve it. The catalog starts empty and publishes eligible, approved listings as they become available.
 
 ## Linux or macOS
@@ -93,3 +97,17 @@ See [field audit](docs/LISTING_FIELD_AUDIT.md), [implementation and requirement 
 Cow photo slots are seller declarations, not automatic angle recognition. Reviewers must visually confirm all four angles, the same animal and clarity before approval. Request changes with the specific replacement angles and explanatory remarks; sellers can replace individual images without re-entering details. Drafts may have incomplete photographs. Identical normalized file content is rejected using SHA-256. Cover defaults to a side view.
 
 Migrations leave legacy images unlabelled and approved listings unchanged. Edited cow listings must satisfy the new workflow on resubmission; unwanted legacy images must be explicitly removed from the new revision. Historical revisions and files are preserved. No paid recognition service is used.
+
+## Professional UI refresh
+
+See [docs/UI_REFRESH.md](docs/UI_REFRESH.md) for the updated design, run instructions and test limitations.
+
+## Listing Studio release
+See [docs/STUDIO_RELEASE.md](docs/STUDIO_RELEASE.md) for the A+B listing wizard, reusable map location, reviewer and buyer updates, and test limitations.
+
+## Commerce workflow upgrade
+
+See [Commerce release notes](docs/COMMERCE_RELEASE.md) and [test results](docs/COMMERCE_TEST_RESULTS.txt). Back up existing database/media before applying migrations 0019 and 0020. Schedule `python manage.py maintain_market` for expiry processing.
+
+## Workspace polish release
+See [POLISHED_RELEASE.md](docs/POLISHED_RELEASE.md) for the latest upgrade instructions and test scope.

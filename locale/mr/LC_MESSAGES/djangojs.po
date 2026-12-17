@@ -1000,3 +1000,168 @@ msgstr "मागे"
 
 msgid "Show the rear clearly from a safe distance."
 msgstr "सुरक्षित अंतरावरून मागील भाग स्पष्ट दाखवा."
+
+msgid "Return to homepage"
+msgstr "मुखपृष्ठावर परत जा"
+
+msgid "Switch mode"
+msgstr "मोड बदला"
+
+msgid "Manage your listings, offers and orders in one place."
+msgstr "आपल्या जाहिराती, ऑफर आणि ऑर्डर एकाच ठिकाणी व्यवस्थापित करा."
+
+msgid "Choose a listing category"
+msgstr "जाहिरातीची श्रेणी निवडा"
+
+msgid "Choose what you want to sell."
+msgstr "आपल्याला काय विकायचे आहे ते निवडा."
+
+msgid "Manage your published listings and drafts."
+msgstr "प्रकाशित जाहिराती आणि मसुदे व्यवस्थापित करा."
+
+msgid "Recent listings"
+msgstr "अलीकडील जाहिराती"
+
+msgid "Under review"
+msgstr "पुनरावलोकन सुरू"
+
+msgid "New offers"
+msgstr "नवीन ऑफर"
+
+msgid "Pending orders"
+msgstr "प्रलंबित ऑर्डर"
+
+msgid "Completed transactions"
+msgstr "पूर्ण व्यवहार"
+
+msgid "Reviewed listing"
+msgstr "पुनरावलोकित जाहिरात"
+
+msgid "Create an account"
+msgstr "खाते तयार करा"
+
+msgid "List or browse"
+msgstr "जाहिरात तयार करा किंवा पहा"
+
+msgid "Connect"
+msgstr "संपर्क साधा"
+
+msgid "Trade safely"
+msgstr "सुरक्षित व्यवहार करा"
+
+msgid "Product details"
+msgstr "उत्पादनाची माहिती"
+
+msgid "Illustrative reference view"
+msgstr "उदाहरण चित्र"
+
+msgid "Example view"
+msgstr "उदाहरण"
+
+msgid "Browse cows, dairy products and farm equipment."
+msgstr "गायी, दुग्धजन्य पदार्थ आणि शेतीची उपकरणे पहा."
+
+msgid "Needs attention"
+msgstr "लक्ष देणे आवश्यक"
+
+msgid "Unsaved changes"
+msgstr "बदल जतन केलेले नाहीत"
+
+msgid "Draft saved"
+msgstr "मसुदा जतन झाला"
+
+msgid "Live listing preview"
+msgstr "जाहिरातीचे थेट पूर्वावलोकन"
+
+msgid "Your photo will appear here"
+msgstr "तुमचा फोटो येथे दिसेल"
+
+msgid "Your product photograph"
+msgstr "तुमच्या उत्पादनाचा फोटो"
+
+msgid ""
+"This is a draft preview. The final description is generated from your "
+"answers."
+msgstr ""
+"हे मसुद्याचे पूर्वावलोकन आहे. अंतिम वर्णन तुमच्या उत्तरांवरून तयार होईल."
+
+msgid "Farm or pickup location"
+msgstr "शेत किंवा वस्तू घेण्याचे ठिकाण"
+
+msgid "Use profile location"
+msgstr "प्रोफाइलमधील ठिकाण वापरा"
+
+msgid "Choose a saved address"
+msgstr "जतन केलेला पत्ता निवडा"
+
+msgid "Confirm or edit address"
+msgstr "पत्ता तपासा किंवा बदला"
+
+msgid "Save this as my default farm location"
+msgstr "हे माझे नेहमीचे शेताचे ठिकाण म्हणून जतन करा"
+
+msgid "Use my current location"
+msgstr "माझे सध्याचे ठिकाण वापरा"
+
+msgid "Search breeds"
+msgstr "जात शोधा"
+
+msgid "Review centre"
+msgstr "पुनरावलोकन केंद्र"
+
+msgid "Search listings"
+msgstr "जाहिराती शोधा"
+
+msgid "Clear filters"
+msgstr "फिल्टर काढा"
+
+msgid "Title, district or seller email"
+msgstr "शीर्षक, जिल्हा किंवा विक्रेत्याचा ईमेल"
+
+msgid "Correction decisions"
+msgstr "दुरुस्तीचे निर्णय"
+
+msgid "Open task"
+msgstr "काम उघडा"
+
+msgid "Unassigned"
+msgstr "नेमणूक झालेली नाही"
+
+msgid "Corrections requested"
+msgstr "दुरुस्तीची विनंती"
+
+msgid "Active orders"
+msgstr "सक्रिय ऑर्डर"
+
+msgid "Active cattle requests"
+msgstr "सक्रिय पशू विनंत्या"
+
+msgid "Recently added listings"
+msgstr "नुकत्याच जोडलेल्या जाहिराती"
+
+msgid "No published listings are available yet."
+msgstr "अद्याप कोणत्याही प्रकाशित जाहिराती उपलब्ध नाहीत."
+
+msgid "Near my saved location"
+msgstr "माझ्या जतन केलेल्या ठिकाणाजवळ"
+
+msgid "Approximate radius (km)"
+msgstr "अंदाजे त्रिज्या (किमी)"
+
+msgid "Only listings with a saved map location are included."
+msgstr "फक्त नकाशावर ठिकाण असलेल्या जाहिराती समाविष्ट आहेत."
+
+msgid "Save a map location in your profile to enable nearby search."
+msgstr "जवळपास शोधण्यासाठी प्रोफाइलमध्ये नकाशावरील ठिकाण जतन करा."
+
+msgid "Saving details…"
+msgstr "तपशील जतन होत आहेत…"
+
+msgid "Details saved · Save Draft to keep photo changes"
+msgstr "तपशील जतन केले · फोटोतील बदल ठेवण्यासाठी मसुदा जतन करा"
+
+msgid "Could not autosave · Use Save Draft"
+msgstr "आपोआप जतन झाले नाही · मसुदा जतन करा"
+
+msgid "Draft changed elsewhere · Reload or save to overwrite"
+msgstr "मसुदा दुसरीकडे बदलला · पुन्हा लोड करा किंवा बदलून जतन करा"

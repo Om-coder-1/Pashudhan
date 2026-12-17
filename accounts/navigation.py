@@ -18,7 +18,10 @@ PUBLIC_ROUTES = {
 def navigation(request, mode):
     match = request.resolver_match
     user = request.user
-    if not user.is_authenticated or match is None or match.url_name in PUBLIC_ROUTES:
+    if not user.is_authenticated or match is None:
+        return None
+    buyer_market = user.role == User.Role.USER and mode == "BUYER" and match.url_name in {"catalog", "search", "category", "listing_detail", "seller_store"}
+    if match.url_name in PUBLIC_ROUTES and not buyer_market:
         return None
 
     def link(label, route, args=None, **query):
@@ -53,42 +56,51 @@ def navigation(request, mode):
                   link(_("Assigned to me"), "reviewer_dashboard", assigned="1")),
             group(_("Review history"), "bell", link(_("Previous reviews"), "review_history"),
                   link(_("Approved"), "review_history", decision="APPROVED"),
+                  link(_("Corrections requested"), "review_history", decision="CHANGES"),
                   link(_("Rejected"), "review_history", decision="REJECTED")),
             group(_("Assisted listings"), "leaf",
                   *(link(label, "assisted_listing", [key.lower()]) for key, _, label in CATEGORIES)),
         ]
     elif mode == "SELLER":
         groups = [
-            group(_("Overview"), "grid", link(_("Dashboard"), "seller_dashboard")),
-            group(_("Create a listing"), "leaf",
-                  *(link(label, "listing_new", [key.lower()]) for key, _, label in CATEGORIES)),
-            group(_("Manage listings"), "shield", link(_("All my listings"), "seller_dashboard", listings="all"),
-                  *(link(label, "seller_dashboard", listings=state) for label, state in (
-                      (_("Pending"), "pending"), (_("Approved"), "PUBLISHED"), (_("Rejected"), "REJECTED"),
-                      (_("Reserved"), "RESERVED"), (_("Sold"), "SOLD"))),
-                  link(_("Seller verification"), "verification")),
-            group(_("Selling activity"), "chat", link(_("Inquiries and messages"), "inbox"),
-                  link(_("Incoming cow requests"), "seller_cows"), link(_("Sales orders"), "seller_orders"),
-                  link(_("Completed orders"), "seller_orders", status="completed"),
-                  link(_("My support cases"), "cases")),
+            group(_("Overview"), "grid", link(_("Overview"), "seller_dashboard")),
+            group(_("My listings"), "leaf", link(_("My listings"), "seller_dashboard", listings="all")),
+            group(_("Selling activity"), "chat", link(_("Selling activity"), "seller_cows")),
+            group(_("Orders"), "cart", link(_("Orders"), "seller_orders")),
+            group(_("Messages"), "chat", link(_("Messages"), "inbox")),
+            group(_("Seller verification"), "shield", link(_("Seller verification"), "verification")),
         ]
     else:
         groups = [
-            group(_("Overview"), "grid", link(_("Dashboard"), "buyer_dashboard")),
-            group(_("Marketplace"), "leaf", link(_("Browse all listings"), "catalog"),
-                  *(link(label, "category", [slug]) for _, slug, label in CATEGORIES),
-                  link(_("Favourites"), "favorites"), link(_("Compare cows"), "compare")),
-            group(_("Buying activity"), "cart", link(_("Cart"), "cart"),
-                  link(_("Inquiries and messages"), "inbox"), link(_("My cow requests"), "buyer_cows"),
-                  link(_("Purchase orders"), "buyer_orders"), link(_("Completed orders"), "buyer_orders", status="completed"),
-                  link(_("My support cases"), "cases")),
+            group(_("Overview"), "grid", link(_("Overview"), "buyer_dashboard")),
+            group(_("Marketplace"), "leaf", link(_("Marketplace"), "catalog")),
+            group(_("Favourites"), "heart", link(_("Favourites"), "favorites")),
+            group(_("Compare cows"), "grid", link(_("Compare cows"), "compare")),
+            group(_("Cart"), "cart", link(_("Cart"), "cart")),
+            group(_("Purchase orders"), "cart", link(_("Purchase orders"), "buyer_orders")),
+            group(_("My cow requests"), "shield", link(_("My cow requests"), "buyer_cows")),
+            group(_("Messages"), "chat", link(_("Messages"), "inbox")),
         ]
+        if buyer_market:
+            groups[1]["links"][0]["active"] = True
+    # Preserve section highlighting while viewing a detail or action page.
+    if user.role == User.Role.USER:
+        destination = None
+        if match.url_name in {"cow_detail", "cow_transition"}:
+            destination = "seller_cows" if mode == "SELLER" else "buyer_cows"
+        elif match.url_name in {"order_detail", "order_transition"}:
+            destination = "seller_orders" if mode == "SELLER" else "buyer_orders"
+        elif match.url_name in {"listing_preview", "listing_edit"} and mode == "SELLER":
+            destination = "seller_dashboard"
+        if destination:
+            for section in groups:
+                for item in section["links"]:
+                    item["active"] = item["url"].split("?")[0] == reverse(destination) and (destination != "seller_dashboard" or "listings=" in item["url"])
     account = group(_("Account"), "user", link(_("My profile"), "profile"),
                     link(_("Change password"), "password_change"))
     if user.role == User.Role.USER:
         account["links"] += (link(_("Saved addresses"), "addresses"),)
     account["account"] = True
-    groups.append(account)
     active = max((item for section in groups for item in section["links"] if item["active"]),
                  key=lambda item: item["specificity"], default=None)
     for section in groups:
@@ -98,4 +110,10 @@ def navigation(request, mode):
             any(item["active"] for item in section["links"]) or section["icon"] == "grid"
         )
     role = (_("Seller mode") if mode == "SELLER" else _("Buyer mode")) if user.role == User.Role.USER else user.get_role_display()
-    return {"sections": groups, "role": role}
+    # The listing filter belongs to My listings rather than Overview.
+    if mode == "SELLER" and user.role == User.Role.USER and match.url_name == "seller_dashboard" and request.GET.get("listings"):
+        groups[0]["links"][0]["active"] = False
+        groups[1]["links"][0]["active"] = True
+    if mode == "SELLER" and user.role == User.Role.USER and match.url_name == "seller_dashboard" and request.GET.get("create"):
+        groups[0]["links"][0]["active"] = False
+    return {"sections": groups, "role": role, "account": account}

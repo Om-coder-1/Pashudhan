@@ -397,7 +397,10 @@ class Checkout(Timestamped):
 
 class Order(Timestamped):
     map_point = models.JSONField(default=dict, blank=True)
+    fulfilment_at = models.DateTimeField(null=True, blank=True)
+    fulfilment_note = models.CharField(max_length=350, blank=True)
     class State(models.TextChoices):
+        PREPARING = "PREPARING", _("Preparing order")
         PENDING = "PENDING", _("Pending acceptance")
         CONFIRMED = "CONFIRMED", _("Confirmed")
         READY = "READY", _("Ready for pickup")
@@ -467,7 +470,9 @@ class CowRequest(Timestamped):
     class State(models.TextChoices):
         OPEN = "OPEN", _("Awaiting seller")
         COUNTERED = "COUNTERED", _("Counteroffer")
-        RESERVED = "RESERVED", _("Reserved")
+        AGREED = "AGREED", _("Price agreed")
+        RESERVED = "RESERVED", _("Temporarily reserved")
+        PURCHASE = "PURCHASE", _("Purchase confirmed")
         COMPLETED = "COMPLETED", _("Completed")
         DECLINED = "DECLINED", _("Declined")
         CANCELLED = "CANCELLED", _("Cancelled")
@@ -483,6 +488,28 @@ class CowRequest(Timestamped):
     purpose = models.CharField(max_length=9, choices=CowDetails.Purpose)
     location = models.CharField(max_length=100)
     message = models.TextField(max_length=1000)
+    reservation_until = models.DateTimeField(null=True, blank=True, db_index=True)
+    reservation_requested_until = models.DateTimeField(null=True, blank=True)
+    transport_map_point = models.JSONField(default=dict, blank=True)
+    inspection_proposer = models.ForeignKey(USER, null=True, blank=True, on_delete=models.PROTECT, related_name="+")
+    inspection_accepted = models.BooleanField(default=False)
+    buyer_inspected = models.BooleanField(default=False)
+    seller_inspected = models.BooleanField(default=False)
+    buyer_agreed = models.BooleanField(default=False)
+    seller_agreed = models.BooleanField(default=False)
+    transport_method = models.CharField(max_length=8, choices=Order.Fulfilment, blank=True)
+    transport_at = models.DateTimeField(null=True, blank=True)
+    transport_place = models.CharField(max_length=350, blank=True)
+    transport_fee = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    transport_proposer = models.ForeignKey(USER, null=True, blank=True, on_delete=models.PROTECT, related_name="+")
+    transport_accepted = models.BooleanField(default=False)
+    payment_reported = models.BooleanField(default=False)
+    payment_acknowledged = models.BooleanField(default=False)
+
+    @property
+    def total(self):
+        return self.amount + self.transport_fee
+
     inspection_at = models.DateTimeField(null=True, blank=True)
     inspection_place = models.CharField(max_length=250, blank=True)
     expires_at = models.DateTimeField(null=True, blank=True, db_index=True)
@@ -497,7 +524,7 @@ class CowRequest(Timestamped):
         constraints = [
             models.CheckConstraint(condition=~Q(buyer=F("seller")), name="cow_distinct_participants"),
             models.UniqueConstraint(fields=["listing"], condition=Q(holds_cow=True), name="one_reservation_per_cow"),
-            models.UniqueConstraint(fields=["buyer", "listing"], condition=Q(state__in=["OPEN","COUNTERED","RESERVED","DISPUTED"]), name="one_open_request_per_buyer_cow"),
+            models.UniqueConstraint(fields=["buyer", "listing"], condition=Q(state__in=["OPEN","COUNTERED","AGREED","RESERVED","PURCHASE","DISPUTED"]), name="one_open_request_per_buyer_cow"),
             models.CheckConstraint(condition=Q(amount__gt=0), name="positive_cow_offer"),
         ]
 
@@ -591,12 +618,12 @@ class MasterData(models.Model):
         constraints = [models.UniqueConstraint(fields=["group", "label"], name="unique_master_label")]
 
 
-def public_listings():
+def public_listings(include_reserved=False):
     from .availability import eligible_dairy_q
     now = timezone.now()
     email = {"seller__email_verified":True} if settings.REQUIRE_EMAIL_VERIFICATION else {}
     return Listing.objects.filter(
-        state=Listing.State.PUBLISHED, demo=False, seller__is_active=True, seller__role="USER",
+        state__in=[Listing.State.PUBLISHED, Listing.State.RESERVED] if include_reserved else [Listing.State.PUBLISHED], demo=False, seller__is_active=True, seller__role="USER",
         approved__isnull=False, current_id=F("approved_id"), expires_at__gt=now,
         inventory__on_hand__gt=F("inventory__reserved"), **email,
     ).exclude(seller__seller__state__in=["REJECTED", "SUSPENDED"]).filter(~Q(category=Category.DAIRY) | eligible_dairy_q()).select_related(

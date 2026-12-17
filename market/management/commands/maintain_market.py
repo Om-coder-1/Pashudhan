@@ -15,7 +15,7 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         now = timezone.now()
         cow_count = order_count = listing_count = 0
-        for row in CowRequest.objects.filter(expires_at__lte=now,state__in=["OPEN","COUNTERED","RESERVED"]).iterator():
+        for row in CowRequest.objects.filter(Q(expires_at__lte=now,state__in=["OPEN","COUNTERED"])|Q(reservation_until__lte=now,state="RESERVED")).iterator():
             try:
                 cow_action(row,None,"expire",{})
                 cow_count += 1
@@ -23,7 +23,7 @@ class Command(BaseCommand):
                 continue
         orders = Order.objects.filter(
             Q(state="PENDING",expires_at__lte=now)
-            | (Q(state__in=["PENDING","CONFIRMED","READY"]) & (Q(lines__revision__dairy__expiry__lt=timezone.localdate()) | Q(lines__available_until__lte=now)))
+            | (Q(state__in=["PENDING","CONFIRMED","PREPARING","READY"]) & (Q(lines__revision__dairy__expiry__lt=timezone.localdate()) | Q(lines__available_until__lte=now)))
         ).distinct()
         for order in orders.iterator():
             try:

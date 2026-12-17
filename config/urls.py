@@ -70,6 +70,7 @@ urlpatterns = [
     path("buyer/rating/<slug:kind>/<int:pk>/",m.rating_new,name="rating_new"),
     path("seller/",m.seller_dashboard,name="seller_dashboard"),
     path("seller/verification/",m.verification,name="verification"),
+    path("seller/listings/drafts/<uuid:pk>/autosave/",m.listing_autosave,name="listing_autosave"),
     path("seller/listings/new/<slug:category>/",m.listing_new,name="listing_new"),
     path("seller/listings/<int:pk>/",m.listing_preview,name="listing_preview"),
     path("seller/listings/<int:pk>/edit/",m.listing_edit,name="listing_edit"),

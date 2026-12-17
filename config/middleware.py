@@ -8,7 +8,9 @@ class SecurityHeaders:
 
     def __call__(self, request):
         response = self.get_response(request)
-        if request.method == "GET" and request.headers.get("X-Pashudhan-Live") == "1":
+        authenticated = getattr(request, "user", None) is not None and request.user.is_authenticated
+        live_request = request.method == "GET" and request.headers.get("X-Pashudhan-Live") == "1"
+        if authenticated or live_request:
             add_never_cache_headers(response)
         response.setdefault(
             "Content-Security-Policy",

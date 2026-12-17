@@ -85,7 +85,8 @@
         for (const [key, name] of Object.entries(bindings)) {
           const field = form.elements.namedItem(name);
           let value = location[key];
-          if (!field || !value) continue;
+          if (!field || value == null) continue;
+          if (!value && field.dataset.mapValue !== field.value) continue;
           if ((key === "address" || key === "street") && !location.exact && field.value.trim() &&
               field.dataset.mapValue !== field.value) continue;
           if (field.maxLength > 0) value = value.slice(0, field.maxLength);
@@ -93,6 +94,7 @@
           field.dataset.mapValue = value;
           field.dispatchEvent(new Event("change", {bubbles:true}));
         }
+        form.dispatchEvent(new Event("input", {bubbles:true}));
         show(location.exact ? "Pin saved. Check the address details below." :
           "Pin saved. Area details filled. Add the street or landmark if needed.");
       }
@@ -108,6 +110,8 @@
         if (accuracy) accuracy.value = gpsAccuracy !== null && gpsAccuracy <= 100000 ? gpsAccuracy.toFixed(2) : "";
         if (manualLat) { manualLat.value = lat.value; manualLon.value = lon.value; }
         mark(point);
+        form.dispatchEvent(new Event("change",{bubbles:true}));
+        form.dispatchEvent(new Event("input",{bubbles:true}));
         const saved = form.elements.namedItem("saved_address");
         if (saved) saved.value = "";
         pending?.abort();
@@ -141,7 +145,7 @@
       }
 
       function openPicker() {
-        if (!widget.open) return;
+        if (!widget.open || !widget.getClientRects().length || !widget.querySelector("[data-map-canvas]").clientWidth) return;
         if (map) {
           map.invalidateSize();
           return;
@@ -158,6 +162,18 @@
       }
       widget.addEventListener("toggle",openPicker);
       if (widget.open) openPicker();
+      const refresh = () => {
+        if (!widget.open || !widget.getClientRects().length || !widget.querySelector("[data-map-canvas]").clientWidth) return;
+        openPicker();
+        map?.invalidateSize();
+      };
+      if (window.ResizeObserver) new ResizeObserver(refresh).observe(widget.querySelector('[data-map-canvas]'));
+      form.addEventListener('studio:location', () => {
+        if (!map) return;
+        const point=[Number(lat.value),Number(lon.value)];
+        if(lat.value && lon.value && L.latLngBounds(serviceBounds).contains(point)) {mark(point);map.setView(point,15);}
+        else {marker?.remove();marker=null;}
+      });
       async function findPlace() {
         const place = query.value.trim();
         if (!place) { show("Enter a town, district, or PIN code."); query.focus(); return; }
@@ -247,6 +263,7 @@
         if (manualLat) { manualLat.value = ""; manualLon.value = ""; }
         marker?.remove();
         marker = null;
+        form.dispatchEvent(new Event("input",{bubbles:true}));
         show("Pin cleared. The address fields are still editable.");
       });
     }

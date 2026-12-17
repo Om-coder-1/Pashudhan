@@ -2,8 +2,8 @@
 {% block title %}{% trans "Listing review" %} · Pashudhan{% endblock %}
 {% block content %}<div class="wrap page"><nav class="breadcrumbs"><a href="{% url 'reviewer_dashboard' %}">{% trans "Review queue" %}</a><span>/</span>{{ revision.title }}</nav>
 <header class="dash-hero"><div><h1>{{ revision.title }}</h1><p>{{ listing.get_category_display }} · {% trans "Revision" %} {{ revision.version }} · <span class="status" data-state="{{ listing.state }}">{{ listing.get_state_display }}</span></p></div><span class="dash-emblem"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></header>
-{% if review.assignee_id == user.pk %}
-<div class="dash-columns"><div><section class="panel">{% include "market/review_gallery.html" %}<p class="section-spacing">{{ revision.description|linebreaksbr }}</p><p>{{ revision.availability }} · ₹{{ revision.price }}</p><p>{{ revision.locality }}, {{ revision.district }}</p>
+{% if review.assignee_id == user.pk %}<p class="workflow-banner">{% trans "Check the listing details, photographs and evidence. Review approval does not certify animal health." %}</p>
+<div class="review-detail-workspace"><div><section class="panel">{% include "market/review_gallery.html" %}<p class="section-spacing">{{ revision.description|linebreaksbr }}</p><p>{{ revision.availability }} · ₹{{ revision.price }}</p><p>{{ revision.locality }}, {{ revision.district }}</p>
 {% if revision.map_pin %}<p>{% trans "PIN code" %} {{ revision.map_pin }}</p>{% endif %}
 {% if revision.geocoded_address %}<p>{{ revision.geocoded_address }}</p>{% endif %}
 {% if revision.gps_accuracy != None %}<p>{% trans "GPS accuracy" %} {{ revision.gps_accuracy }} m</p>{% endif %}

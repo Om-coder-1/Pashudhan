@@ -187,6 +187,23 @@ class InspectionForm(MapFormMixin, forms.Form):
         return at
 
 
+class ReservationForm(forms.Form):
+    until = forms.DateTimeField(label=_("Hold until"), widget=DateTimeInput())
+
+
+class TransportForm(MapFormMixin, forms.Form):
+    map_targets = {"address":"place"}
+    method = forms.ChoiceField(label=_("Transport responsibility"), choices=[("PICKUP", _("Buyer-arranged pickup")), ("DELIVERY", _("Seller-arranged transport"))])
+    at = forms.DateTimeField(label=_("Handover date and time"), widget=DateTimeInput())
+    place = forms.CharField(label=_("Agreed handover address"), max_length=350)
+    fee = forms.DecimalField(label=_("Agreed transport fee (INR)"), min_value=0, max_digits=10, decimal_places=2, initial=0)
+
+
+class FulfilmentForm(forms.Form):
+    at = forms.DateTimeField(label=_("Expected pickup or delivery time"), widget=DateTimeInput(), required=False)
+    note = forms.CharField(label=_("Collection or delivery instructions / tracking reference"), max_length=350, required=False)
+
+
 class MessageForm(forms.Form):
     body = forms.CharField(label=_("Message"), max_length=3000, widget=forms.Textarea(attrs={"rows":3}))
 

@@ -119,13 +119,10 @@ def _save_revision(actor, seller, category, form, detail_form, listing, consent,
         revision.proposed_quantity = form.cleaned_data.get("quantity")
         if source and revision.proposed_quantity is None and listing.approved_id != source.pk:
             revision.proposed_quantity = source.proposed_quantity
-        if revision.delivery:
-            if source and source.delivery and source.state == revision.state and source.district == revision.district:
-                revision.delivery_districts = source.delivery_districts or revision.district
-                revision.delivery_fee = source.delivery_fee
-                revision.service_area = source.service_area
-            else:
-                revision.delivery_districts = revision.district
+    # Fulfilment settings belong to the reviewed revision, not editable order totals.
+    revision.delivery_fee = form.cleaned_data.get("delivery_fee") or Decimal("0")
+    revision.delivery_districts = form.cleaned_data.get("delivery_districts") or ""
+    revision.service_area = form.cleaned_data.get("service_area") or ""
     from .listing_content import generate
     revision.title,revision.description = generate(revision,detail,category)
     revision.generated_content = True
@@ -447,7 +444,10 @@ def place_orders(buyer, data):
     existing = Checkout.objects.filter(buyer=buyer, key=data["key"]).first()
     if existing:
         return list(existing.orders.all())
-    lines = list(CartItem.objects.filter(buyer=buyer).order_by("listing_id"))
+    cart_scope = CartItem.objects.filter(buyer=buyer)
+    if data.get("listing_id") is not None:
+        cart_scope = cart_scope.filter(listing_id=data["listing_id"])
+    lines = list(cart_scope.order_by("listing_id"))
     if not lines:
         raise Conflict(_("Your cart is empty."))
     listings = {row.pk: row for row in public_listings().filter(pk__in=[line.listing_id for line in lines])}
@@ -518,7 +518,7 @@ def settle_order(order, target):
 
 @retry_sqlite_contention
 @transaction.atomic
-def order_action(order, actor, action, reason=""):
+def order_action(order, actor, action, reason="", data=None):
     order = Order.objects.select_for_update(of=("self",)).select_related("buyer","seller","payment").get(pk=order.pk)
     state = order.state
     buyer = actor and actor.pk == order.buyer_id
@@ -535,17 +535,32 @@ def order_action(order, actor, action, reason=""):
         target = Order.State.CONFIRMED
     elif seller and action == "reject" and state == Order.State.PENDING:
         target = Order.State.REJECTED
-    elif seller and action == "fulfil" and state == Order.State.CONFIRMED:
+    elif seller and action == "prepare" and state == Order.State.CONFIRMED:
+        if order.lines.filter(expired_order_lines()).exists():
+            raise Conflict(_("An item in this order has expired."))
+        target = Order.State.PREPARING
+    elif seller and action == "schedule" and state in {Order.State.CONFIRMED, Order.State.PREPARING, Order.State.READY, Order.State.DISPATCHED}:
+        data = data or {}
+        at = data.get("at")
+        if at and (at <= timezone.now() or order.lines.filter(Q(available_until__lt=at)|Q(revision__dairy__expiry__lt=timezone.localtime(at).date())).exists()):
+            raise Conflict(_("Choose a future fulfilment time before the product expires."))
+        order.fulfilment_at = at
+        order.fulfilment_note = data.get("note", "")[:350]
+        order.save(update_fields=["fulfilment_at","fulfilment_note","updated_at"])
+        audit(actor, "order_schedule", order)
+        notice(order.buyer, "order_update", str(order.pk), "order_detail", order.pk)
+        return
+    elif seller and action == "fulfil" and state in {Order.State.CONFIRMED, Order.State.PREPARING}:
         if order.lines.filter(expired_order_lines()).exists():
             raise Conflict(_("An item in this order has expired."))
         target = Order.State.READY if order.fulfilment == "PICKUP" else Order.State.DISPATCHED
     elif buyer and action == "complete" and state in {Order.State.READY, Order.State.DISPATCHED}:
         target = Order.State.COMPLETED
-    elif action == "cancel" and (buyer or seller) and state in {Order.State.PENDING, Order.State.CONFIRMED, Order.State.READY}:
+    elif action == "cancel" and (buyer or seller) and state in {Order.State.PENDING, Order.State.CONFIRMED, Order.State.PREPARING, Order.State.READY}:
         target = Order.State.CANCELLED
     elif actor is None and action == "expire" and (
         state == Order.State.PENDING and order.expires_at <= timezone.now() or
-        state in {Order.State.PENDING, Order.State.CONFIRMED, Order.State.READY} and
+        state in {Order.State.PENDING, Order.State.CONFIRMED, Order.State.PREPARING, Order.State.READY} and
         order.lines.filter(expired_order_lines()).exists()
     ):
         target = Order.State.EXPIRED
@@ -565,6 +580,11 @@ def order_action(order, actor, action, reason=""):
         raise Conflict(_("This action is unavailable for the current order state."))
     if target in {Order.State.CANCELLED, Order.State.REJECTED} and not reason:
         raise Conflict(_("Enter a reason for cancellation or rejection."))
+    if target in ORDER_RELEASE and order.payment.state != Payment.State.UNPAID:
+        if action == "expire":
+            open_case(order.buyer, "Product availability expired after payment was reported; resolve manually.", order=order, kind=Case.Kind.DISPUTE)
+            return
+        raise Conflict(_("Payment has been reported. Raise a dispute for manual resolution."))
     order.reason = reason[:300]
     settle_order(order, target)
     audit(actor, f"order_{target.lower()}", order)
@@ -579,7 +599,7 @@ def create_cow_request(buyer, listing_id, data):
     listing = public_listings().filter(pk=listing_id, category=Category.COW).first()
     if not listing or listing.seller_id == buyer.pk:
         raise Conflict(_("This cow is unavailable or belongs to your account."))
-    if CowRequest.objects.filter(buyer=buyer, listing=listing, state__in=["OPEN","COUNTERED","RESERVED","DISPUTED"]).exists():
+    if CowRequest.objects.filter(buyer=buyer, listing=listing, state__in=["OPEN","COUNTERED","AGREED","RESERVED","PURCHASE","DISPUTED"]).exists():
         raise Conflict(_("You already have an open request for this cow."))
     row = CowRequest.objects.create(
         buyer=buyer, seller=listing.seller, listing=listing, revision=listing.approved,
@@ -596,68 +616,160 @@ def create_cow_request(buyer, listing_id, data):
 COW_TERMINAL = {CowRequest.State.COMPLETED,CowRequest.State.CANCELLED,CowRequest.State.EXPIRED,CowRequest.State.DECLINED}
 
 
+COW_NEGOTIATION = {CowRequest.State.OPEN, CowRequest.State.COUNTERED}
+COW_INSPECTION = {CowRequest.State.AGREED, CowRequest.State.RESERVED}
+
+
 def release_cow(row):
     if row.holds_cow and row.listing.state == Listing.State.RESERVED:
-        row.listing.state = Listing.State.PUBLISHED if row.listing.expires_at > timezone.now() else Listing.State.EXPIRED
+        row.listing.state = Listing.State.PUBLISHED if row.listing.expires_at and row.listing.expires_at > timezone.now() else Listing.State.EXPIRED
         row.listing.save(update_fields=["state","updated_at"])
     row.holds_cow = False
+    row.reservation_until = None
+    row.reservation_requested_until = None
+
+
+def reserve_cow(row):
+    if row.holds_cow:
+        if row.listing.state != Listing.State.RESERVED:
+            raise Conflict(_("The listing is no longer available for purchase."))
+        return
+    if not public_listings().filter(pk=row.listing_id, approved_id=row.revision_id).exists():
+        raise Conflict(_("The cow is reserved by another buyer, changed, or no longer published."))
+    if not Listing.objects.filter(pk=row.listing_id, state=Listing.State.PUBLISHED, approved_id=row.revision_id, current_id=row.revision_id).update(state=Listing.State.RESERVED, updated_at=timezone.now()):
+        raise Conflict(_("Another buyer has reserved this cow."))
+    row.listing.state = Listing.State.RESERVED
+    row.holds_cow = True
 
 
 @retry_sqlite_contention
 @transaction.atomic
 def cow_action(row, actor, action, data):
-    row = CowRequest.objects.select_for_update(of=("self",)).select_related("listing","buyer","seller","revision").get(pk=row.pk)
+    locked_listing = Listing.objects.select_for_update().get(pk=row.listing_id)
+    row = CowRequest.objects.select_for_update(of=("self",)).select_related("buyer","seller","revision").get(pk=row.pk)
+    row.listing = locked_listing
+    now = timezone.now()
     state = row.state
-    buyer = actor and actor.pk == row.buyer_id
-    seller = actor and actor.pk == row.seller_id
-    expired = row.expires_at and row.expires_at <= timezone.now()
-    if seller and action == "counter" and state == CowRequest.State.OPEN and not expired:
+    buyer = actor is not None and actor.pk == row.buyer_id
+    seller = actor is not None and actor.pk == row.seller_id
+    participant = buyer or seller
+    expired = row.expires_at and row.expires_at <= now
+    if state == CowRequest.State.RESERVED and row.reservation_until and row.reservation_until <= now:
+        release_cow(row)
+        row.state = state = CowRequest.State.AGREED
+        row.save()
+        audit(None, "cow_reservation_expired", row)
+        for user in (row.buyer, row.seller):
+            notice(user, "cow_request_update", row.revision.title, "cow_detail", row.pk)
+        if actor is None and action == "expire":
+            return
+    if action == "counter" and participant and state in COW_NEGOTIATION and not expired and ((seller and state == CowRequest.State.OPEN) or (buyer and state == CowRequest.State.COUNTERED)):
         row.amount = data["amount"]
-        row.state = CowRequest.State.COUNTERED
+        row.state = CowRequest.State.COUNTERED if seller else CowRequest.State.OPEN
         Offer.objects.create(request=row, author=actor, amount=row.amount)
-    elif action == "accept" and not expired and (
-        (seller and state == CowRequest.State.OPEN) or (buyer and state == CowRequest.State.COUNTERED)
-    ):
-        if not public_listings().filter(pk=row.listing_id, approved_id=row.revision_id).exists():
-            raise Conflict(_("This cow is reserved, changed, or no longer published."))
-        if not Listing.objects.filter(pk=row.listing_id, state=Listing.State.PUBLISHED,
-                                      approved_id=row.revision_id, current_id=row.revision_id).update(state=Listing.State.RESERVED):
-            raise Conflict(_("This cow is already reserved."))
+    elif action == "accept" and not expired and ((seller and state == CowRequest.State.OPEN) or (buyer and state == CowRequest.State.COUNTERED)):
+        if not public_listings(include_reserved=True).filter(pk=row.listing_id, approved_id=row.revision_id).exists():
+            raise Conflict(_("The listing changed or is no longer available."))
+        row.state = CowRequest.State.AGREED
+        row.expires_at = None
+    elif action == "request_reservation" and buyer and state == CowRequest.State.AGREED:
+        until = data["until"]
+        if not now < until <= now + timedelta(days=30):
+            raise Conflict(_("Choose a reservation deadline within the next 30 days."))
+        if not public_listings().filter(pk=row.listing_id,approved_id=row.revision_id).exists():
+            raise Conflict(_("This cow is not available for reservation."))
+        row.reservation_requested_until = until
+    elif action == "decline_reservation" and participant and state == CowRequest.State.AGREED and row.reservation_requested_until:
+        row.reservation_requested_until = None
+    elif action == "reserve" and seller and state == CowRequest.State.AGREED:
+        until = data["until"]
+        if not now < until <= now + timedelta(days=30):
+            raise Conflict(_("Choose a reservation deadline within the next 30 days."))
+        reserve_cow(row)
         row.state = CowRequest.State.RESERVED
-        row.holds_cow = True
-        row.expires_at = timezone.now()+timedelta(hours=SiteSetting.number("reservation_hours",72))
-    elif seller and action == "inspect" and state == CowRequest.State.RESERVED and not expired:
-        if data["at"] > row.expires_at:
-            raise Conflict(_("The inspection must be within the reservation window."))
+        row.reservation_until = until
+        row.reservation_requested_until = None
+    elif action == "release" and participant and state == CowRequest.State.RESERVED:
+        release_cow(row)
+        row.state = CowRequest.State.AGREED
+        row.buyer_agreed = row.seller_agreed = False
+    elif action == "inspect" and participant and state in COW_INSPECTION:
+        if not now < data["at"] <= now + timedelta(days=90):
+            raise Conflict(_("Choose an inspection date within the next 90 days."))
+        if (row.listing.state not in {Listing.State.PUBLISHED, Listing.State.RESERVED} or row.listing.approved_id != row.revision_id or (row.listing.state == Listing.State.RESERVED and not row.holds_cow)):
+            raise Conflict(_("This listing changed or is no longer available."))
         row.inspection_at, row.inspection_place = data["at"], data["place"]
         row.inspection_map_point = data.get("inspection_map_point") or {}
-    elif action == "handover" and (buyer or seller) and state == CowRequest.State.RESERVED and not expired:
-        if not row.inspection_at or row.inspection_at > timezone.now():
-            raise Conflict(_("Schedule and complete an inspection before handover."))
-        field = "buyer_confirmed" if buyer else "seller_confirmed"
-        if getattr(row, field):
-            return
-        setattr(row, field, True)
+        row.inspection_proposer = actor
+        row.inspection_accepted = False
+        row.buyer_inspected = row.seller_inspected = row.buyer_agreed = row.seller_agreed = False
+    elif action == "inspection_accept" and participant and state in COW_INSPECTION and row.inspection_at and row.inspection_at > now and row.inspection_proposer_id and row.inspection_proposer_id != actor.pk and not row.inspection_accepted:
+        row.inspection_accepted = True
+    elif action == "inspection_decline" and participant and state in COW_INSPECTION and row.inspection_at and not (row.buyer_inspected or row.seller_inspected):
+        row.inspection_at = None
+        row.inspection_place = ""
+        row.inspection_map_point = {}
+        row.inspection_proposer = None
+        row.inspection_accepted = False
+    elif action == "inspected" and participant and state in COW_INSPECTION and row.inspection_accepted and row.inspection_at and row.inspection_at <= now:
+        setattr(row, "buyer_inspected" if buyer else "seller_inspected", True)
+    elif action == "purchase" and participant and state in COW_INSPECTION and row.buyer_inspected and row.seller_inspected:
+        if (row.listing.state not in {Listing.State.PUBLISHED, Listing.State.RESERVED} or row.listing.approved_id != row.revision_id or (row.listing.state == Listing.State.RESERVED and not row.holds_cow)):
+            raise Conflict(_("This listing is no longer available."))
+        setattr(row, "buyer_agreed" if buyer else "seller_agreed", True)
+        if row.buyer_agreed and row.seller_agreed:
+            reserve_cow(row)
+            row.state = CowRequest.State.PURCHASE
+            row.reservation_until = None
+            row.reservation_requested_until = None
+            row.expires_at = None
+    elif action == "transport" and participant and state == CowRequest.State.PURCHASE and not row.payment_reported and not (row.buyer_confirmed or row.seller_confirmed):
+        method = data["method"]
+        if method == Order.Fulfilment.DELIVERY and not row.revision.delivery:
+            raise Conflict(_("Seller-arranged transport is not offered for this listing."))
+        if method == Order.Fulfilment.PICKUP and not row.revision.pickup_available:
+            raise Conflict(_("Buyer pickup is not offered for this listing."))
+        if not now < data["at"] <= now + timedelta(days=90):
+            raise Conflict(_("Choose a future handover date within 90 days."))
+        row.transport_method, row.transport_at, row.transport_place = method, data["at"], data["place"]
+        row.transport_map_point = data.get("map_point") or {}
+        row.transport_fee = data["fee"] if method == Order.Fulfilment.DELIVERY else Decimal("0")
+        row.transport_proposer = actor
+        row.transport_accepted = False
+    elif action == "transport_accept" and participant and state == CowRequest.State.PURCHASE and not row.transport_accepted and row.transport_proposer_id and row.transport_proposer_id != actor.pk and row.transport_at and row.transport_at > now:
+        row.transport_accepted = True
+    elif action == "payment_report" and seller and state == CowRequest.State.PURCHASE and row.transport_accepted and not row.payment_reported:
+        row.payment_reported = True
+    elif action == "payment_confirm" and buyer and state == CowRequest.State.PURCHASE and row.payment_reported and not row.payment_acknowledged:
+        row.payment_acknowledged = True
+    elif action == "handover" and participant and state == CowRequest.State.PURCHASE:
+        if not (row.holds_cow and row.transport_accepted and row.transport_at and row.transport_at <= now and row.payment_acknowledged and row.listing.state == Listing.State.RESERVED):
+            raise Conflict(_("Confirm payment and complete the agreed pickup or delivery before handover."))
+        setattr(row, "buyer_confirmed" if buyer else "seller_confirmed", True)
         if row.buyer_confirmed and row.seller_confirmed:
             row.state = CowRequest.State.COMPLETED
             row.holds_cow = False
-            Listing.objects.filter(pk=row.listing_id).update(state=Listing.State.SOLD, updated_at=timezone.now())
+            Listing.objects.filter(pk=row.listing_id).update(state=Listing.State.SOLD, updated_at=now)
             adjust_stock(row.listing.inventory, -1, 0, "cow handover", f"cow:{row.pk}:sold")
-    elif action in {"cancel","decline"} and state in {CowRequest.State.OPEN,CowRequest.State.COUNTERED,CowRequest.State.RESERVED} and (
-        (action == "cancel" and (buyer or seller)) or (action == "decline" and seller and state == CowRequest.State.OPEN)
-    ):
+            for other in CowRequest.objects.filter(listing=row.listing, state__in=COW_NEGOTIATION | COW_INSPECTION).exclude(pk=row.pk):
+                other.state = CowRequest.State.CANCELLED
+                other.reason = "Cow sold to another buyer."
+                other.save(update_fields=["state","reason","updated_at"])
+                notice(other.buyer,"cow_request_update", row.revision.title,"cow_detail",other.pk)
+    elif action in {"cancel","decline"} and participant and state in COW_NEGOTIATION | COW_INSPECTION | {CowRequest.State.PURCHASE}:
+        if action == "decline" and not seller:
+            raise Conflict(_("Only the seller can decline a request."))
+        if row.payment_reported or row.buyer_confirmed or row.seller_confirmed:
+            raise Conflict(_("Payment or handover has been reported. Raise a dispute instead of cancelling."))
         if not data.get("reason"):
             raise Conflict(_("Enter a reason for cancellation or rejection."))
         row.reason = data["reason"][:300]
         row.state = CowRequest.State.CANCELLED if action == "cancel" else CowRequest.State.DECLINED
         release_cow(row)
-    elif actor is None and action == "expire" and expired and state in {
-        CowRequest.State.OPEN,CowRequest.State.COUNTERED,CowRequest.State.RESERVED,
-    }:
+    elif actor is None and action == "expire" and expired and state in COW_NEGOTIATION:
         row.state = CowRequest.State.EXPIRED
-        release_cow(row)
     else:
-        raise Conflict(_("This action is unavailable for the current request state."))
+        raise Conflict(_("This action is unavailable for the current request state. Refresh the transaction and check the next step."))
     row.save()
     audit(actor, f"cow_{action}", row)
     recipients = [row.seller if buyer else row.buyer] if actor else [row.buyer,row.seller]
@@ -665,17 +777,30 @@ def cow_action(row, actor, action, data):
         notice(user, "cow_request_update", row.revision.title, "cow_detail", row.pk)
 
 
+def release_due_reservations(listing_id=None, limit=30):
+    """Release a bounded number of elapsed optional holds. Scheduled maintenance handles the full queue."""
+    rows = CowRequest.objects.filter(state=CowRequest.State.RESERVED,reservation_until__lte=timezone.now()).order_by("reservation_until")
+    if listing_id is not None:
+        rows = rows.filter(listing_id=listing_id)
+    for row in list(rows[:limit]):
+        try:
+            cow_action(row,None,"expire",{})
+        except Conflict:
+            continue
+
+
 @transaction.atomic
 def open_case(actor, reason, *, listing=None, order=None, cow=None, kind=Case.Kind.SUPPORT):
     if order:
-        order = Order.objects.get(pk=order.pk)
+        order = Order.objects.select_for_update().get(pk=order.pk)
         if order.state in ORDER_TERMINAL or order.state == Order.State.DISPUTED:
             raise Conflict(_("Only an active transaction can be disputed."))
         order.previous_state = order.state
         order.state = Order.State.DISPUTED
         order.save(update_fields=["previous_state","state","updated_at"])
     if cow:
-        cow = CowRequest.objects.get(pk=cow.pk)
+        Listing.objects.select_for_update().get(pk=cow.listing_id)
+        cow = CowRequest.objects.select_for_update().get(pk=cow.pk)
         if cow.state in COW_TERMINAL or cow.state == CowRequest.State.DISPUTED:
             raise Conflict(_("Only an active transaction can be disputed."))
         cow.previous_state = cow.state
@@ -709,7 +834,10 @@ def resolve_case(case, admin, resolution, action):
                 cow.state = CowRequest.State.CANCELLED
             else:
                 cow.state = cow.previous_state
-                if cow.expires_at and cow.expires_at <= timezone.now():
+                if cow.state == CowRequest.State.RESERVED and cow.reservation_until and cow.reservation_until <= timezone.now():
+                    release_cow(cow)
+                    cow.state = CowRequest.State.AGREED
+                elif cow.expires_at and cow.expires_at <= timezone.now():
                     release_cow(cow)
                     cow.state = CowRequest.State.EXPIRED
             cow.save()

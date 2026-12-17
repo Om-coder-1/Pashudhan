@@ -332,6 +332,16 @@ class TradingTests(MarketTestEnvironment, TestCase):
     def listing(self,title):
         return public_listings().get(approved__title=title)
 
+    def test_nearby_catalog_uses_saved_location_and_excludes_unpinned_listings(self):
+        buyer=self.member("asha")
+        buyer.profile.map_point={"lat":"28.0","lon":"73.3"}
+        buyer.profile.save(update_fields=["map_point"])
+        response=sign_as(buyer).get(reverse("catalog"),{"nearby":"1","radius":"50"})
+        self.assertEqual(response.status_code,200)
+        self.assertContains(response,"Sahiwal Cow in Bikaner")
+        self.assertNotContains(response,"Gir Dairy Cow")
+        self.assertTrue(response.context["nearby_available"])
+
     def test_unified_identity_search_and_multiseller_checkout(self):
         buyer=self.member("asha")
         client=sign_as(buyer)
@@ -389,9 +399,14 @@ class TradingTests(MarketTestEnvironment, TestCase):
         second=CowRequest.objects.get(listing=cow,buyer=other)
         self.assertEqual(seller.post(reverse("cow_transition",args=[first.pk,"counter"]),{"amount":72000}).status_code,302)
         self.assertEqual(client.post(reverse("cow_transition",args=[first.pk,"accept"])).status_code,302)
-        self.assertEqual(seller.post(reverse("cow_transition",args=[second.pk,"accept"])).status_code,409)
+        self.assertEqual(seller.post(reverse("cow_transition",args=[second.pk,"accept"])).status_code,302)
+        self.assertTrue(public_listings().filter(pk=cow.pk).exists())
+        self.assertEqual(seller.post(reverse("cow_transition",args=[first.pk,"reserve"]),{"until":(timezone.localtime()+timedelta(days=3)).strftime("%Y-%m-%dT%H:%M")}).status_code,302)
         self.assertFalse(public_listings().filter(pk=cow.pk).exists())
-        proposal=timezone.localtime()+timedelta(hours=1)
+        self.assertTrue(public_listings(include_reserved=True).filter(pk=cow.pk).exists())
+        self.assertContains(rival.get(reverse("listing_detail",args=[cow.pk])),"Currently reserved")
+        self.assertEqual(seller.post(reverse("cow_transition",args=[second.pk,"reserve"]),{"until":(timezone.localtime()+timedelta(days=3)).strftime("%Y-%m-%dT%H:%M")}).status_code,409)
+        proposal=timezone.localtime()+timedelta(days=7)
         self.assertEqual(seller.post(reverse("cow_transition",args=[first.pk,"inspect"]),
             {"at":proposal.strftime("%Y-%m-%dT%H:%M"),"place":"Farm gate",
              "map_latitude":"19.123456","map_longitude":"74.567891"}).status_code,302)
@@ -402,7 +417,17 @@ class TradingTests(MarketTestEnvironment, TestCase):
         self.assertContains(client.get(reverse("cow_detail",args=[first.pk])),"19.123456")
         self.assertEqual(rival.get(reverse("cow_detail",args=[first.pk])).status_code,404)
         self.assertEqual(client.post(reverse("cow_transition",args=[first.pk,"handover"]),{"acknowledge":"yes"}).status_code,409)
+        self.assertEqual(client.post(reverse("cow_transition",args=[first.pk,"inspection_accept"])).status_code,302)
         CowRequest.objects.filter(pk=first.pk).update(inspection_at=timezone.now()-timedelta(minutes=5))
+        for participant in (seller,client):
+            self.assertEqual(participant.post(reverse("cow_transition",args=[first.pk,"inspected"])).status_code,302)
+        for participant in (seller,client):
+            self.assertEqual(participant.post(reverse("cow_transition",args=[first.pk,"purchase"])).status_code,302)
+        self.assertEqual(seller.post(reverse("cow_transition",args=[first.pk,"transport"]),{"method":"PICKUP","at":(timezone.localtime()+timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M"),"place":"Farm gate","fee":"0"}).status_code,302)
+        self.assertEqual(client.post(reverse("cow_transition",args=[first.pk,"transport_accept"])).status_code,302)
+        self.assertEqual(seller.post(reverse("cow_transition",args=[first.pk,"payment_report"])).status_code,302)
+        self.assertEqual(client.post(reverse("cow_transition",args=[first.pk,"payment_confirm"])).status_code,302)
+        CowRequest.objects.filter(pk=first.pk).update(transport_at=timezone.now()-timedelta(minutes=5))
         self.assertEqual(seller.post(reverse("cow_transition",args=[first.pk,"handover"]),{"acknowledge":"yes"}).status_code,302)
         self.assertEqual(client.post(reverse("cow_transition",args=[first.pk,"handover"]),{"acknowledge":"yes"}).status_code,302)
         cow.refresh_from_db()
@@ -525,17 +550,21 @@ class ConcurrencyTests(MarketTestEnvironment,TransactionTestCase):
             self.assertEqual(restored.execute("SELECT COUNT(*) FROM market_listing").fetchone(), (Listing.objects.count(),))
             self.assertEqual(restored.execute("SELECT COUNT(*) FROM accounts_user WHERE role='ADMIN'").fetchone(),(1,))
 
-    def test_competing_cow_acceptances_create_one_reservation(self):
+    def test_competing_cow_reservations_create_one_reservation(self):
         self.seed()
         listing=public_listings().get(approved__title="Gir Dairy Cow")
         data={"amount":70000,"purpose":"DAIRY","location":"Pune","message":"Test offer"}
         offers=[svc.create_cow_request(self.member(name),listing.pk,data).pk for name in ("vivek","meera")]
 
+        for pk in offers:
+            row=CowRequest.objects.get(pk=pk)
+            svc.cow_action(row,row.seller,"accept",{})
+
         def attempt(pk):
             close_old_connections()
             try:
                 row=CowRequest.objects.get(pk=pk)
-                svc.cow_action(row,row.seller,"accept",{})
+                svc.cow_action(row,row.seller,"reserve",{"until":timezone.now()+timedelta(days=1)})
                 return True
             except svc.Conflict:
                 return False

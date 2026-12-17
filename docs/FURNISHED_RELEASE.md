@@ -1,0 +1,20 @@
+# Pashudhan furnished release
+
+## Changes
+
+- Builds directly on `Pashudhan-Listing-Studio-Complete.zip`. The original SQLite database and supplied media are byte-identical; models and migrations are unchanged. The release uses the existing Django views, forms, permission checks, review rules and transaction services.
+- Adds a shared release stylesheet after the existing styles, covering public home, marketplace cards, product details, role-based workspace shells, forms, tables, maps, account screens, empty states and responsive layouts. The homepage preserves the original copy, imagery and categories. Public navigation and footer are absent inside dashboards.
+- Focused, full-width four-stage listing studio: back-to-workspace navigation, private draft indicator, compact stepper, explanatory section headings, grouped inputs, optional details, photo guidance, saved address picker and progress-aware live preview. The sidebar is hidden on listing routes only. Four required cattle angles, server-side validation, text autosave and the explicit Save Draft/photo persistence workflow remain in place.
+- Seller overview metrics link to listing filters, offers and orders; buyer dashboard has a direct marketplace entry and category links; reviewer overview has consistent metric icons, queue search/filtering and history navigation. Existing administrator, transaction and support pages inherit the theme. New listing guidance is localized in Marathi and Hindi.
+- Authenticated responses explicitly prohibit shared caching. Adds an example production environment, non-root Dockerfile and Docker ignore rules, with deployment instructions in `DEPLOYMENT.md`.
+
+## Verification
+
+- 65 server-side tests passed, including the new focused-workspace and dashboard route checks. Django system check passed and no new migrations were detected.
+- Production `check --deploy --fail-level WARNING` passed with a temporary test secret, example SMTP hostname and explicit allowed host. `collectstatic` passed under production settings, including manifest asset generation. Django's test client also rendered the homepage and authenticated buyer workspace under production settings, confirmed the authenticated `no-store` cache policy, and checked `/health/` against an isolated copy of the database.
+- Offline Chromium render and interaction checks: cattle, dairy, and equipment listing workflows at 320, 360, 390, 768, 1024 and 1440 px, including all four steps, step alignment, radio dimensions, live preview, saved address selection, four-photo selection, and simulated geocoder response. No horizontal overflow or JavaScript errors in those tested cases. Nine additional pages (buyer, reviewer, homepage, seller, catalog, administrator, login, cart, saved addresses) were rendered at 390 and 1440 px and checked for horizontal overflow. Preview screenshots show isolated demonstration records and illustrative imagery, not additions to the shipped database.
+- Live-server Playwright integration test attempted using system Chromium; navigation failed with `net::ERR_BLOCKED_BY_ADMINISTRATOR` before the workflow could be tested. The offline render test is not a substitute for live-browser E2E acceptance. No real SMTP, GPS, external map service, physical camera, Docker build, hosted deployment or payment integration was verified. The map remains best-effort with editable address fallback, and real photo capture needs device testing. Existing direct-payment/collection workflows are not an online payment gateway.
+
+## Running and deploying
+
+Use the Windows commands in README. Preserve the current local database and media if they have changed since the source ZIP. Do not upload the packaged development database to a public server or commit it to a public repository. Use a fresh production database or a controlled, private migration with backups. Configure the hostname, HTTPS, secret key, SMTP, persistent storage, approved map providers and production email verification. Run the full browser test locally after installing `requirements-dev.txt` and Chromium. Docker deployment instructions are supplied but untested here.

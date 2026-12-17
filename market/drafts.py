@@ -66,7 +66,9 @@ def start(owner, category, source=None, language="en"):
         data.pop("consent",None)
     else:
         profile = getattr(owner,"profile",None)
-        data = {name: str(getattr(profile,name,"")) for name in ("state","district","locality")}
+        data = {name: str(getattr(profile,name,"")) for name in ("state","district","locality")} if owner.role == "USER" else {}
+        if profile and owner.role == "USER":
+            data.update(map_pin=profile.pin,pickup_address=profile.address,map_latitude=profile.map_point.get("lat",""),map_longitude=profile.map_point.get("lon",""))
         data.update(quantity="1",net_quantity="1",unit="L",fulfilment="PICKUP",packaged="False")
     draft = ListingDraft.objects.create(owner=owner, seller=source.listing.seller if source else owner if owner.role=="USER" else None, category=category, source=source, listing=source.listing if source else None, data=data, language=source.content_language if source else language)
     if source:

@@ -1,27 +1,11 @@
 {% load i18n %}
-<aside class="workspace-sidebar">
-  <details class="workspace-nav" data-workspace-menu open>
-    <summary>{% trans "Workspace menu" %}<span class="chevron" aria-hidden="true"></span></summary>
-    <div class="sidebar-identity">
-      <span class="sidebar-avatar"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span>
-      <div><strong>{{ user.get_full_name|default:user.email }}</strong><small>{{ workspace.role }}</small></div>
-    </div>
-    <nav aria-label="{% trans 'Workspace navigation' %}">
-      {% for section in workspace.sections %}
-      <details class="sidebar-group"{% if section.open %} open{% endif %}>
-        <summary><svg class="icon" aria-hidden="true"><use href="#i-{{ section.icon }}"/></svg>{{ section.label }}<span class="chevron" aria-hidden="true"></span></summary>
-        <div class="sidebar-links">
-          {% for item in section.links %}<a href="{{ item.url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
-          {% if section.account %}
-            {% if market_user %}<form method="post" action="{% url 'switch_mode' %}">{% csrf_token %}
-              {% if active_mode == 'SELLER' %}<button name="mode" value="BUYER">{% trans "Buyer mode" %}</button>
-              {% else %}<button name="mode" value="SELLER">{% trans "Seller mode" %}</button>{% endif %}
-            </form>{% endif %}
-            <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>{% trans "Sign out" %}</button></form>
-          {% endif %}
-        </div>
-      </details>
-      {% endfor %}
-    </nav>
-  </details>
-</aside>
+<aside class="workspace-sidebar"><details class="workspace-nav" data-workspace-menu open>
+  <summary><svg class="icon"><use href="#i-menu"/></svg>{% trans "Workspace menu" %}<span class="chevron" aria-hidden="true"></span></summary>
+  <div class="sidebar-label">{{ workspace.role }}</div>
+  <nav aria-label="{% trans 'Workspace navigation' %}">
+  {% for section in workspace.sections %}
+    {% if section.links|length == 1 %}{% with item=section.links.0 %}<a class="sidebar-direct" href="{{ item.url }}"{% if item.active %} aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-{{ section.icon }}"/></svg><span>{{ item.label }}</span></a>{% endwith %}
+    {% else %}<details class="sidebar-group"{% if section.open %} open{% endif %}><summary><svg class="icon"><use href="#i-{{ section.icon }}"/></svg>{{ section.label }}<span class="chevron"></span></summary><div class="sidebar-links">{% for item in section.links %}<a href="{{ item.url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}</div></details>{% endif %}
+  {% endfor %}</nav>
+  {% if market_user and active_mode == 'SELLER' %}<a class="sidebar-create"{% if request.GET.create %} aria-current="page"{% endif %} href="{% url 'seller_dashboard' %}?create=1#create-listing"><span aria-hidden="true">+</span> {% trans "Create a listing" %}</a>{% endif %}
+</details></aside>
